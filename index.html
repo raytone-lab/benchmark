@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>本地模型性能实测榜 · 睿动AI</title>
+  <meta name="description" content="DGX Spark 与 Jetson AGX Thor 上的本地推理实测榜：46 项「模型 × 引擎 × 量化」组合的单流速度、时延与最佳配置，附口径注记。">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#111B26">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="睿动AI">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="本地模型性能实测榜 · 睿动AI">
+  <meta property="og:description" content="DGX Spark 与 Jetson AGX Thor 上的本地推理实测榜：46 项「模型 × 引擎 × 量化」组合的单流速度、时延与最佳配置，附口径注记。">
+  <!-- Static data fallback is enhanced by js/app.js. Motion: oil-ui, Lucian UI and LeiBox. See THIRD_PARTY_NOTICES.md. -->
+  <style>
+    /* 独立页专属（Raytone navy-900）：嵌入官网时随页眉页脚一起去掉 */
+    html { background: #111B26; scroll-padding-top: 80px; }
+    body { margin: 0; }
+    @media print { html { background: #fff; } }
+  </style>
+  <link rel="stylesheet" href="css/recipes.css?v=20261203-r12">
+  <link rel="stylesheet" href="css/gradient-cover.css?v=20261203-r11">
+  <script>
+    // 有 JS 时先藏起静态快照，免得加载时先闪一下表格再变成卡片；app.js 3 秒内没接手就自动恢复显示。
+    // 首屏出场只播一次：有 JS 且没开「减少动态效果」时才加 rz-enter（文字先等一等，不闪），1.6 秒后摘掉。
+    (function (w, d) {
+      var de = d.documentElement;
+      de.classList.add("rz-loading");
+      if (!(w.matchMedia && w.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+        de.classList.add("rz-enter");
+        setTimeout(function () { de.classList.remove("rz-enter"); }, 1600);
+      }
+      setTimeout(function () { de.classList.remove("rz-loading"); }, 3000);
+    })(window, document);
+  </script>
+</head>
+<body>
+<a class="rz-skip" href="#rz-main">跳到正文</a>
+<div class="rz" id="rz" data-rz-mode="public" data-rz-state="static">
+
+  <div class="rz-top">
+    <header class="rz-bar" data-rz-chrome>
+      <div class="rz-wrap rz-bar__in">
+        <a class="rz-brand" href="https://iruidong.com/" aria-label="睿动AI 首页">
+          <img src="assets/raytone-logo-zh-light.svg" alt="睿动AI" width="132" height="30" decoding="async">
+        </a>
+        <span class="rz-bar__crumb" aria-current="page">模型实测榜</span>
+        <nav class="rz-bar__nav" aria-label="页面导航">
+          <a class="rz-bar__link rz-uline" href="#recipes">查看配置</a>
+          <a class="rz-bar__link rz-uline" href="#notes">测试说明</a>
+          <a class="rz-btn rz-btn--ghost" href="https://github.com/raytone-lab/awesome-local-inference-recipes" target="_blank" rel="noopener">
+            <svg class="rz-i" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            GitHub <svg class="rz-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="rz-hero" aria-labelledby="rz-h1">
+      <div class="rz-landscape" data-rz-landscape aria-hidden="true">
+        <div class="rz-landscape__stage"><div class="rz-landscape__ground"></div></div>
+        <canvas class="rz-landscape__canvas"></canvas>
+        <div class="rz-landscape__models" data-rz-hero-models></div>
+        <canvas class="rz-landscape__foreground"></canvas>
+        <div class="rz-landscape__grain"></div>
+      </div>
+      <div class="rz-hero__veil" aria-hidden="true"></div>
+      <div class="rz-peak" data-rz-scene-peak role="img" aria-label="Nemotron-3.5-Lightning，152.6 tok/s">
+        <p class="rz-peak__value" aria-hidden="true"><span data-rz-peak>152.6</span><span data-rz-peak-unit>tok/s</span></p>
+        <p class="rz-peak__model" data-rz-peak-name aria-hidden="true">Nemotron-3.5-Lightning</p>
+      </div>
+      <div class="rz-wrap">
+        <div class="rz-hero__grid">
+          <div class="rz-hero__copy">
+            <h1 class="rz-h1" id="rz-h1">
+              <span class="rz-line" style="--i:0"><span>本地模型</span></span>
+              <span class="rz-line" style="--i:1"><span class="rz-h1__accent">性能实测榜</span></span>
+            </h1>
+            <p class="rz-lede rz-fade" style="--i:0">46 组模型配置，覆盖 DGX Spark 与 Jetson AGX Thor。<br>比较实测速度，找到适合你硬件的运行配置。</p>
+            <div class="rz-cta rz-fade" style="--i:1">
+              <a class="rz-btn rz-btn--gold" href="#recipes">查看全部配置 <svg class="rz-i" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg></a>
+              <a class="rz-textlink" href="#notes">查看测试说明 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+        <dl class="rz-kpi rz-fade" style="--i:2">
+          <div><dd><span data-rz-count>46</span><span class="rz-kpi__unit">组</span></dd><dt>运行配置</dt></div>
+          <div><dd><span data-rz-count>9</span><span class="rz-kpi__unit">类</span></dd><dt>推理任务</dt></div>
+          <div><dd><span data-rz-count>2</span><span class="rz-kpi__unit">款</span></dd><dt>测试硬件</dt></div>
+          <div class="rz-kpi__update"><dd><time datetime="2026-11-30">11.30<span> / 2026</span></time></dd><dt>最近更新</dt></div>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <div data-rz-mount>
+    <main id="rz-main">
+      <section class="rz-sec" id="recipes" aria-labelledby="rz-h-recipes">
+        <div class="rz-wrap">
+          <header class="rz-sec__head">
+            <div><h2 class="rz-h2" id="rz-h-recipes">模型与运行配置</h2></div>
+            <p class="rz-sec__lede">选择任务、硬件和引擎，查看对应的实测结果。</p>
+          </header>
+        </div>
+        <div data-rz-part="boards">
+          <div class="rz-wrap rz-static">
+
+<section class="rz-snap" id="board-decode"><h3>文本生成 · 解码（19）</h3><table><thead><tr><th scope="col">模型</th><th scope="col">最优单流</th><th scope="col">最佳记录配置</th></tr></thead><tbody><tr data-rz-id="nemotron-3.5-lightning"><th scope="row">Nemotron-3.5-Lightning<small>30B-A3B MoE</small></th><td>152.6 tok/s</td><td>sglang a04d9a1a · NVFP4 21.58G + DSpark 草稿<br>贪心 · accept≈3.9 · gmu 0.6 / mamba float16 / ctx 1M / cuda-graph-bs 4 · 2026-11-28</td></tr><tr data-rz-id="minicpm5-2b-nvfp4"><th scope="row">MiniCPM5-2B · NVFP4<small>llama.cpp · DGX Spark GB10</small></th><td>144.9 tok/s</td><td>llama.cpp b11221 · WhiskyAKM NVFP4 GGUF 1.49G · c8 合计 626 / prefill 11.1k tok/s<br><span class="rz-warn"><svg class="rz-i" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span class="rz-visually-hidden">注意 </span></span>不推荐档：compass v20.18 仅 7/55（质量崩，同机 Q8_0=16/55） · 详见 <a href="#recipes" data-board="small">1B–2B 小模型线</a> · 2026-11-29</td></tr><tr data-rz-id="muse-glimmer-30b"><th scope="row">Muse-Glimmer-30B</th><td>139.5 tok/s</td><td>vllm-openai@8a69ffad · NVFP4 23.4G + DFlash16 草稿<br>贪心单流（134.9–144.2） · gmu 0.42 / ctx 131072 · 2026-11-29 · <span class="rz-warn"><svg class="rz-i" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span class="rz-visually-hidden">注意 </span></span>合成提示接受率 98% 偏高（真实对话 21.7–35.2）</td></tr><tr data-rz-id="minicpm5-2b-q4-k-m"><th scope="row">MiniCPM5-2B · Q4_K_M<small>llama.cpp · DGX Spark GB10</small></th><td>129.1 tok/s</td><td>llama.cpp b11221 · openbmb 官方 Q4_K_M GGUF 1.56G@8ad02b78<br>备选档：v20.18 10/55 · 快测 38/47 · c8 合计 564 / prefill 8.6k · 2026-11-29</td></tr><tr data-rz-id="flint"><th scope="row">Flint<small>40B-A2.5B</small></th><td>123.3 tok/s</td><td>vLLM dev 镜像+overlay（他方栈采收 A/B） · int4 22G + fast-head 头压缩<br>他方 bench.py temp1.0 / 256tok · 与 pi-H3 共栖 · 2026-11-25 · stock 臂 95.4</td></tr><tr data-rz-id="inkling-2-mini"><th scope="row">Inkling-2-Mini</th><td>106.4 tok/s</td><td>TensorFold c4-dc2ca8a（本地 build） · 官方 NVFP4+MXFP8 + DFlash2 草稿<br>贪心 · code · 单发最高（median 81.6 / prose 66.1） · temp0 / 1024tok / token 级计数 · 2026-11-27</td></tr><tr data-rz-id="qwen3.8-27b"><th scope="row">Qwen3.8-27B</th><td>92.3 tok/s</td><td>TensorFold 代码档 · NVFP4 + MTP(modelopt) · --parallel 2<br>单条 n=5 中位 · ctx 262144 · 复测（vLLM 基线 84.65；TF EXL3-3.5bpw 51.2）</td></tr><tr data-rz-id="minicpm5-2b-q8-0"><th scope="row">MiniCPM5-2B · Q8_0<small>llama.cpp · DGX Spark GB10</small></th><td>89.4 tok/s</td><td>llama.cpp b11221 · openbmb 官方 Q8_0 GGUF 2.68G<br>首选档：v20.18 16/55（T4 轨 19/55） · 快测 37/47 · c8 合计 434 · 2026-11-29</td></tr><tr data-rz-id="gemma-4-26b-a4b"><th scope="row">Gemma-4-26B-A4B-IT</th><td>85.3 tok/s</td><td>裸 vLLM 0.32.0（uv venv + py3.12 + cu130） · capyctl r3 NVFP4 17.9G 无草稿<br>temp1.0 / 256tok / uniq 文本 · 2026-11-27 · C4 205.8 / C8 388.4 agg</td></tr><tr data-rz-id="qwen3.8-flash-next"><th scope="row">Qwen3.8-Flash-Next<small>125B-A6B</small></th><td>81.7 tok/s</td><td>TensorFold v1.1.4（TP1） · FP4 95.1G + Engram<br>C1 code greedy（prose 64.4 / chat 52.7） · ctx 262144 / KV fp8 / 6 drafts / medium 档</td></tr><tr data-rz-id="deepseek-v4.1-flash-1017"><th scope="row">DeepSeek-V4.1-Flash-1017</th><td>79.5 tok/s</td><td>TensorFold 双机 TP2 · EXL3-EAQv1 2.9bpw + DSpark<br>贪心 · fresh 口径（短提示 60.4 / 45K 续写 55.7） · 窗 512K<br>sglang 三机 TP3（11-30，sglang dev-dsv41 + MiaAI 配方，MXFP8）<br>prose c1 44.8 / prose c4 聚合 87.3 / code c4 聚合 119.9 · prefill 1.4–1.9k tok/s · ctx 262144 · 并发上限 4</td></tr><tr data-rz-id="qwen3.6-35b-a3b"><th scope="row">Qwen3.6-35B-A3B</th><td>70.2 tok/s</td><td>vLLM（复用镜像） · NVFP4 26.5G（FP8 臂 56.4）<br>len 32768 / seqs 8 · 2026-11-26 · 深窗衰减 259K→39.0</td></tr><tr data-rz-id="glm-5.3-flash"><th scope="row">GLM-5.3-Flash<small>320B-A18B</small></th><td>59.1 tok/s</td><td>TensorFold v0.6.0 双机 TP2（单缆双轨 MTU 9000） · EXL3 4bpw + MTP<br>greedy 关思考 512tok · code（三次 59.1/56.4/59.1；prose 44.5） · 窗 1M · 2026-11-28</td></tr><tr data-rz-id="lfm2.5-24b"><th scope="row">LFM2.5-24B-A2B</th><td>41.3 tok/s</td><td>vLLM 原生<br>全标准臂 · gmu 0.45 · 2026-11-26 · C4 96.9 / C8 149.4</td></tr><tr data-rz-id="minicpm5-2b"><th scope="row">MiniCPM5-2B</th><td>39.9 tok/s</td><td>vLLM（复用镜像） · bf16 · len 32768 / seqs 8 / no-prefix-cache<br>median8×256tok · 2026-11-25 · 同模型 llama.cpp GB10 量化线见上（89.4–144.9）</td></tr><tr data-rz-id="gpt-oss-120b"><th scope="row">gpt-oss-120b<small>120B-A5.1B</small></th><td>35.5 tok/s</td><td>vLLM 实测线 · MXFP4 原生 61G · gmu 0.78（峰≈94G）<br>model-00014 坏片定位修复后全臂复测 · 2026-11-26 · C4 82.4 / C8 111.5</td></tr><tr data-rz-id="qwen3.5-122b"><th scope="row">Qwen3.5-122B-A10B</th><td>26.9 tok/s</td><td>vLLM（复用镜像） · NVFP4 74G · gmu 0.85<br>单 GB10 最大旗舰档 · 2026-11-26 · C4 60.8 / C8 84.4</td></tr><tr data-rz-id="qwen3.5-4b"><th scope="row">Qwen3.5-4B</th><td>22.4 tok/s</td><td>vLLM（复用镜像） · bf16 8.7G · gmu 0.45<br>2026-11-25 · C4 106.8 / C8 201.1</td></tr><tr data-rz-id="nemotron-3.5-bolt"><th scope="row">Nemotron-3.5-Bolt<small>E4B</small></th><td>20.6 tok/s</td><td>vLLM（复用镜像） · bf16 15G · len 32768 / gmu 0.5<br>与 pi-H3 共栖 · 2026-11-26 · C4 94.7 / C8 185.2 · 外部 80.4（text-142）未采</td></tr></tbody></table></section>
+<section class="rz-snap" id="board-latency"><h3>时延与吞吐（27）</h3><table><thead><tr><th scope="col">模型</th><th scope="col">任务</th><th scope="col">最优单流</th><th scope="col">最佳记录配置</th></tr></thead><tbody><tr data-rz-id="pp-ocrv6"><th scope="row">PP-OCRv6 Small<small>OCR</small></th><td>OCR</td><td>4.0 ms</td><td>ONNX + onnxruntime-gpu 1.32（CUDA EP） + 自写 DB/CTC 前后处理 · 短图 P50（检测 2.79ms）</td></tr><tr data-rz-id="pp-doclayoutv3"><th scope="row">PP-DocLayoutV3<small>版面</small></th><td>版面</td><td>52 ms</td><td>transformers 5.17 原生（safetensors）fp32 · 单图 P50（检出 13 框） · C4 17.6 条/s</td></tr><tr data-rz-id="unlimited-ocr"><th scope="row">Unlimited-OCR<small>OCR</small></th><td>OCR</td><td>5.11 s</td><td>README Transformers 原生路径（4.57.1，pread 读入） · 短文字页 430 字 P50 · 长页 12.7s</td></tr><tr data-rz-id="unlimited-ocr-2"><th scope="row">Unlimited-OCR-2<small>OCR</small></th><td>OCR</td><td>5.9 s</td><td>transformers 4.52.1 隔离 venv · 短文本页 430 字 P50 · 长页 22.0s · vLLM 路径 GB10 不可行</td></tr><tr data-rz-id="zh-clip"><th scope="row">ZH-CLIP<small>向量</small></th><td>向量</td><td>5.5 ms</td><td>官方 thu-ml/zh-clip + transformers 4.57.1（两处垫片）fp16 · 单文 P50（单图 6.0ms） · 32 图批量 3.05ms/图</td></tr><tr data-rz-id="bge-m3"><th scope="row">BGE-M3<small>向量</small></th><td>向量</td><td>8.4 ms</td><td>vLLM --runner pooling · gmu 0.35 · 单条中位 · C4 211.3 rps / C8 149.8 rps</td></tr><tr data-rz-id="qwen3-embedding"><th scope="row">Qwen3-Embedding-0.6B<small>向量</small></th><td>向量</td><td>10.0 ms</td><td>vLLM --runner pooling · 1K tok 文本 · gmu 0.35 · C8 376.7 rps · 批量 8 条 21.11ms</td></tr><tr data-rz-id="bge-reranker-v2-m3"><th scope="row">BGE-Reranker-v2-M3<small>重排</small></th><td>重排</td><td>12.4 ms</td><td>vLLM /v1/rerank · query+3 文档 · 暖态中位 · 排序正确 top 0.970 · 冷启 2.06s</td></tr><tr data-rz-id="embeddinggemma-2"><th scope="row">EmbeddingGemma-2<small>向量</small></th><td>向量</td><td>14.1 ms</td><td>sentence-transformers 6.3.0 + transformers 5.24.1 bf16 · 文本 P50（图 78.9 / 音频 33.4 / 视频 130.7ms）</td></tr><tr data-rz-id="nemotron-3-diarization"><th scope="row">Nemotron-3-Diarization<small>分离</small></th><td>分离</td><td>7.2 ms</td><td>transformers 5.24.1 原生 · 5s P50（60s 55ms / 300s 275ms） · ≈699× 实时</td></tr><tr data-rz-id="campp"><th scope="row">CAM++<small>声纹</small></th><td>声纹</td><td>13.2 ms</td><td>funasr 1.4.29 GPU fp32（685 万参数，192 维向量） · 3s P50（10s 16.4ms） · 批4×10s 96.0 条/s</td></tr><tr data-rz-id="decision-3.0"><th scope="row">Decision-3.0<small>决策 0.6B</small></th><td>决策 0.6B</td><td>7.3 ms</td><td>transformers 5.17 system_one（trust_remote_code 参考实现） · 文本 1 问 P50（图 3 问 273.9ms）</td></tr><tr data-rz-id="blip"><th scope="row">BLIP base<small>图片描述</small></th><td>图片描述</td><td>51 ms</td><td>transformers 5.17 无条件描述 max_length 20 · fp16 臂 P50（fp32 63.4 / large fp16 68.6ms）</td></tr><tr data-rz-id="qwen3-forcedaligner"><th scope="row">Qwen3-ForcedAligner-0.6B<small>对齐</small></th><td>对齐</td><td>22.0 ms</td><td>transformers 5.17 原生（-hf 仓，单次前向）bf16 · 4.2s 中文 P50（英文 30.5ms）</td></tr><tr data-rz-id="sensevoice-small"><th scope="row">SenseVoiceSmall<small>ASR</small></th><td>ASR</td><td>27 ms</td><td>funasr 1.4.29 AutoModel GPU fp32 无 VAD · 4.2s 中文 P50（RTF 0.0064） · 批32×4.2s 92.8 条/s</td></tr><tr data-rz-id="qwen3-asr"><th scope="row">Qwen3-ASR-0.6B<small>ASR</small></th><td>ASR</td><td>92 ms</td><td>vLLM 0.30 @8a69ffad · 非流式 chat ASR 提示 · 4.2s 中文 P50（RTF 0.022） · 1.7B 臂 227.6ms</td></tr><tr data-rz-id="whisper-lv3-turbo"><th scope="row">Whisper-Large-V3-Turbo<small>ASR</small></th><td>ASR</td><td>121 ms</td><td>vLLM 0.30 派生镜像（补 soundfile） · 4.2s 中文 P50（34.9× 实时；英文 197.2ms）</td></tr><tr data-rz-id="confucius4-r2t2"><th scope="row">Confucius4-R2T2<small>ASR</small></th><td>ASR</td><td>229 ms</td><td>vLLM 0.30 原生 qwen3_asr · 非流式 · 4.2s 中文 P50（英文 911.3ms） · C4 18.6 rps</td></tr><tr data-rz-id="funasr-zh-stack"><th scope="row">FunASR-zh-stack<small>ASR · Jetson AGX Thor</small></th><td>ASR · Jetson AGX Thor</td><td>1.2–1.4 s</td><td>FunASR 本地镜像 · torch 2.6.0 <b>CPU</b> · 暖请求 · RTF/并发口径待补</td></tr><tr data-rz-id="kokoro-82m-zh"><th scope="row">Kokoro-82M-v1.1-zh<small>TTS</small></th><td>TTS</td><td>51 ms</td><td>KPipeline GPU fp32 24kHz（kokoro 0.9.4 + misaki[zh]） · 中文短句→4.92s 音频 P50（RTF 0.010） · 英文 41.4ms</td></tr><tr data-rz-id="sophon-rt-4b-flash"><th scope="row">Sophon-Realtime-4B-Flash<small>RT-TTS</small></th><td>RT-TTS</td><td>0.67 s</td><td>官方 flash 栈原样（vllm-omni 0.30 / duplexjev 0.4 / sophon-realtime 1.6.3） · 首音 P50 / e2e 2.94s（1.71× 实时） · C4 3.84×</td></tr><tr data-rz-id="sophon-rt-32b"><th scope="row">Sophon-Realtime-32B<small>RT-TTS</small></th><td>RT-TTS</td><td>1.37 s</td><td>官方 1gpu yaml 三阶段同卡（gmu 0.55/0.1/0.05） · 首音 P50 / e2e 4.02s（1.01× 实时） · C4 2.0×</td></tr><tr data-rz-id="indextts-2.5"><th scope="row">IndexTTS-2.5<small>TTS</small></th><td>TTS</td><td>1.58 s</td><td>官方 PyPI indextts==2.0.0（transformers 4.52.1，bf16） · 中文短句→4.23s 音频 P50（RTF 0.37） · 英文 1.17s</td></tr><tr data-rz-id="qwen3-tts-0.6b"><th scope="row">Qwen3-TTS-0.6B<small>TTS</small></th><td>TTS</td><td>3.19 s</td><td>qwen-tts 0.1.1 + transformers 4.57.3（隔离 venv，bf16+sdpa） · 中文短句→5.92s 音频 P50（RTF 0.54）</td></tr><tr data-rz-id="qwen3-tts-12hz-1.7b"><th scope="row">Qwen3-TTS-12Hz-1.7B<small>TTS · Jetson AGX Thor</small></th><td>TTS · Jetson AGX Thor</td><td>3.4–7.5 s/句</td><td>Qwen-TTS 本地镜像（NGC pytorch:26.05 基底）TTS_ATTN_IMPL=sdpa · 九音色+alloy 10/10 · 首音/并发待补</td></tr><tr data-rz-id="minimax-h3-image"><th scope="row">MiniMax-H3-Image<small>图像DiT</small></th><td>图像DiT</td><td>3.68 s</td><td>ComfyUI 0.45.3（专用环境） · B 臂=int8 DiT+nvfp4_awq TE · 1024² 6 步短提示词 P50（pipe 口径；A 官方默认 4.07s） · 2048² 14.3s / 4096² 78.5s · batch=1</td></tr><tr data-rz-id="minimax-h3"><th scope="row">MiniMax-H3 / pi-H3<small>视频DiT</small></th><td>视频DiT</td><td>120.5 s</td><td>ComfyUI v0.45.3 + piFlow · int8 convrot DiT + qwen3vl TE + pi 2-step lora · 720p/124 帧墙钟（4-step 202.2s，含音轨） · Jetson AGX Thor 形态A 480p5s 209s</td></tr></tbody></table></section>
+          </div>
+        </div>
+      </section>
+
+      <section class="rz-notes" id="notes" aria-labelledby="rz-h-notes">
+        <div class="rz-wrap rz-notes-grid">
+          <div class="rz-notes__content">
+            <h2 class="rz-h2" id="rz-h-notes">测试方法与数据说明</h2>
+            <ol class="rz-notes-list">
+          <li class="rz-note">
+            <span class="rz-note__n" aria-hidden="true">1</span>
+            <p>榜上数字＝睿动AI 实测的最优单流值。上游 / 配方 / 外部数据（如 Bolt 的 80.4、Flash-Next 上游的 130.1、LFM2.5 的 151）均不采入，只在详情里并排对照。</p>
+          </li>
+          <li class="rz-note">
+            <span class="rz-note__n" aria-hidden="true">2</span>
+            <p>同一模型测了多档时取最大值并注明档位：Inkling-2-Mini 106.4＝贪心 code 单发（median 81.6）；Nemotron-3.5-Lightning 152.6＝贪心补测；Muse-Glimmer-30B 139.5＝贪心。</p>
+          </li>
+          <li class="rz-note">
+            <span class="rz-note__n" aria-hidden="true">3</span>
+            <p>翻译 / 同传系列与单流低于 20 tok/s 的条目不在本榜。Qwen3.6-27B-NVFP4 的档案存在数据错贴，待复核后再列入。</p>
+          </li>
+          <li class="rz-note">
+            <span class="rz-note__n" aria-hidden="true">4</span>
+            <p>因许可、权重或运行底座所限而未实测的 18 个模型不列入本榜。</p>
+          </li>
+            </ol>
+          <div class="rz-note rz-note--warn" role="note" aria-label="比较数据前请注意">
+            <span class="rz-note__n" aria-hidden="true"><svg class="rz-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>
+            <p><b class="rz-note__tag">比较数据前请注意</b>不同测试工具的结果不宜直接比较；单轮或单次测试也不代表长时间稳定表现。</p>
+          </div>
+          </div>
+          <aside class="rz-callout rz-cover" data-rz-gradient-cover tabindex="0" aria-labelledby="rz-callout-h">
+            <div class="rz-cover__field" aria-hidden="true">
+              <i class="rz-cover__bloom"></i><i class="rz-cover__bloom"></i><i class="rz-cover__bloom"></i><i class="rz-cover__bloom"></i>
+            </div>
+            <svg class="rz-cover__pattern" data-pattern="rays" viewBox="0 0 320 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"></svg>
+            <canvas class="rz-cover__grain" aria-hidden="true"></canvas>
+            <div class="rz-cover__light" aria-hidden="true"></div>
+            <div class="rz-repo__content">
+              <div class="rz-repo__head">
+              <svg class="rz-i" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <span>raytone-lab<span class="rz-repo__name">Awesome Local Inference Recipes</span></span>
+              </div>
+              <div class="rz-repo__hero">
+                <p class="rz-repo__count"><strong>2,600<span>+</span></strong><span>条社区推理配方</span></p>
+                <h3 id="rz-callout-h">更多硬件，更多运行配置</h3>
+              </div>
+              <p class="rz-repo__description">覆盖 Mac、RTX、DGX Spark、AMD 等硬件，每条配方均标注来源与信任级别。</p>
+              <p class="rz-callout__relation">社区配方按来源收录；本页榜单采用睿动AI 实测结果，两者不直接比较。</p>
+              <p class="rz-cta">
+              <a class="rz-btn rz-btn--light" href="https://github.com/raytone-lab/awesome-local-inference-recipes" target="_blank" rel="noopener">GitHub 仓库 <span class="rz-repo__arrow" aria-hidden="true"><svg class="rz-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg><svg class="rz-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+              <a class="rz-link rz-uline" href="https://github.com/raytone-lab/awesome-local-inference-recipes/blob/main/README.zh-CN.md" target="_blank" rel="noopener">中文版 README <svg class="rz-i" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+              </p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="rz-foot" data-rz-chrome>
+    <div class="rz-wrap rz-foot__in">
+      <p class="rz-foot__brand"><strong>本地模型性能实测榜</strong><span>数据更新于 <time>2026-11-30</time>。数字均为实测最优单流口径，引用时请注明来源与日期。</span></p>
+      <nav class="rz-foot__links" aria-label="页脚导航">
+        <a class="rz-uline" href="https://iruidong.com/">返回官网</a>
+        <a class="rz-uline" href="https://github.com/raytone-lab/awesome-local-inference-recipes" target="_blank" rel="noopener">Awesome Local Inference Recipes</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="rz-dlg" data-rz-dlg aria-labelledby="rz-dlg-title">
+    <div class="rz-dlg__frame">
+      <div class="rz-dlg__bar">
+        <p class="rz-dlg__kicker" data-rz-dlg-kicker>实测详情</p>
+        <button type="button" class="rz-iconbtn" data-rz-close aria-label="关闭详情"><svg class="rz-i" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="rz-dlg__body" data-rz-dlg-body tabindex="-1"></div>
+      <div class="rz-dlg__actions" data-rz-dlg-actions hidden></div>
+    </div>
+  </dialog>
+  <p class="rz-status" role="status" aria-live="polite" data-rz-status></p>
+</div>
+
+<script src="js/motion-kit.js"></script>
+<script src="js/gradient-cover.js?v=20261203-r11"></script>
+<script src="js/landscape.js?v=20261203-r9"></script>
+<script src="js/data/meta.js"></script>
+<script src="js/data/recipes.js"></script>
+<script src="js/data/cards.js"></script>
+<script src="js/app.js?v=20261203-r12"></script>
+</body>
+</html>

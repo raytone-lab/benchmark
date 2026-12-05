@@ -1,0 +1,26 @@
+/* LeiBox · Gradient Cover Wall (native component).
+   https://leibox.pantoria.cn/docs/animations/gradient-cover-wall
+   Original colour-field, grain, pattern, drift and spring-driven soft light.
+   Scoped to one repository cover; palette mapped to Raytone gold and navy.
+   The demo page, other five themes and embedded Inter font are not included. */
+.rz-cover{position:relative;aspect-ratio:1;min-width:0;min-height:460px;border-radius:20px;overflow:hidden;isolation:isolate;container-type:inline-size;background:linear-gradient(180deg,var(--top) 0%,var(--bottom) 100%);--spring-x:0;--spring-y:0;--shine:0;--glow-x:50%;--glow-y:50%;--top:#414C58;--bottom:#0D151E;--a:#775715;--b:#414C58;--c:#DFAE39;--d:#26323E}
+.rz-cover::after{content:"";position:absolute;inset:0;z-index:7;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 .5px #00000024}
+.rz-cover:focus-visible{outline:2px solid var(--gold-600);outline-offset:5px}
+.rz-cover__field{position:absolute;inset:-12%;transform:translate3d(calc(var(--spring-x)*1px),calc(var(--spring-y)*1px),0);pointer-events:none}
+.rz-cover__bloom{position:absolute;width:102%;height:102%;border-radius:50%;background:radial-gradient(ellipse at center,var(--colour) 0%,transparent 68%);opacity:.85;animation:rz-cover-drift var(--duration) ease-in-out infinite alternate;animation-delay:var(--delay);will-change:transform}
+.rz-cover__bloom:nth-child(1){left:-29%;top:-29%;--colour:var(--a);--duration:24s;--delay:-4s}
+.rz-cover__bloom:nth-child(2){right:-24%;top:-20%;--colour:var(--b);--duration:28s;--delay:-9s;animation-direction:alternate-reverse}
+.rz-cover__bloom:nth-child(3){bottom:13%;left:-40%;width:110%;height:90%;--colour:var(--c);--duration:20s;--delay:-5s;animation-direction:alternate-reverse}
+.rz-cover__bloom:nth-child(4){bottom:0;right:-37%;width:115%;height:80%;--colour:var(--d);--duration:26s;--delay:-12s}
+.rz-cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,#111B2630 0%,#111B261F 38%,#0D151EC2 100%)}
+.rz-cover__pattern{position:absolute;inset:0;width:100%;height:100%;z-index:2;fill:none;stroke:#fff;stroke-width:.8;opacity:.3;pointer-events:none;transform:translate3d(calc(var(--spring-x)*-.5px),calc(var(--spring-y)*-.5px),0);mask-image:radial-gradient(ellipse 42% 35% at 50% 50%,transparent 7%,rgb(0 0 0 / .12) 35%,#000 100%);-webkit-mask-image:radial-gradient(ellipse 42% 35% at 50% 50%,transparent 7%,rgb(0 0 0 / .12) 35%,#000 100%)}
+.rz-cover__pattern *{vector-effect:non-scaling-stroke}
+.rz-cover__grain{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;mix-blend-mode:overlay;opacity:.4}
+.rz-cover__light{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:var(--shine);background:radial-gradient(circle at var(--glow-x) var(--glow-y),rgb(255 255 255 / .25),rgb(255 255 255 / .07) 22%,transparent 52%);mix-blend-mode:soft-light}
+.rz-cover[data-in-view=false] .rz-cover__bloom,.rz-cover--paused .rz-cover__bloom{animation-play-state:paused}
+@keyframes rz-cover-drift{0%{transform:translate3d(-4%,-3%,0) scale(1.03)}to{transform:translate3d(5%,5%,0) scale(1.13)}}
+@media(prefers-reduced-motion:reduce){
+ .rz-cover__bloom{animation:none!important;will-change:auto}
+ .rz-cover__field,.rz-cover__pattern{transform:none!important}
+ .rz-cover__light{opacity:0!important}
+}

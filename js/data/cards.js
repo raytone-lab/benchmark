@@ -1,0 +1,3260 @@
+/* spark/site/js/data/cards.js — 由 tools/build.py 生成，勿手改。mode=public schema=1 generated=2026-12-03T11:34:24+0800 */
+window.RZ_DATA = window.RZ_DATA || {};
+window.RZ_DATA.cards = {
+ "bge-m3": {
+  "slug": "bge-m3",
+  "title": "BGE-M3",
+  "measured": null,
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "向量",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "稠密",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.10",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "4.3G 权重(gmu.35)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单条 3.68ms（1.89×）；8 条批量 6.26ms（2.75×）；8 并发 589.0 req/s（1.60×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "C8=149.8rps/C4=211.3rps(我方)；配方 589rps；批量8=53.0ms",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "bge-reranker-v2-m3": {
+  "slug": "bge-reranker-v2-m3",
+  "title": "BGE-Reranker-v2-M3",
+  "measured": null,
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "重排",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.12",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "2.2G 权重(gmu.35)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单次重排 3.81ms（2.75×）；8 文档 4.25ms（2.88×）；8 并发 402.3 req/s（1.67×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "我方=query+3文档 /v1/rerank；冷启 2.06s；排序正确(top 0.970)",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "blip": {
+  "slug": "blip",
+  "title": "BLIP 图片描述",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "描述",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单图 60.67ms（3.31×）；4 并发 143.83ms（5.42×）；4 图批量 107.81ms",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 transformers 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）。口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>transformers 5.17 BlipForConditionalGeneration（无条件描述，max_length 20）<\/strong>，输入=官方 demo.jpg（496,395B）；base：fp32 单图 P50 63.4ms/P95 64.36，fp16 51.05/51.67；large：fp32 105.92/106.97，fp16 68.58/69.57；4 图批量 base fp32 145.6ms（36.4ms/图）、base fp16 102.7ms、large fp32 295.7ms、large fp16 143.6ms；4 线程并发 base fp32 10.09 条/s（fp16 9.04）、large 6.81–6.91 条/s。输出「a woman sitting on the beach with her dog」逐次一致。对照参考txt #45（单图 60.67ms、4 并发 143.83ms、4 图批量 107.81ms）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>transformers 5.17 BlipForConditionalGeneration（无条件描述，max_length 20）<\/strong>，输入=官方 demo.jpg（496,395B）",
+   "base：fp32 单图 P50 63.4ms/P95 64.36，fp16 51.05/51.67",
+   "large：fp32 105.92/106.97，fp16 68.58/69.57",
+   "4 图批量 base fp32 145.6ms（36.4ms/图）、base fp16 102.7ms、large fp32 295.7ms、large fp16 143.6ms",
+   "4 线程并发 base fp32 10.09 条/s（fp16 9.04）、large 6.81–6.91 条/s"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "campp": {
+  "slug": "campp",
+  "title": "CAM++",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "声纹",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "3s 3.61×；10s 25.3→4.46ms（5.68×）；30s 71.2→7.13ms（9.99×）；60s 144.0→14.22ms（10.13×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）。口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>funasr 1.4.29 AutoModel（GPU，fp32，685 万参数）<\/strong>：输入=官方示例 speaker1_a 平铺到指定时长；3s P50 13.22ms/P95 13.43、10s 16.36/16.54、30s 24.58/25.83、60s 44.87/46.44；向量 192 维；余弦相似：同说话人两段 0.6935、异说话人 −0.0842。<strong>批处理吞吐<\/strong>（10s，batch_size=n）：b4 41.67ms（96.0 条/s）、b8 83.66ms（95.6）、b16 175.05ms（91.4）、b32 352.84ms（90.7）；线程并发（非批处理）C4 42.57/C8 32.43 rps。对照参考txt #26（10s 4.46ms、30s 7.13ms、60s 14.22ms）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>funasr 1.4.29 AutoModel（GPU，fp32，685 万参数）<\/strong>：输入=官方示例 speaker1_a 平铺到指定时长",
+   "3s P50 13.22ms/P95 13.43、10s 16.36/16.54、30s 24.58/25.83、60s 44.87/46.44",
+   "向量 192 维",
+   "余弦相似：同说话人两段 0.6935、异说话人 −0.0842",
+   "<strong>批处理吞吐<\/strong>（10s，batch_size=n）：b4 41.67ms（96.0 条/s）、b8 83.66ms（95.6）、b16 175.05ms（91.4）、b32 352.84ms（90.7）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "confucius4-r2t2": {
+  "slug": "confucius4-r2t2",
+  "title": "Confucius4-R2T2",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "ASR",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.17",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 3.9GiB；宿主可用内存降 65.1G(gmu 0.5)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单路 286.7→163.1ms（1.76×，41.3× 实时）；4并发 1140.9→212.6ms（5.37×）；流式 2.03×",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "许可=网易有道模型使用许可（MAU&gt;1 亿须另议）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 引擎直起（vLLM 0.30.0 镜像 8a69ffad015f；非流式 /v1/chat/completions，system 提示 <code>&lt;|audio_start|&gt;ASR&lt;|audio_end|&gt;{Chinese|English}<\/code>，temperature 0、max_tokens 1024；16k/16bit 单声道 wav）。输入：asr_zh.wav 4.204s（sha256 46dbc998…）；asr_en_16k.wav 15.051s（48k/24bit 源经 3 点均值抽取转 16k/16bit，sha256 8571c94e…）。<strong>离线整段转写<\/strong>（arch Qwen3ASRForConditionalGeneration，vLLM 原生 qwen3_asr；基座=Qwen3-ASR-1.7B）：中文 P50 229.1ms/P95 231.4ms（n=20，首请求 269ms）、RTF 0.0545，C4 18.60/C8 33.68 rps（3 轮中位）；英文 P50 911.3ms/P95 915.7ms（首请求 928ms）、RTF 0.0605，C4 5.13/C8 9.91 rps；输出 11/46 token，转写与 Qwen3-ASR 一致（中文输出前缀为「language None」而非「language Chinese」）。启动：就绪 133s（eager 权重加载 1.48s）；KV 池 496,160 token。<strong>未测：流式（160ms 分块、U=0/1）<\/strong>——官方 <code>r2t2<\/code> 包（仓 main，Apache-2.0）钉 vLLM 0.14.0/transformers 4.57.6，仓内预编译件标注 platform=Linux x86_64（11-29 仓树核实），GB10 装不了；按其 vLLM 后端状态机移植的 HTTP 客户端在 vLLM 0.30 上跑通但输出全空（一次性识别也空、单次仅 21–30ms；是音频未挂上还是空 system 提示不出字未验证），这批时延判无效、不采用。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 引擎直起（vLLM 0.30.0 镜像 8a69ffad015f；非流式 /v1/chat/completions，system 提示 <code>&lt;|audio_start|&gt;ASR&lt;|audio_end|&gt;{Chinese|English}<\/code>，temperature 0、max_tokens 1024；16k/16bit 单声道 wav）",
+   "输入：asr_zh.wav 4.204s（sha256 46dbc998…）",
+   "asr_en_16k.wav 15.051s（48k/24bit 源经 3 点均值抽取转 16k/16bit，sha256 8571c94e…）",
+   "<strong>离线整段转写<\/strong>（arch Qwen3ASRForConditionalGeneration，vLLM 原生 qwen3_asr；基座=Qwen3-ASR-1.7B）：中文 P50 229.1ms/P95 231.4ms（n=20，首请求 269ms）、RTF 0.0545，C4 18.60/C8 33.68 rps（3 轮中位）",
+   "英文 P50 911.3ms/P95 915.7ms（首请求 928ms）、RTF 0.0605，C4 5.13/C8 9.91 rps",
+   "输出 11/46 token，转写与 Qwen3-ASR 一致（中文输出前缀为「language None」而非「language Chinese」）",
+   "启动：就绪 133s（eager 权重加载 1.48s）",
+   "KV 池 496,160 token"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "decision-3.0": {
+  "slug": "decision-3.0",
+  "title": "Decision-3.0",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "决策",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "0.6B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "BF16 主干+FP32 readout（参考称峰值 5.2GiB）",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "短文本 10.52ms/长文本 45.74ms/图片 66.96ms/视频 62.95ms；提速 1.17-1.86×",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 AutoModel.system_one 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）。口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>transformers 5.17.0 AutoModel.from_pretrained(trust_remote_code) 的 system_one<\/strong>（无 flash-linear-attention，PyTorch 参考实现；加载 205s 含自检）：文本 1 问（choice 3 项）P50 7.29ms/P95 8.0（首请求 9.7s 预热）；3 问（choice+noul+score）13.01/13.8；16 问 75.39/77.28；图片（仓内 example-receipt.png）3 问 273.94/277.95、8 问 745.54/749.04；视频（仓内 example-video.mp4）2 问 112.47/114.04。线程并发：文本 1 问 C8 35.42/C16 32.22 条/s；图片 3 问 C4 3.74 条/s。对照参考txt（MI325X：文本 1 问 6.6/16 问 22.4、图片 1 问 58.6/8 问 267、视频 274ms；RPS 142）=跨硬件跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>transformers 5.17.0 AutoModel.from_pretrained(trust_remote_code) 的 system_one<\/strong>（无 flash-linear-attention，PyTorch 参考实现；加载 205s 含自检）：文本 1 问（choice 3 项）P50 7.29ms/P95 8.0（首请求 9.7s 预热）",
+   "3 问（choice+noul+score）13.01/13.8",
+   "16 问 75.39/77.28",
+   "图片（仓内 example-receipt.png）3 问 273.94/277.95、8 问 745.54/749.04",
+   "视频（仓内 example-video.mp4）2 问 112.47/114.04"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "deepseek-v4.1-flash-1017": {
+  "slug": "deepseek-v4.1-flash-1017",
+  "title": "DeepSeek-V4.1-Flash-1017 / ds41f",
+  "measured": null,
+  "facts": [
+   {
+    "k": "状态",
+    "v_html": "在产",
+    "items_html": []
+   },
+   {
+    "k": "权重",
+    "v_html": "<code>Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw<\/code> 210.6GB+ Engram draft 分片 47/48 各 101.5GB/节点。",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "TensorFold（镜像 <code>exl3-tp2-928adbd0e57d<\/code> 本地 build，GHCR 未发布）；容器 <code>dsv41-1017-exl3-tf<\/code> 双机；",
+    "items_html": []
+   },
+   {
+    "k": "拓扑 / TP",
+    "v_html": "2×GB10 TP2，CX7 双 rail RoCE。",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "窗 524288 / KV 池 2105344（R2 翻倍，canary 转正）。",
+    "items_html": []
+   },
+   {
+    "k": "吞吐",
+    "v_html": "C1 60.4（bench.py 短提示）/ fresh 79.45 / 45K 续写 55.7；<strong>C4 聚合 135.8 ≈ C5 133.76（验收过）<\/strong>；<strong>C8 不可测<\/strong>（每节点仅剩 6.7/8.2GiB）；冷 prefill ~2070-2145 tok/s；MTP accept 62.5-76%（窗口样本）；逐出回访 restore 1.0-2.0s（vs 冷算 74×）；TTFT p50 2.65s（真实流量口径）。",
+    "items_html": []
+   },
+   {
+    "k": "MTP 分档",
+    "v_html": "DSpark 草稿（checkpoint 自带，DRAFTS=1）；code/prose/chat×on/off 未分格单测（缺口；sparkDash 散文 74.9/code 109.9 为 Mia 官方线数字）。",
+    "items_html": []
+   },
+   {
+    "k": "内存",
+    "v_html": "\"105.04G/节点\"为外部 tonyd2wild 栈口径（GiB，非 EAQ 权重，仅参考）；MemAvailable 启动 ~4.4GiB→负载下平台 2.9-3.5GiB、大 prefill 瞬时再下探 ~1GiB（负载型瞬态，非慢漏）。",
+    "items_html": []
+   },
+   {
+    "k": "质量",
+    "v_html": "score100 94.9（compass v20.16.0，flash-local 参照 90.5）；thinking-on 走 delta.reasoning_content；function calling 干净。",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "comm-049（Mia 官方线：C1 散文 74.9/code 109.9、C4 130/155.5、冷 prefill 2000-2183）/x-125/x-088/x-129 等。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "C1 60.4（bench.py 短提示）/ fresh 79.45 / 45K 续写 55.7",
+   "<strong>C4 聚合 135.8 ≈ C5 133.76（验收过）<\/strong>",
+   "<strong>C8 不可测<\/strong>（每节点仅剩 6.7/8.2GiB）",
+   "冷 prefill ~2070-2145 tok/s",
+   "MTP accept 62.5-76%（窗口样本）",
+   "逐出回访 restore 1.0-2.0s（vs 冷算 74×）",
+   "TTFT p50 2.65s（真实流量口径）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "html": "<strong>参考txt #1 对位<\/strong>（未审查版 v0.1.35，双机 TP2）：单流 code 64.84 / 8并发 91.95 / 32K prefill 1500.0 / TTFT 0.261s——配方栈（未审查版+DSpark）与我方 TF 栈不同，仅作对照不可比大小。",
+        "items": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "embeddinggemma-2": {
+  "slug": "embeddinggemma-2",
+  "title": "EmbeddingGemma-2",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "向量",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bf16 权重 1.42GiB（7.44 亿参数）；加载后宿主可用内存降约 3.1G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "文本 3.26ms（1.41×）；图片 22.50ms（3.64×）；音频 10.43ms（1.33×）；视频 38.18ms（3.34×）；4 图批量 90.30ms（3.82×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，transformers 5.24.1，sentence-transformers 6.3.0，bf16，GB10 sm_121）。口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>SentenceTransformer（repo id 加载，bf16）<\/strong>，输出 768 维 L2 归一化：<strong>文本（prompt=query）P50 14.12ms/P95 14.98ms（首请求 15.6s 预热）<\/strong>；document 14.02ms、SearchQuery 14.07ms；长文本（约 600 字）15.63/16.09ms；图片（blip_demo.jpg）78.88/80.19ms；音频（4.2s 16k）33.35/34.03ms；视频（d3 仓内示例 mp4）130.71/133.29ms；4 图批量 340.33ms（85.1ms/图）。余弦：相关句 0.9133、无关句 0.5389、同句重复 1.0。4 线程并发（文本，非批处理）28.39/C8 19.3 条/s。对照参考txt #39（文本 3.26、图片 22.50、音频 10.43、视频 38.18、4 图批量 90.30ms）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，transformers 5.24.1，sentence-transformers 6.3.0，bf16，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>SentenceTransformer（repo id 加载，bf16）<\/strong>，输出 768 维 L2 归一化：<strong>文本（prompt=query）P50 14.12ms/P95 14.98ms（首请求 15.6s 预热）<\/strong>",
+   "document 14.02ms、SearchQuery 14.07ms",
+   "长文本（约 600 字）15.63/16.09ms",
+   "图片（blip_demo.jpg）78.88/80.19ms",
+   "音频（4.2s 16k）33.35/34.03ms"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "flint": {
+  "slug": "flint",
+  "title": "Flint",
+  "measured": "2026-11-25",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "llm",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "40B-A2.5B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "int4(22G 盘占,config 无 quant 字段=整档文件)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.6 / vLLM dev 实测线",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "22G 权重（他方栈未记峰）",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单流 198.32→231.50（+16.7%，txt 写 +16.3% 为其自身算术误）；8并发 390.12→412.54（+5.7%）；8K prefill 1528→1691.3（+10.7%）；TTFT 506.7→469.6ms",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "x-104~108（llm-speed/Kapitsa/rec 线：NVFP4 179.4@4090 等）",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "权重在盘；11-25 vLLM A/B 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-25 DGX Spark 采收他方 fast_head A/B：<strong>stock 单流 95.4 / C8 367.4 / prefill8K 9025 / TTFT 59.9-911.5ms；fast-head（kernel nv4，头压缩 173MB）单流 123.3（+29.2%）/ C8 401.9（+9.4%）/ prefill8K 9092 / TTFT 57.0-905.3ms<\/strong>。口径：他方 bench.py（temp1.0/top_p0.95/top_k20/ignore_eos/256tok；C8=Barrier 同步聚合 median5；prefill=引擎 /metrics 隔离）；⚠ 与 pi-H3 smoke(45G) 共栖非独占（A/B 内部公平，绝对值带共栖注记）；无 MTP；引擎 image=local/vllm-openai:dev（commit unknown）。对照参考txt #9（单流 231.5/C8 412.5/prefill 1691.3）=跨 harness 只报对照不断言；我方 C8 401.9≈配方 412.5（-2.6%）。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-25 DGX Spark 采收他方 fast_head A/B：<strong>stock 单流 95.4 / C8 367.4 / prefill8K 9025 / TTFT 59.9-911.5ms<\/strong>",
+   "fast-head（kernel nv4，头压缩 173MB）单流 123.3（+29.2%）/ C8 401.9（+9.4%）/ prefill8K 9092 / TTFT 57.0-905.3ms****",
+   "口径：他方 bench.py（temp1.0/top_p0.95/top_k20/ignore_eos/256tok；C8=Barrier 同步聚合 median5；prefill=引擎 /metrics 隔离）",
+   "⚠ 与 pi-H3 smoke(45G) 共栖非独占（A/B 内部公平，绝对值带共栖注记）",
+   "无 MTP",
+   "引擎 image=local/vllm-openai:dev（commit unknown）",
+   "对照参考txt #9（单流 231.5/C8 412.5/prefill 1691.3）=跨 harness 只报对照不断言",
+   "我方 C8 401.9≈配方 412.5（-2.6%）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "funasr-zh-stack": {
+  "slug": "funasr-zh-stack",
+  "title": "FunASR zh-stack",
+  "measured": null,
+  "facts": [
+   {
+    "k": "状态",
+    "v_html": "在产",
+    "items_html": []
+   },
+   {
+    "k": "权重",
+    "v_html": "<code>models--iic--funasr-zh-stack/snapshots/5b586a5b…/iic/<\/code> 四模型 50 文件 1.33G（50→Jetson AGX Thor tar 流 md5 闭合）。",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "<code>FunASR 本地镜像<\/code>（server v4=50 的 24879B 同源+v4.1 修复）。",
+    "items_html": []
+   },
+   {
+    "k": "拓扑 / TP",
+    "v_html": "1×AGX Thor，CPU 推理，TP1。",
+    "items_html": []
+   },
+   {
+    "k": "指标",
+    "v_html": "暖请求 1.2-1.4s；/health 200 四模型在位。RTF/并发路数未按参考txt 口径测（缺口）。",
+    "items_html": []
+   },
+   {
+    "k": "内存",
+    "v_html": "docker 帽 8G（实跑 3.43G）。",
+    "items_html": []
+   },
+   {
+    "k": "配方对位（参考）",
+    "v_html": "#18-20（SenseVoiceSmall/Nemotron 3.5 Transcribe/Qwen3-ASR）为<strong>不同家族<\/strong>的 ASR 配方，仅作指标口径对照（如 #18 22s WAV 9.18ms/8 并发 388rps）；复测时按同口径补 RTF+并发。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "暖请求 1.2-1.4s",
+   "/health 200 四模型在位",
+   "RTF/并发路数未按参考txt 口径测（缺口）"
+  ],
+  "sections": [],
+  "withheld": true
+ },
+ "gemma-4-26b-a4b": {
+  "slug": "gemma-4-26b-a4b",
+  "title": "Gemma-4-26B-A4B-IT",
+  "measured": null,
+  "facts": [],
+  "highlights_html": [],
+  "sections": [
+   {
+    "h_html": "综述",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "引擎",
+       "配置",
+       "单流",
+       "C4",
+       "C8",
+       "口径"
+      ],
+      "rows": [
+       [
+        "vLLM 0.32.0+MTP3（CapyCTL 0.1.12 配方，<strong>未实测<\/strong>）",
+        "capyctl r3+assistant 草稿+fp8KV+131072",
+        "<strong>79.56<\/strong>（shipped 复测 76.36）",
+        "184.9",
+        "<strong>302.3<\/strong>（shipped 297.10）",
+        "配方：8×短提示贪心流式中位"
+       ],
+       [
+        "（对照）SGLang 0.5.22 NVIDIA 官方 NVFP4 无草稿",
+        "—",
+        "29.47",
+        "—",
+        "167.67",
+        "配方"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "withheld": false
+ },
+ "glm-5.3-flash": {
+  "slug": "glm-5.3-flash",
+  "title": "GLM-5.3-Flash",
+  "measured": "2026-11-26",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "llm",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "320B-A18B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "EXL3:4bpw-TF(164G,双机)/SAGE 2.49bpw(104.5G,单机)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.5.28（双机）/TF v0.6.0 单机尝试",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "2",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "1048576窗",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "104.5G(SAGE)/164G(4bpw,双机)；起服后 head 可用余 ~13G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单流 61.42→62.45（+1.7%）；8并发 128.91→134.99（+4.7%）；8K/32K prefill 1193.9/1255.8；TTFT 0.183s",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "x-012/x-017/x-041/x-067（2×Spark 实测 C1 54-61）；x-061（RED-SNOW 单机 2.49bpw 27.5-45.2=ExLlama 线）",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "双档权重均已落；单机臂 11-28 判 No-Go；",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-26 DGX Spark 单机尝试：<strong>args 校验过、load 硬拒<\/strong>——TF glm53 CUDA 引擎只读「4-bit mcg-codebook 路由专家」EXL3（Mia 格式），SAGE 2.49bpw 为 bits 2/codebook mul1/scope None 变体，引擎无此 recipe（官方指路 recipe book 自写）。2.49bpw 质量低于在盘 4bpw-TF 双机档。<strong>重启触发条件<\/strong>：上游 TF 加 SAGE recipe，或 exllamav3 发布 sm_121 wheel 且声明 glm53 MoE EXL3 支持（届时=15 分钟纸面核查+装载验证，非建栈立项）。SAGE 104.5G 权重留盘不删。<strong>① DRAFTER=mtp、PARALLEL=1<\/strong>：首启 364s（含算子编译，权重 ~90s）；C1 greedy 关思考 512tok code 59.1/56.4/59.1、prose 45.9/43.6/44.0 tok/s（MTP 每轮 2.0-2.9 token）；T=0.7 开思考 1024tok prose 44.3/48.1、code 49.2/51.0；TTFT 0.18-0.22s；冷 prefill（prompt_tokens/TTFT）8K 1906/1787、16K 1997/1890、32K 1998/2008、64K 1947（34.4s）、128K 1908（70.2s）。<strong>② --no-drafts --parallel 4<\/strong>（重启 121s）：C1 37.4(code)/37.2(prose)；C2 每路 26.7-27.6、聚合 52.9/54.3；C4 每路 18.4-18.6、聚合 73.1/73.4；prefill 8K 2067、32K 2151、128K 2089（64.0s）；同批 8 条提示单发/4 并发/再单发逐字节一致；解码旁 33K 冷 prefill：36.96→20.00 tok/s、最长 token 间隔 0.111→0.219s。功能冒烟 7/7。MTP 对无草稿单流：code +56%、prose +20%；head 最低可用内存 ~12G（128K prefill 期间）。prefill 与 README 表（8K 1952/32K 1979/128K 1838）同口径大致相当。新配方 GLM-5.3-Flash-DGX-Sparks-1104@6c55c20d（TensorFold 1.1.9 Zig 引擎，须在 GB10 上 docker build）未做。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-26 DGX Spark 单机尝试：<strong>args 校验过、load 硬拒<\/strong>——TF glm53 CUDA 引擎只读「4-bit mcg-codebook 路由专家」EXL3（Mia 格式），SAGE 2.49bpw 为 bits 2/codebook mul1/scope None 变体，引擎无此 recipe（官方指路 recipe book 自写）",
+   "2.49bpw 质量低于在盘 4bpw-TF 双机档",
+   "<strong>重启触发条件<\/strong>：上游 TF 加 SAGE recipe，或 exllamav3 发布 sm_121 wheel 且声明 glm53 MoE EXL3 支持（届时=15 分钟纸面核查+装载验证，非建栈立项）",
+   "SAGE 104.5G 权重留盘不删",
+   "<strong>① DRAFTER=mtp、PARALLEL=1<\/strong>：首启 364s（含算子编译，权重 ~90s）",
+   "C1 greedy 关思考 512tok code 59.1/56.4/59.1、prose 45.9/43.6/44.0 tok/s（MTP 每轮 2.0-2.9 token）",
+   "T=0.7 开思考 1024tok prose 44.3/48.1、code 49.2/51.0",
+   "TTFT 0.18-0.22s"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "gpt-oss-120b": {
+  "slug": "gpt-oss-120b",
+  "title": "gpt-oss-120b",
+  "measured": null,
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "extra",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "120B-A5.1B MoE",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "MXFP4 原生(61G)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "vLLM 实测线",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "61G 权重；峰≈94G(gmu.78)",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-26 坏片定位修复+全臂复测完成",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "indextts-2.5": {
+  "slug": "indextts-2.5",
+  "title": "IndexTTS-2.5",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "TTS",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "主权重 5.2G + w2v-bert 2.3G + BigVGAN 3.4G；bf16；加载后宿主可用内存降约 7.3G，CUDA 峰值分配 4.98G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "中短 1.30→0.49s（2.66×）；英短 1.67→0.60s（2.81×）；长句 9.52→2.06s（最高 4.62×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成（路线 B）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "GB10 sm_121。调用=<code>IndexTTS2(cfg_path, model_dir, use_bf16=True, use_cuda_kernel=False)<\/code>（use_cuda_kernel=False 是官方 CLI 默认；不传则缺省 True，会 JIT 编 BigVGAN 的 CUDA 核——本镜像缺 cuda_profiler_api.h/Python.h，编译失败后回退）。口径：时延=<code>tts.infer<\/code> 调用墙钟（文本归一化+GPT 生成→s2mel→BigVGAN，到拿全 22050Hz 音频，不落盘），热态串行 P50/P95；参考音频=官方示例 examples/voice_01.wav（sha256 e33e6ee0107a1dd5）。<strong>中文短句<\/strong>（18 字）→ 4.23s 音频：P50 1578.0ms/P95 1616.7ms（n=10，首请求 19.26s 为预热），RTF 0.373；<strong>中文长段<\/strong>（约 66 字）→ 13.05s：4817.2/5197.8ms（n=5），RTF 0.369；<strong>英文短句<\/strong>（44 字符）→ 2.83s：1170.7/1203.8ms，RTF 0.413。官方分阶段耗时（热态一次）：短句 GPT 生成 0.88s / s2mel 0.50s / BigVGAN 0.12s；长段 3.21 / 1.32 / 0.43s。流式首块与整段几乎同刻（短句首块 1538.7ms 时已是 3.87s 音频；长段 5080ms/12.66s）——该版本对 120 token 以内的文本不提前出首块。4 线程并发（同实例、中文短句；非官方服务形态，仅作参考）0.51 条/s（各轮 0.42–0.55，单条 4.9–9.4s），线程互拖严重。<strong>加载 422s<\/strong>（两轮一致 426/422s），耗时在 Wav2Vec2-Bert 的 <code>.to(cuda)<\/code>：把 transformers 的 safetensors 读取换成 os.pread 也无效，而随机初始化的同结构模型 <code>.to(cuda)<\/code> 只要 0.09s——根因未定位。⚠ 坑：① 官方前端在 Linux 上 import WeTextProcessing（pynini 无 aarch64 轮子）——只在 TextNormalizer.load 调用期间临时把 platform.system 伪装成 Darwin 走 wetext；★torch 必须在伪装之前导入（否则 torch 去找 .dylib 报 OSError）；② 官方包对 transformers 钉 4.52.1，系统的 5.17 缺 OffloadedCache；③ 包内有惰性 import（构造时才走 s2mel→dac→audiotools→flatten_dict/tensorboard），只测 <code>import indextts.infer_v2_5<\/code> 会漏，且 pkgutil.walk_packages 会吞掉子包的 ImportError，须按文件枚举模块。对照参考txt #30（中短 0.49s、英短 0.60s、长句 2.06s）=跨 harness 只并排；我方原生 PyTorch 路径明显慢于配方参考。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "GB10 sm_121",
+   "调用=<code>IndexTTS2(cfg_path, model_dir, use_bf16=True, use_cuda_kernel=False)<\/code>（use_cuda_kernel=False 是官方 CLI 默认；不传则缺省 True，会 JIT 编 BigVGAN 的 CUDA 核——本镜像缺 cuda_profiler_api.h/Python.h，编译失败后回退）",
+   "口径：时延=<code>tts.infer<\/code> 调用墙钟（文本归一化+GPT 生成→s2mel→BigVGAN，到拿全 22050Hz 音频，不落盘），热态串行 P50/P95",
+   "参考音频=官方示例 examples/voice_01.wav（sha256 e33e6ee0107a1dd5）",
+   "<strong>中文短句<\/strong>（18 字）→ 4.23s 音频：P50 1578.0ms/P95 1616.7ms（n=10，首请求 19.26s 为预热），RTF 0.373",
+   "<strong>中文长段<\/strong>（约 66 字）→ 13.05s：4817.2/5197.8ms（n=5），RTF 0.369",
+   "<strong>英文短句<\/strong>（44 字符）→ 2.83s：1170.7/1203.8ms，RTF 0.413",
+   "官方分阶段耗时（热态一次）：短句 GPT 生成 0.88s / s2mel 0.50s / BigVGAN 0.12s"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "inkling-2-mini": {
+  "slug": "inkling-2-mini",
+  "title": "Inkling-2-Mini",
+  "measured": null,
+  "facts": [],
+  "highlights_html": [],
+  "sections": [
+   {
+    "h_html": "综述",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "引擎",
+       "草稿/量化档",
+       "单流",
+       "C4",
+       "C8",
+       "prefill8K",
+       "TTFT128",
+       "启动"
+      ],
+      "rows": [
+       [
+        "<strong>TensorFold<\/strong>（MiaAI 配方，11-26 实测）",
+        "DFlash2+fp8KV",
+        "<strong>54.3<\/strong>",
+        "88.0",
+        "131.1",
+        "<strong>3407.5<\/strong>",
+        "<strong>105.5ms<\/strong>",
+        "<strong>19.2s<\/strong>"
+       ],
+       [
+        "sglang（PR#51926 在役候选）",
+        "DSpark",
+        "~44",
+        "—（缺口）",
+        "<strong>~362<\/strong>",
+        "—",
+        "—",
+        "4.5min（prefault 后）"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "withheld": false
+ },
+ "kokoro-82m-zh": {
+  "slug": "kokoro-82m-zh",
+  "title": "Kokoro-82M-v1.1-zh",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "TTS",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "82M",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.2",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "fp32 权重 312MB（8181 万参数）；加载后宿主可用内存降约 2.5G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "中文短句 83.5→26.6ms（3.14×）；长句 3.24×；英文短句 30.7ms（3.02×）；流式首字节 3.31×；4并发 15.9→44.3 条/s",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成（中文档+英文档）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）。口径：时延=被测函数墙钟（G2P+合成到拿全 24kHz 音频，不含写盘），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>KPipeline（GPU，fp32，24kHz）<\/strong>，中/英文各一条、同一模型（lang_code=z / a）。中文音色 zf_001：中文短句（19 字）→ 4.92s 音频，P50 50.95ms/P95 53.26ms（首请求 1.43s 预热），RTF 0.0103；中文长段（约 70 字）→ 14.97s 音频，184.97/186.34ms，RTF 0.0124；两段文本（换行分块）→ 10.15s 音频，合计 107.41ms，<strong>首块 48.14ms<\/strong>。英文音色 af_maple（43 字符）→ 3.50s 音频，41.40/45.04ms（首请求 64ms），RTF 0.0118。4 线程并发（中文短句，非批处理）13.06/C8 14.95 条/s。三轮复测波动：中文短句 50.65–51.59ms、C4 13.1–15.2 条/s。⚠ 坑：misaki 英文前端初始化会触网下 spaCy 模型（raw.githubusercontent 被重置）——预先从 GitHub Release 装 en_core_web_sm-3.8.0 即可；KPipeline 按 repo id 走 hf_hub_download，本地目录须链成 HF 缓存快照；该仓英文音色只有 af_maple/af_sol（af_heart 不存在）。对照参考txt #28（中文短句 83.5→26.6ms、英文短句 30.7ms、4 并发 15.9→44.3 条/s）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（G2P+合成到拿全 24kHz 音频，不含写盘），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>KPipeline（GPU，fp32，24kHz）<\/strong>，中/英文各一条、同一模型（lang_code=z / a）",
+   "中文音色 zf_001：中文短句（19 字）→ 4.92s 音频，P50 50.95ms/P95 53.26ms（首请求 1.43s 预热），RTF 0.0103",
+   "中文长段（约 70 字）→ 14.97s 音频，184.97/186.34ms，RTF 0.0124",
+   "两段文本（换行分块）→ 10.15s 音频，合计 107.41ms，<strong>首块 48.14ms<\/strong>",
+   "英文音色 af_maple（43 字符）→ 3.50s 音频，41.40/45.04ms（首请求 64ms），RTF 0.0118"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "lfm2.5-24b": {
+  "slug": "lfm2.5-24b",
+  "title": "LFM2.5-24B-A2B",
+  "measured": null,
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "extra",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "24B-A2B MoE",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(45G)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "vLLM 实测线",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "45G 权重(gmu.45)",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-26 全标准臂；vLLM 原生认 LFM 架构",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "minicpm5-2b": {
+  "slug": "minicpm5-2b",
+  "title": "MiniCPM5-2B",
+  "measured": "2026-11-25",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "llm",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "2B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.8 / vLLM 实测线；llama.cpp b11221",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "4.7G 权重；峰≈54G(gmu.45)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单流 79.24→85.54（+8.0%）；1.5K TTFT 330.6→183.2ms（-44.6%）；5K TTFT 1.20→0.68s（-43.2%）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-25 vLLM 实测完成；",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "C8 聚合 391.0；prefill8K 冷 12500（引擎 /metrics 隔离）；TTFT128 26.7ms/TTFT8192 659.3ms<strong>；smoke 17×23 ✓。口径=bench2.py（沿 flint-bench 同族+补 C4 臂：temp1.0/top_p0.95/top_k20/ignore_eos；C4/C8=Barrier 聚合 median3/5）。⚠ 与 pi-H3 smoke(45G) 共栖；对照参考txt #12（单流 85.5/TTFT5K 680ms）=跨 harness 只报对照不断言（我方 TTFT8K 659ms≈其 5K 680ms 量级）。原配方(TF 系)未复现=双轨记账；计时=固定输出 256 token（ignore_eos、temperature 0、流式），先一次不计时预热，并发 1/2/4/8 每档 c×4 个请求；前四档 3 遍取中位数，Ttimms 转换版只测 1 遍；单流解码=/metrics 的 tokens_predicted 增量÷解码计时增量，并发 8 合计=该档单请求引擎速率×8；提示=中文技术支持对话 1009–1088 token。读数（单流 / 并发 8 合计，tok/s）：Q8_0 89.4/433.6；Q4_K_M 129.1/563.5；WhiskyAKM NVFP4 144.9/626.3；axteam NVFP4A16 转换件 124.3/535.8；Ttimms NVFP4 转换件 124.1/561.7（n=1）。（三个 NVFP4 件里，axteam 与 Ttimms 两份是只量化权重的 NVFP4 W4A16）并发 1/2/4 各遍相差 ±1% 以内，并发 8 波动大。NVFP4 在 GB10 上默认是 4 位激活；同一文件改 8 位激活的三遍中位数：WhiskyAKM 144.3/591.1、axteam 124.0/516.3。GB10 整机内存峰值未采；有的是 llama-server 进程显存峰值（台架配置：上下文 65536、8 槽；nvidia-smi 逐进程读数，统一内存下即它实际占走的内存）：Q8_0 5233 / Q4_K_M 4297 / WhiskyAKM NVFP4 4225 / axteam 转换件 4525 / Ttimms 转换件 4525 MiB（spark lane 已从其 apps.csv 复算，一致）。首次启动 3s、第二次 2s 就绪；MemAvailable 9.8→7.5G，停后 9.7G；17×23 答 391，工具调用解码 133tok/s，150 字短文 129/133tok/s；配方 1917 字节、sha256 6818e9e4…、82 本地钥匙签名；停后端口与容器回收干净，两个在役实例未重启。各跑法的键、环境变量与读数已逐个对过（124.3/535.8 是 axteam 转换件默认 4 位激活那一组）。签名有效与 82 上的各项读数出自其日志，spark lane 未登录 82 复核。<\/strong>spark lane 对账<strong>：① 文件身份对上游一致——openbmb/MiniCPM5-2B-GGUF 的 Q8_0（2,679,710,688B，sha256 c5415f89…）与 Q4_K_M（1,561,318,368B，ec2d5801…）对 ModelScope 清单（配方按 Hub 提交 8ad02b78… 取源，ModelScope 按文件修订列出，两边字节数与 sha256 相同），WhiskyAKM NVFP4（1,490,357,184B，57bd0d29…）对 HF 清单；<\/strong>",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "C8 聚合 391.0",
+   "prefill8K 冷 12500（引擎 /metrics 隔离）",
+   "TTFT128 26.7ms/TTFT8192 659.3ms****",
+   "smoke 17×23 ✓",
+   "口径=bench2.py（沿 flint-bench 同族+补 C4 臂：temp1.0/top_p0.95/top_k20/ignore_eos；C4/C8=Barrier 聚合 median3/5）",
+   "⚠ 与 pi-H3 smoke(45G) 共栖",
+   "对照参考txt #12（单流 85.5/TTFT5K 680ms）=跨 harness 只报对照不断言（我方 TTFT8K 659ms≈其 5K 680ms 量级）",
+   "原配方(TF 系)未复现=双轨记账"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "minimax-h3": {
+  "slug": "minimax-h3",
+  "title": "MiniMax-H3 / pi-H3",
+  "measured": null,
+  "facts": [
+   {
+    "k": "状态",
+    "v_html": "在产",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [],
+  "sections": [],
+  "withheld": true
+ },
+ "minimax-h3-image": {
+  "slug": "minimax-h3-image",
+  "title": "MiniMax-H3-Image",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "图像",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "图像DiT",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.7",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 45.9GiB（int8 DiT 19.5+int8 文本编码器 25.3+VAE 1.1）；宿主可用内存峰值降 47.5/48.0/48.5GiB（1024²/2048²/4096²）；开提示词增强约 57GiB",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "2048×2048 6 步 13.54→7.84s（1.73×）；显存峰值降 39.8GB",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "未常驻（测完即停）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "权重=ModelScope <code>Comfy-Org/MiniMax-H3-Image<\/code>（9 文件 95.1GiB，全 sha256 对清单 9/9）。工作流=官方 T2I：UNETLoader+CLIPLoader(type minimax)+VAELoader(fp16)+MiniMaxH3ImageConditioning+ConditioningZeroOut+KSampler（6 步/CFG 1/euler/simple/denoise 1）+VAEDecode。计时口径：pipe=WS 收到 execution_start 到开始存盘（文本编码+采样+VAE 解码，不含 HTTP 与 PNG 写盘）；全程=POST 到 execution_success，比 pipe 多 0.1–1.7s；每档 10 次（4096² 为 5 次）轮换 4 条提示词，三条短提示词（31/94/207 字符）合并给 P50/P95、官方默认提示词（3308 字符）单列；文本编码命中节点缓存的 1 次不计入时延。<strong>四臂主表（P50/P95，秒，全部出图）<\/strong>——<strong>A=官方默认<\/strong>（int8_convrot DiT 19.5GiB+int8_convrot 32B 文本编码器 25.3GiB）：1024² 短 4.07/4.21（n=7）、长 7.60/7.68；2048² 短 14.73/14.99（n=8）、长 20.68/20.74；4096² 短 78.47/78.59（n=4）、长 84.35（n=1）；B=int8 DiT+nvfp4_awq 文本编码器（14.6GiB）：1024² 3.68/3.70、长 7.32；2048² 14.32/14.63、长 20.38；C=w4a8 DiT（11.7GiB）+int8 文本编码器：1024² 4.94/5.00、长 8.81；2048² 14.87/15.09、长 18.98；D=w4a8 DiT+nvfp4 文本编码器：1024² 4.58/4.60、长 8.52；2048² 14.51/14.57、长 18.76（B/C/D 每档 10 张，未测 4096²；长提示词列只有 P50）。分段（A 臂短提示词，1024²→4096²）：文本编码 1.90s、采样 2.03→12.25→74.48s、解码 0.14→0.57→2.11s；换 nvfp4 文本编码器编码少约 0.4s（长提示词 4.0→3.7s）；换 w4a8 DiT 在 1024² 采样慢约 0.9s，2048² 短提示词持平、长提示词快约 1.7s。<strong>内存<\/strong>（宿主 MemAvailable 峰值降）：A 47.5/48.0/48.5GiB，B 40.4，C 43.1，D 33.1GiB；app.slice PSI some avg10 峰值 0.50，systemd-oomd 0 次。<strong>批并发<\/strong>：不支持——一次 4 张（RepeatLatentBatch）时 KSampler 报 <code>MiniMax H3 supports batch size 1<\/code>；多请求并发未测。启动：进程到 /system_stats 4s；首图 1024²（含权重加载）该机首次 20.77s、权重预读 5–6s 后 7.09s。<strong>A 臂+提示词增强（官方模板默认开启的路径；补充项，不入四臂主表）<\/strong>：Qwen3.5-9B w4a8（6.8GiB）带思考先扩写、再生成，2048² n=5（四条提示词轮换）：扩写 P50 88.3s（68.9–111.7s；每张生成约 4000–6000 token 含思考，服务端进度条约 59 token/s，上限 8192）、其后文本编码 2.1s/采样 13.5s/解码 0.6s，pipe P50 104.6s/P95 128.3s，全程 P50 105.0s——约为同分辨率不增强的 7 倍；可用内存峰值降 55.9–56.9GiB（多约 9–10GiB）；PSI 峰值 0。两轮修复均为我方测量客户端自身缺陷（解析执行历史的格式、末尾写结果文件解包），逐次落盘的记录未丢。对照参考txt #48（2048² 6 步 7.84s）与官方 SGLang 路线 DGX Spark 数字（2K 16.21s、4K=4736×3552 84.96s）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "权重=ModelScope <code>Comfy-Org/MiniMax-H3-Image<\/code>（9 文件 95.1GiB，全 sha256 对清单 9/9）",
+   "工作流=官方 T2I：UNETLoader+CLIPLoader(type minimax)+VAELoader(fp16)+MiniMaxH3ImageConditioning+ConditioningZeroOut+KSampler（6 步/CFG 1/euler/simple/denoise 1）+VAEDecode",
+   "计时口径：pipe=WS 收到 execution_start 到开始存盘（文本编码+采样+VAE 解码，不含 HTTP 与 PNG 写盘）",
+   "全程=POST 到 execution_success，比 pipe 多 0.1–1.7s",
+   "每档 10 次（4096² 为 5 次）轮换 4 条提示词，三条短提示词（31/94/207 字符）合并给 P50/P95、官方默认提示词（3308 字符）单列",
+   "文本编码命中节点缓存的 1 次不计入时延",
+   "<strong>四臂主表（P50/P95，秒，全部出图）<\/strong>——<strong>A=官方默认<\/strong>（int8_convrot DiT 19.5GiB+int8_convrot 32B 文本编码器 25.3GiB）：1024² 短 4.07/4.21（n=7）、长 7.60/7.68",
+   "2048² 短 14.73/14.99（n=8）、长 20.68/20.74"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "muse-glimmer-30b": {
+  "slug": "muse-glimmer-30b",
+  "title": "Muse-Glimmer-30B",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "extra",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "30B MoE+DFlash 草稿",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(23.4G)+草稿(5.1G)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "vLLM 0.30.0 配方镜像 8a69ffad+DFlash16",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "131072",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "27.1GiB 加载；gmu.42；宿主可用内存最低 58.1G",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 引擎直起（权重 RedHatAI/Muse-Glimmer-30B-NVFP4@e83ead54 3 件 LFS sha256 对 HF；草稿 meta-models/Muse-Glimmer-30B-assistant@e8192f3a sha256=HF（经 ModelScope 镜像仓）；gmu 0.42/kv fp8_e4m3/len 131072/DFlash 16 tok）：<strong>贪心单流 139.5（134.9–144.2）；采样单流 131.7 中位（22.7–136.8，双峰）；C4 370.4–425.2；C8 中位 150.8、最佳 715.6；prefill8K 3171 tok/s；TTFT128 243.8ms/8192 2596ms；smoke 17×23 ✓、工具调用 ✓<\/strong>。⚠<strong>速度取决于草稿接受率<\/strong>：标准臂的重复短语提示上接受 15.7/16（98%）⇒ 合成数字偏高；<strong>真实对话（code/prose/chat，思考恒开）仅 21.7–35.2 tok/s，接受 1.6–3.1/16<\/strong>；全程草稿 token 接受率 38%。并发梯子（3 轮中位/最佳）：C1 122.3；C2 227.7；C4 429.2；C6 556.3（另一轮 133）；C8 715.6（另两轮 120–142，因 1–2 条流接受率塌到 15–23 tok/s 拖长墙钟）；C12 206.7；C16 271.9。补测：1024tok 采样长解码 23.1/42.6；prefill 阶梯 16K 3098/32K 2919/64K 2569 tok/s（随机 token）。⚠<strong>首 token 停顿<\/strong>：未缓存且短于约 18 个词（≈20 tok）的提示首请求 TTFT≈10s（12/14/16 词 6/6 复现，20 词起 0.21s）；大形状首命中 3–12s；热态 TTFT 0.21–0.34s。模板无思考开关（enable_thinking 被忽略），流式思考文本在 delta.reasoning（非 reasoning_content）。KV 池 1,861,204 tok。⚠ 启动 48.5 分钟（主权重 1686s+草稿 1004s+编译/图捕获 3.5 分钟）——根因=safetensors 的 MAP_SHARED mmap 页首次 GPU 访问≈5MB/s（匿名内存/pread 同字节 10GB/s）。对照：Thor 参考约 32 tok/s（与我方真实对话档同量级）。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 引擎直起（权重 RedHatAI/Muse-Glimmer-30B-NVFP4@e83ead54 3 件 LFS sha256 对 HF；草稿 meta-models/Muse-Glimmer-30B-assistant@e8192f3a sha256=HF（经 ModelScope 镜像仓）；gmu 0.42/kv fp8_e4m3/len 131072/DFlash 16 tok）：<strong>贪心单流 139.5（134.9–144.2）<\/strong>",
+   "采样单流 131.7 中位（22.7–136.8，双峰）",
+   "C4 370.4–425.2",
+   "C8 中位 150.8、最佳 715.6",
+   "prefill8K 3171 tok/s",
+   "TTFT128 243.8ms/8192 2596ms",
+   "smoke 17×23 ✓、工具调用 ✓****",
+   "⚠<strong>速度取决于草稿接受率<\/strong>：标准臂的重复短语提示上接受 15.7/16（98%）⇒ 合成数字偏高"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "nemotron-3-diarization": {
+  "slug": "nemotron-3-diarization",
+  "title": "Nemotron-3-Diarization",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "分离",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 678M；加载后宿主可用内存降约 0.9G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "5s 24.1→11.5ms（2.10×）；60s 576.3→156.1ms（3.69×）；300s 3.19→0.83s（3.86×）；4并发 4.23×（480× RT）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，transformers 5.24.1，GB10 sm_121）。口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>AutoModelForAudioFrameClassification + extract_speaker_dict<\/strong>；输入=三段不同来源语音拼接（中文 4.2s → 英文 5.5s → 英文 15.1s，共 24.8s；换人点 4.2s/9.75s），长音频由其平铺。<strong>离线<\/strong>：5s P50 7.17ms/P95 8.35ms（≈699× 实时）；24.8s 19.21/20.97ms（≈1291×），5 段、说话人切换落在 5.06s/10.15s（与拼接点吻合，段内有静音）；60s 55.03/56.34ms；300s 275.38/276.18ms（≈1089×）。<strong>流式 low_latency<\/strong>（官方示例逻辑）：24.8s 音频 34 块，每块算力 P50 8.76ms/最大 14.71ms，全程算力合计 316ms，每块需等待的音频 1040ms（配置值，不含算力）。4 线程并发（非批处理，24.8s）46.47/C8 38.05 条/s。对照参考txt #27（5s 24.1→11.5ms、60s 576.3→156.1ms、300s 3.19→0.83s、4 并发 480×RT）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，transformers 5.24.1，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>AutoModelForAudioFrameClassification + extract_speaker_dict<\/strong>",
+   "输入=三段不同来源语音拼接（中文 4.2s → 英文 5.5s → 英文 15.1s，共 24.8s；换人点 4.2s/9.75s），长音频由其平铺",
+   "<strong>离线<\/strong>：5s P50 7.17ms/P95 8.35ms（≈699× 实时）",
+   "24.8s 19.21/20.97ms（≈1291×），5 段、说话人切换落在 5.06s/10.15s（与拼接点吻合，段内有静音）",
+   "60s 55.03/56.34ms"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "nemotron-3.5-bolt": {
+  "slug": "nemotron-3.5-bolt",
+  "title": "Nemotron 3.5 Bolt",
+  "measured": null,
+  "facts": [],
+  "highlights_html": [],
+  "sections": [],
+  "withheld": true
+ },
+ "nemotron-3.5-lightning": {
+  "slug": "nemotron-3.5-lightning",
+  "title": "Nemotron-3.5-Lightning-30B-A3B",
+  "measured": "2026-11-28",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "extra",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "30B-A3B MoE（52 层/26 MoE 层×128 专家+Mamba2 混合）",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(21.58G)+DSpark 草稿(1.35G)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "sglang 配方镜像 a04d9a1a+DSPARK",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "1048576",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "22.9G 权重；gmu.6；宿主可用内存最低 39.6G",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-28 实测完成（草稿非钉版，见卡）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-28 DGX Spark 引擎直起（权重 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4@bee75962，21.58G/69 文件；mem-fraction-static 0.6、mamba-ssm-dtype float16、cuda-graph-max-bs-decode 4、DSPARK block 3/4 draft tokens）：<strong>单流 110.1（256tok 采样 median8，95.9–155.8）；C4 聚合 209.6（188.7–244.8，每流 48–86）；C8 聚合 298.0（284.7–326.9，每流 37–61）；prefill8K 5192 tok/s（TTFT 口径）；TTFT128 103.8ms/8192 1577.7ms；smoke 17×23 ✓、工具调用 ✓<\/strong>。场景臂（512tok，2 seed 中位；thinking on/off × 贪心/采样）：code 125.9–128.7；prose 92.4–105.6；chat 103.5–143.9；accept len 2.3–3.45。补测：贪心单流 152.3–152.6（accept≈3.9）；1024tok 采样长解码 91.8/99.2；prefill 阶梯（随机 token）4K 5294/8K 5343/16K 4701/32K 4596/64K 3746/128K 2746 tok/s；KV 池 2,926,825 tok。⚠ 草稿=HF main rev 6d127b50（model.safetensors sha256 8eef955e…），<strong>非配方钉版 8a017711（27e32253…；仅 hf-mirror 有，下载中）<\/strong>——两版同尺寸不同内容，钉版对照待补。⚠ 启动税 55 分钟：load_weight 3068s/ready 3294s——引擎线程每条小 H2D 拷贝≈100ms、自旋于 cuMemcpyHtoDAsync；<strong>根因（11-29 定）=safetensors 的 MAP_SHARED mmap 页首次 GPU 访问≈5MB/s<\/strong>（同字节改匿名内存/pread/MAP_PRIVATE 为 10GB/s；NCCL/gloo/侧流/分配器均已排除）⇒ 重启一次≈1 小时，DSPARK off 臂未测；规避：vLLM 侧 <code>--safetensors-load-strategy eager<\/code> 已验证（Qwen3-ASR-0.6B 权重加载 0.82s vs lazy 63.5s）；sglang 侧=官方参数 <code>--weight-loader-disable-mmap<\/code>（11-29 在同镜像上验证加载提速：Hy-MT2 3.2GB 0.65–0.96s、8.6GB 1.7–2.6s；仅加载阶段，本款未用它复测）。对照：Thor 参考约 130 tok/s（跨 harness 不可比）。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-28 DGX Spark 引擎直起（权重 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4@bee75962，21.58G/69 文件；mem-fraction-static 0.6、mamba-ssm-dtype float16、cuda-graph-max-bs-decode 4、DSPARK block 3/4 draft tokens）：<strong>单流 110.1（256tok 采样 median8，95.9–155.8）<\/strong>",
+   "C4 聚合 209.6（188.7–244.8，每流 48–86）",
+   "C8 聚合 298.0（284.7–326.9，每流 37–61）",
+   "prefill8K 5192 tok/s（TTFT 口径）",
+   "TTFT128 103.8ms/8192 1577.7ms",
+   "smoke 17×23 ✓、工具调用 ✓****",
+   "场景臂（512tok，2 seed 中位；thinking on/off × 贪心/采样）：code 125.9–128.7",
+   "prose 92.4–105.6"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "pp-doclayoutv3": {
+  "slug": "pp-doclayoutv3",
+  "title": "PP-DocLayoutV3",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "版面",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.2",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "fp32 权重 127MB（3318 万参数）；加载后宿主可用内存降约 0.5G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单图 38.98→11.38ms（3.43×，GPU 4.25×）；双图 80.32→21.43ms（3.75×）；全 6 组 3.11-4.34×",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成（无 aarch64 paddlepaddle-gpu，未走 Paddle 引擎）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）。口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>AutoModelForObjectDetection（fp32）+ post_process_object_detection(threshold 0.3)<\/strong>，输入=官方 layout_demo.jpg（1654×2339，Resize 800×800）：<strong>单图 P50 51.68ms/P95 52.22ms（首请求 2.08s 预热），检出 13 框（text/paragraph_title…）<\/strong>；双图批量 114.23ms（57.1ms/图）；4 线程并发 17.56 条/s、8 线程 17.73 条/s。对照参考txt #34（单图 38.98→11.38ms、双图 80.32→21.43ms）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>AutoModelForObjectDetection（fp32）+ post_process_object_detection(threshold 0.3)<\/strong>，输入=官方 layout_demo.jpg（1654×2339，Resize 800×800）：<strong>单图 P50 51.68ms/P95 52.22ms（首请求 2.08s 预热），检出 13 框（text/paragraph_title…）<\/strong>",
+   "双图批量 114.23ms（57.1ms/图）",
+   "4 线程并发 17.56 条/s、8 线程 17.73 条/s",
+   "对照参考txt #34（单图 38.98→11.38ms、双图 80.32→21.43ms）=跨 harness 只并排"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "pp-ocrv6": {
+  "slug": "pp-ocrv6",
+  "title": "PP-OCRv6",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "OCR",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "Small",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.14",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "det 9.4MB + rec 20.2MB ONNX；预热后宿主可用内存降约 5.4G（含 ORT CUDA 池）",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "Small 短图 4.50→3.91ms（1.15×，C4 449.1 张/s）；登机牌 20.84→18.72ms（1.11×，C4 76.8 张/s）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成（无 aarch64 paddlepaddle-gpu，未装 paddleocr）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）。口径：时延=被测函数墙钟（读图→检测→裁剪→批量识别→解码），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>onnxruntime-gpu 1.32.0 CUDAExecutionProvider<\/strong>，前后处理按仓库 inference.yml（det: limit 960/max、32 对齐、ImageNet 归一化、DB thresh 0.2/box 0.45/unclip 1.4 用最小外接矩形近似；rec: 48×320 等比+右补零、(x/255−0.5)/0.5）。⚠ 解码约定=blank 在第 0 类、字典整体后移一格、空格在末类（启动时用已知文本的合成图在 6 种归一化×3 种约定里自动选定，字符重合度 0.938 过闸）。<strong>短图<\/strong>（合成单行英文 900×120）：P50 3.99ms/P95 4.55ms（仅检测 2.79ms），1 框；<strong>官方样例 general_ocr_001.png<\/strong>：16.59/17.46ms（检测 13.87ms），4 框，识别「上海斯格威铂尔大酒店 / 打浦路15号 / …」；<strong>长页<\/strong> layout_demo.jpg：75.94/76.13ms（检测 25.40ms），58 框。4 线程并发：短图 253.6 条/s、样例 79.3、长页 15.1。对照参考txt #37（短图 4.50→3.91ms、登机牌 20.84→18.72ms、C4 449.1 张/s）=跨 harness 只并排（登机牌图未取到）。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（读图→检测→裁剪→批量识别→解码），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>onnxruntime-gpu 1.32.0 CUDAExecutionProvider<\/strong>，前后处理按仓库 inference.yml（det: limit 960/max、32 对齐、ImageNet 归一化、DB thresh 0.2/box 0.45/unclip 1.4 用最小外接矩形近似；rec: 48×320 等比+右补零、(x/255−0.5)/0.5）",
+   "⚠ 解码约定=blank 在第 0 类、字典整体后移一格、空格在末类（启动时用已知文本的合成图在 6 种归一化×3 种约定里自动选定，字符重合度 0.938 过闸）",
+   "<strong>短图<\/strong>（合成单行英文 900×120）：P50 3.99ms/P95 4.55ms（仅检测 2.79ms），1 框",
+   "<strong>官方样例 general_ocr_001.png<\/strong>：16.59/17.46ms（检测 13.87ms），4 框，识别「上海斯格威铂尔大酒店 / 打浦路15号 / …」",
+   "<strong>长页<\/strong> layout_demo.jpg：75.94/76.13ms（检测 25.40ms），58 框"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3-asr": {
+  "slug": "qwen3-asr",
+  "title": "Qwen3-ASR",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "ASR",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "0.6B/1.7B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.4",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 1.8G/4.5G；宿主可用内存降 63.4G/64.9G(gmu 0.5)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "0.6B 短/长音频 47.3/221.9ms（最高 1.88×）；1.7B 69.2/360.2ms（最高 2.83×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 引擎直起（vLLM 0.30.0 镜像 8a69ffad015f；非流式 /v1/chat/completions，system 提示 <code>&lt;|audio_start|&gt;ASR&lt;|audio_end|&gt;{Chinese|English}<\/code>，temperature 0、max_tokens 1024；16k/16bit 单声道 wav）。输入：asr_zh.wav 4.204s（sha256 46dbc998…）；asr_en_16k.wav 15.051s（48k/24bit 源经 3 点均值抽取转 16k/16bit，sha256 8571c94e…）。<strong>0.6B<\/strong>（Qwen/Qwen3-ASR-0.6B@5eb14417，model.safetensors sha256 79d6cbd4…）：中文 P50 92.0ms/P95 97.8ms（n=20，首请求 126ms）、RTF 0.0219；英文 P50 368.9ms/P95 371.2ms（首请求 383ms）、RTF 0.0245；并发聚合（3 轮中位）中文 C4 38.9/C8 70.9 rps，英文 C4 11.7/C8 21.8 rps；输出 11/49 token，20 次转写逐字一致。<strong>1.7B<\/strong>（Qwen/Qwen3-ASR-1.7B@7278e1e7，2 分片 sha256 对 HF）：中文 P50 227.6ms/P95 228.9ms（首请求 251ms）、RTF 0.0541；英文 P50 954.0ms/P95 959.4ms（首请求 980ms）、RTF 0.0634；中文 C4 18.8/C8 35.0 rps，英文 C4 4.84/C8 9.38 rps。启动：就绪 37s/41s（eager 权重加载 0.4s/2.0s；同机 lazy 档 0.6B 权重加载 63.5s）；KV 池 515,040/501,472 token。同条件另一次单跑（01:12）：0.6B 中文 P50 86.9ms、C4 42.5/C8 74.2 rps。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 引擎直起（vLLM 0.30.0 镜像 8a69ffad015f；非流式 /v1/chat/completions，system 提示 <code>&lt;|audio_start|&gt;ASR&lt;|audio_end|&gt;{Chinese|English}<\/code>，temperature 0、max_tokens 1024；16k/16bit 单声道 wav）",
+   "输入：asr_zh.wav 4.204s（sha256 46dbc998…）",
+   "asr_en_16k.wav 15.051s（48k/24bit 源经 3 点均值抽取转 16k/16bit，sha256 8571c94e…）",
+   "<strong>0.6B<\/strong>（Qwen/Qwen3-ASR-0.6B@5eb14417，model.safetensors sha256 79d6cbd4…）：中文 P50 92.0ms/P95 97.8ms（n=20，首请求 126ms）、RTF 0.0219",
+   "英文 P50 368.9ms/P95 371.2ms（首请求 383ms）、RTF 0.0245",
+   "并发聚合（3 轮中位）中文 C4 38.9/C8 70.9 rps，英文 C4 11.7/C8 21.8 rps",
+   "输出 11/49 token，20 次转写逐字一致",
+   "<strong>1.7B<\/strong>（Qwen/Qwen3-ASR-1.7B@7278e1e7，2 分片 sha256 对 HF）：中文 P50 227.6ms/P95 228.9ms（首请求 251ms）、RTF 0.0541"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3-embedding": {
+  "slug": "qwen3-embedding",
+  "title": "Qwen3-Embedding",
+  "measured": null,
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "向量",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "0.6B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.13",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "1.4G 权重(gmu.35)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单条 7.31ms（1.25×）；8 条批量 21.62ms（1.28×）；8K 长文本 178.4ms（1.64×）；冷启 36.0s（4.21×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "C8=376.7rps/批量8条 21.11ms(≈配方打平)；我方=vLLM --runner pooling/1K tok 文本",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3-forcedaligner": {
+  "slug": "qwen3-forcedaligner",
+  "title": "Qwen3-ForcedAligner",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "对齐",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bf16 权重 1.85G；加载后宿主可用内存降约 1.75G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "中/英短音频 25.7/26.5→8.7/9.0ms（2.95×）；10.93s 韩语 33.4→14.4ms（2.31×）；冷启 75→1.7s",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作底座：torch 2.13.0+cu130，transformers 5.17.0，GB10 sm_121）。口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>AutoModelForTokenClassification（bf16，非自回归单次前向）+ prepare_forced_aligner_inputs/decode_forced_alignment<\/strong>，输入=音频+已知转写：中文 asr_zh.wav 4.204s（13 词）P50 22.04ms/P95 23.11ms（首请求 3.48s 预热），末词结束 3.68s；英文 asr_en_16k.wav 15.05s（25 词）30.49/31.88ms，末词结束 11.68s。4 线程并发（非批处理）22.83/C8 21.4 条/s。⚠ AutoProcessor 不认本地路径，须用 repo id（把本地目录链成 HF 缓存快照）；加载 252s=慢加载根因同款（transformers 默认 mmap）。对照参考txt #23（中/英短音频 25.7/26.5→8.7/9.0ms）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作底座：torch 2.13.0+cu130，transformers 5.17.0，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>AutoModelForTokenClassification（bf16，非自回归单次前向）+ prepare_forced_aligner_inputs/decode_forced_alignment<\/strong>，输入=音频+已知转写：中文 asr_zh.wav 4.204s（13 词）P50 22.04ms/P95 23.11ms（首请求 3.48s 预热），末词结束 3.68s",
+   "英文 asr_en_16k.wav 15.05s（25 词）30.49/31.88ms，末词结束 11.68s",
+   "4 线程并发（非批处理）22.83/C8 21.4 条/s",
+   "⚠ AutoProcessor 不认本地路径，须用 repo id（把本地目录链成 HF 缓存快照）",
+   "加载 252s=慢加载根因同款（transformers 默认 mmap）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3-tts-0.6b": {
+  "slug": "qwen3-tts-0.6b",
+  "title": "Qwen3-TTS-0.6B",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "TTS",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "0.6B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.1",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bf16 权重 2.4G（9.06 亿参数）；加载后宿主可用内存降约 3.0G，压测后降约 6.3G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "中短 918→438ms（2.10×，首音 241→101ms）；长段 2.66×；4并发 1.09→5.93 条/s（5.46×，首音 15.36×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成（原生包）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作底座：torch 2.13.0+cu130，transformers 4.57.3 + qwen-tts 0.1.1，bf16，GB10 sm_121）。口径：时延=被测函数墙钟（整段合成到拿全 24kHz 音频，不含写盘），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>Qwen3TTSModel.from_pretrained（bf16，sdpa）+ generate_custom_voice<\/strong>，音色 Vivian（中文）/ Ryan（英文）：中文短句（24 字）→ 5.92s 音频，P50 3192.5ms/P95 3756.4ms（n=15，首请求 14.8s 预热），RTF 0.539；中文长段（约 70 字）→ 12.0s，7169.4/7666.4ms，RTF 0.597；指令档（19 字＋「用特别愤怒的语气说」）→ 4.8s，2442.3/2699.0ms，RTF 0.509；英文短句（43 字符）→ 3.68s，2144.3/2911.2ms，RTF 0.583。流式接口首块与整段几乎同刻（各档只出 1 块）——该版本流式不提前出首块。4 线程并发（中文短句，非批处理）0.12 条/s（单条 29–41s）、8 线程 0.07 条/s（单条 102–117s），线程并发互相拖慢严重。⚠ 坑：包启动要系统 sox（镜像没有，apt 装 sox）；Qwen3TTSModel 是组合壳、无 .parameters；未装 flash-attn 走手写 PyTorch 注意力；加载 244.8s=transformers 默认 mmap 慢路径（2.4G 权重）。对照参考txt #31（中短 918→438ms、首音 241→101ms、4 并发 1.09→5.93 条/s）=跨 harness 只并排；我方原生包路径明显慢于配方参考。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作底座：torch 2.13.0+cu130，transformers 4.57.3 + qwen-tts 0.1.1，bf16，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（整段合成到拿全 24kHz 音频，不含写盘），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>Qwen3TTSModel.from_pretrained（bf16，sdpa）+ generate_custom_voice<\/strong>，音色 Vivian（中文）/ Ryan（英文）：中文短句（24 字）→ 5.92s 音频，P50 3192.5ms/P95 3756.4ms（n=15，首请求 14.8s 预热），RTF 0.539",
+   "中文长段（约 70 字）→ 12.0s，7169.4/7666.4ms，RTF 0.597",
+   "指令档（19 字＋「用特别愤怒的语气说」）→ 4.8s，2442.3/2699.0ms，RTF 0.509",
+   "英文短句（43 字符）→ 3.68s，2144.3/2911.2ms，RTF 0.583",
+   "流式接口首块与整段几乎同刻（各档只出 1 块）——该版本流式不提前出首块"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3-tts-12hz-1.7b": {
+  "slug": "qwen3-tts-12hz-1.7b",
+  "title": "Qwen3-TTS 12Hz-1.7B-CustomVoice",
+  "measured": null,
+  "facts": [
+   {
+    "k": "状态",
+    "v_html": "在产",
+    "items_html": []
+   },
+   {
+    "k": "权重",
+    "v_html": "<code>models--Qwen--Qwen3-TTS-12Hz-1.7B-CustomVoice/snapshots/753ce01c…<\/code>，16 文件 4,520,218,588B（断言过）。",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "<code>Qwen-TTS 本地镜像<\/code>（NGC pytorch:26.05 基底）；TTS_ATTN_IMPL 默认 <strong>sdpa<\/strong>（sm_110 fa2 未验证，spec env 白名单可翻）。",
+    "items_html": []
+   },
+   {
+    "k": "拓扑 / TP",
+    "v_html": "1×AGX Thor，TP1。",
+    "items_html": []
+   },
+   {
+    "k": "指标",
+    "v_html": "九音色+alloy 合成 10/10 HTTP 200；<strong>3.4-7.5s/句<\/strong>；首音/并发未按参考txt 口径测（缺口）。",
+    "items_html": []
+   },
+   {
+    "k": "内存",
+    "v_html": "docker 帽 12G（实跑 2.14G）。",
+    "items_html": []
+   },
+   {
+    "k": "配方对位（参考）",
+    "v_html": "#31 Qwen3-TTS <strong>0.6B<\/strong> v0.2.1（中短 438ms/首音 101ms/4 并发 5.93 条/s）——<strong>不同型号<\/strong>（我方 1.7B CustomVoice），指标仅口径对照不可比大小。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "九音色+alloy 合成 10/10 HTTP 200",
+   "<strong>3.4-7.5s/句<\/strong>",
+   "首音/并发未按参考txt 口径测（缺口）"
+  ],
+  "sections": [],
+  "withheld": true
+ },
+ "qwen3.5-122b": {
+  "slug": "qwen3.5-122b",
+  "title": "Qwen3.5-122B-A10B",
+  "measured": "2026-11-26",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "extra",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "122B-A10B MoE",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(74G)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "vLLM 实测线",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "74G 权重；峰≈103G(gmu.85)",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-26 全标准臂完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "C4 60.8；C8 84.4；prefill8K 3537.6；TTFT128 178.8ms/8192 2319.4ms<strong>；smoke ✓。单 GB10 可装的最大旗舰档；对照 35B-A3B（3B 激活）单流 70.2——10B 激活≈其 38%（激活参数比 3.3×，实际 0.38×=MoE 效率合理）。<\/strong>",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "C4 60.8",
+   "C8 84.4",
+   "prefill8K 3537.6",
+   "TTFT128 178.8ms/8192 2319.4ms****",
+   "smoke ✓",
+   "单 GB10 可装的最大旗舰档",
+   "对照 35B-A3B（3B 激活）单流 70.2——10B 激活≈其 38%（激活参数比 3.3×，实际 0.38×=MoE 效率合理）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3.5-4b": {
+  "slug": "qwen3.5-4b",
+  "title": "Qwen3.5-4B",
+  "measured": "2026-11-25",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "llm",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "4B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(8.7GiB 2片)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.16 / vLLM 实测线",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "8.7G 权重；峰≈54G(gmu.45)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单流 95.81→119.16（+24.4%）；1.6K TTFT 823→414.7ms（-49.6%）；/completions +17.8%~+27.7%",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-25 vLLM 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "C4 聚合 106.8；C8 聚合 201.1；prefill8K 冷 8179；TTFT128 52.1ms/TTFT8192 1005.4ms<strong>；smoke ✓。⚠ 与 pi-H3 smoke(45G) 共栖；对照参考txt #11（单流 119.2）差距大=跨 harness 只报对照（vLLM bf16 vs 配方引擎档）。原配方未复现=双轨记账；<\/strong>",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "C4 聚合 106.8",
+   "C8 聚合 201.1",
+   "prefill8K 冷 8179",
+   "TTFT128 52.1ms/TTFT8192 1005.4ms****",
+   "smoke ✓",
+   "⚠ 与 pi-H3 smoke(45G) 共栖",
+   "对照参考txt #11（单流 119.2）差距大=跨 harness 只报对照（vLLM bf16 vs 配方引擎档）",
+   "原配方未复现=双轨记账"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3.6-35b-a3b": {
+  "slug": "qwen3.6-35b-a3b",
+  "title": "Qwen3.6-35B-A3B",
+  "measured": "2026-11-26",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "llm",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "35B-A3B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(26.5G,首选)/FP8(35G,对照)",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.3 / vLLM 实测线",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "26.5G/35G 权重；峰≈60G(gmu.5)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单流 135.45→139.30（+2.8%）；8并发 289.02→360.66（+24.8%）；4K prefill 3347.4→4572.6（+36.6%）；TTFT 160→109ms",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "x-023（1×Spark vLLM NVFP4：单 95/8会话 317）；text-056~060（sparkinfer/DSpark/FreeToken NVFP4 多线）",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-26 vLLM 双臂实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "C4 167.3；C8 239.0；prefill8K 8716；TTFT128 68.9ms/TTFT8192 942.0ms<strong>。FP8 臂（35G，42 片）：单流 56.4；C4 129.3；C8 170.7；prefill8K 7385；TTFT128 91.5ms/8192 1111.7ms——<\/strong>NVFP4 全轴优（单流 +24.6%/C8 +40%）<strong>。⚠ 与 pi-H3 smoke 共栖；对照参考txt #7（单流 139.3/C8 360.7）=跨 harness 只报对照。原配方未复现=双轨记账；<\/strong>11-26 补 ctx decay 四点（NVFP4，util0.5/无前缀缓存）：8.7K=69.6→69K=57.5(82.6%)→138K=49.0(70.5%)→259K=39.0(56.0%)<strong>——深窗衰减显著快于配方线（262K 保持 91.1%，TF 引擎级差距）；<\/strong>",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "C4 167.3",
+   "C8 239.0",
+   "prefill8K 8716",
+   "TTFT128 68.9ms/TTFT8192 942.0ms****",
+   "FP8 臂（35G，42 片）：单流 56.4",
+   "C4 129.3",
+   "C8 170.7",
+   "prefill8K 7385"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3.8-27b": {
+  "slug": "qwen3.8-27b",
+  "title": "Qwen3.8-27B",
+  "measured": null,
+  "facts": [],
+  "highlights_html": [],
+  "sections": [
+   {
+    "h_html": "综述",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "引擎",
+       "配置",
+       "单流",
+       "C4",
+       "C8",
+       "prefill8K",
+       "内存"
+      ],
+      "rows": [
+       [
+        "TensorFold",
+        "DGX Spark 代码档 NVFP4+MTP p2",
+        "<strong>92.31<\/strong>（全模型最优单流）",
+        "—（缺口）",
+        "—",
+        "994（全量标定）",
+        "48.2G@262K 单会话"
+       ],
+       [
+        "TensorFold",
+        "DGX Spark MLX-4bit+DFlash2",
+        "47.7",
+        "125.2",
+        "<strong>186.3<\/strong>",
+        "1412.5",
+        "峰值≈29-35G"
+       ],
+       [
+        "TensorFold",
+        "DGX Spark EXL3-3.5bpw+DFlash2",
+        "<strong>51.2<\/strong>",
+        "94.8",
+        "100.5",
+        "915.7",
+        "15G 权重"
+       ],
+       [
+        "vLLM",
+        "DGX Spark +MTP 基线",
+        "84.65",
+        "—",
+        "—",
+        "—",
+        "—"
+       ],
+       [
+        "vLLM",
+        "DGX Spark NVFP4",
+        "11.9",
+        "44.7",
+        "83.3",
+        "3045",
+        "22G(gmu.5)"
+       ],
+       [
+        "vLLM",
+        "DGX Spark FP8",
+        "8.1",
+        "31.8",
+        "60.4",
+        "2210",
+        "—"
+       ],
+       [
+        "sglang",
+        "Jetson AGX Thor Q8（历史已清）",
+        "11-19 bench",
+        "—",
+        "—",
+        "—",
+        "43.6G 权重"
+       ],
+       [
+        "参考 DSpine",
+        "参考#6（跨 harness 对照）",
+        "202.64",
+        "—",
+        "725.07",
+        "3203.5(4K)",
+        "—"
+       ]
+      ]
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "qwen3.8-flash-next": {
+  "slug": "qwen3.8-flash-next",
+  "title": "Qwen3.8-Flash-Next",
+  "measured": null,
+  "facts": [
+   {
+    "k": "状态",
+    "v_html": "在产",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "Qwen4Exp 预览，125B MoE / 6B 激活 + 51B n-gram（engram）+ 4B MTP；QSA 稀疏注意力；官方身份=Qwen4 前身架构。",
+    "items_html": []
+   },
+   {
+    "k": "权重",
+    "v_html": "<code>nvidia/Qwen3.8-Flash-Next-FP4-Local@b9ce18a6<\/code>，21 分片 95.1GiB（HF cache 真身文件，symlink 不行）。⚠Mia-AiLab MS 旧包装（qwen3_8_flash_next）TF 不认；11-17 后另有 QAD 新仓未评估。",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "TensorFold v1.1.4（镜像 eab8582，digest 5c6c42b9，patch 0001-0017）；",
+    "items_html": []
+   },
+   {
+    "k": "拓扑 / TP",
+    "v_html": "1×GB10，TP1。",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "262144（⚠YaRN 已被 TF 移除，&gt;262K 不可用）。",
+    "items_html": []
+   },
+   {
+    "k": "吞吐",
+    "v_html": "C1 code greedy <strong>81.7<\/strong>（medium 档复测 81.3）/ prose README 同题 <strong>64.4<\/strong> / chat sampled 52.7-52.9；4×192K decode 聚合 126.3 + prefill 聚合 2192 tok/s。",
+    "items_html": []
+   },
+   {
+    "k": "MTP 分档",
+    "v_html": "on{code 81.7 / prose 64.4 / chat 52.7-52.9}；off{code ≈25.5（x-087 口径）/ prose 未测 / chat 未测}；TF_FLASHNEXT_DRAFTS=6。",
+    "items_html": []
+   },
+   {
+    "k": "内存",
+    "v_html": "权重 75.92G（engram 含内，盘上 96G≠常驻）+ KV 流池 19.12G 帽 + prompt-cache 2.1G + 引擎保留 9.0G ≈106G + OS 13.5G。⚠docker stats RSS=UMA 假象。",
+    "items_html": []
+   },
+   {
+    "k": "加载",
+    "v_html": "83.4s（48/48 层）；配置 CONTEXT=262144/KV fp8/CONFIDENCE=-0.4（仓库自调，+14% vs stock）/reasoning-effort=medium。",
+    "items_html": []
+   },
+   {
+    "k": "基准对照",
+    "v_html": "同机 sparkDash code 1流 110.5 / 4流 192.9（单流差=harness 口径，跨 harness 不可比）；MIA#85 他人同配方 63.2（跨机方差真实）。recipes.json 对位：x-087/x-019/x-020/x-021/x-046/comm-102。",
+    "items_html": []
+   },
+   {
+    "k": "质量",
+    "v_html": "unified55 三轮均值 91.5%（第 3）；真稳定失败仅 T4/4+T8/12；T4 族可用 per-request xhigh 补。",
+    "items_html": []
+   },
+   {
+    "k": "已知 issue",
+    "v_html": "MIA#85（跑分不可复现，open）/#76（思考中途截断）/#89（YaRN 移除）/#81（深上下文 resume TTFT 25-27s）。",
+    "items_html": []
+   },
+   {
+    "k": "历史版本",
+    "v_html": "INT4-AutoRound 122G：单流 35.02/C4 149.39/C8 234.80/70.6G；",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "C1 code greedy <strong>81.7<\/strong>（medium 档复测 81.3）/ prose README 同题 <strong>64.4<\/strong> / chat sampled 52.7-52.9",
+   "4×192K decode 聚合 126.3 + prefill 聚合 2192 tok/s"
+  ],
+  "sections": [],
+  "withheld": true
+ },
+ "sensevoice-small": {
+  "slug": "sensevoice-small",
+  "title": "SenseVoiceSmall",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "ASR",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "Small(Q4_K)",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.20",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "fp32 权重（936MB model.pt）；加载后宿主可用内存降约 3.0G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "5.55s WAV 49.97→4.63ms（10.8×，1200 倍实时）；22s WAV 159.4→9.18ms（17.4×）；8并发 20.6→388.3 rps（18.9×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 funasr 原生路径实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）。口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>funasr 1.4.29 AutoModel（GPU，fp32，无 VAD，language 指定 zh/en）<\/strong>：自备 asr_zh.wav 4.204s → P50 27.08ms/P95 27.22ms（首请求 16.07s=一次性 CUDA 预热）、RTF 0.0064；asr_en_16k.wav 15.05s → 41.93/42.96ms、RTF 0.0028；英文拼接 20.6s（含一段内容未核对的片段，仅计时）→ 48.02/48.61ms。官方示例 mp3：zh 5.62s 25.61ms、en 7.18s 27.63ms、ja 7.23s 29.11ms、ko 4.65s 23.41ms、yue 5.21s 23.83ms，转写均正确（中/英/日/韩/粤）。<strong>批处理吞吐<\/strong>（generate 一次喂 n 条，batch_size=n，15 次中位）：4.2s 中文 b4 58.09ms（68.9 条/s）→ b8 93.34ms（85.7）→ b16 173.26ms（92.4）→ b32 345.01ms（92.8）；15s 英文 b4 117.09ms（34.2 条/s）→ b8 226.88（35.3）→ b32 1026.05ms（31.2）；批内转写与单条一致。线程并发（非批处理）仅作参考：4.2s 中文 C4 10.98/C8 12.31 rps。对照参考txt #18（5.55s 4.63ms、22s 9.18ms、8 并发 388.3 rps）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作 PyTorch 底座：torch 2.13.0+cu130，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（预处理+推理+后处理，前后 cuda 同步），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>funasr 1.4.29 AutoModel（GPU，fp32，无 VAD，language 指定 zh/en）<\/strong>：自备 asr_zh.wav 4.204s → P50 27.08ms/P95 27.22ms（首请求 16.07s=一次性 CUDA 预热）、RTF 0.0064",
+   "asr_en_16k.wav 15.05s → 41.93/42.96ms、RTF 0.0028",
+   "英文拼接 20.6s（含一段内容未核对的片段，仅计时）→ 48.02/48.61ms",
+   "官方示例 mp3：zh 5.62s 25.61ms、en 7.18s 27.63ms、ja 7.23s 29.11ms、ko 4.65s 23.41ms、yue 5.21s 23.83ms，转写均正确（中/英/日/韩/粤）",
+   "<strong>批处理吞吐<\/strong>（generate 一次喂 n 条，batch_size=n，15 次中位）：4.2s 中文 b4 58.09ms（68.9 条/s）→ b8 93.34ms（85.7）→ b16 173.26ms（92.4）→ b32 345.01ms（92.8）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "sophon-rt-32b": {
+  "slug": "sophon-rt-32b",
+  "title": "Sophon-Realtime-32B",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "RT-TTS",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "32B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 39G（thinker 34.05GiB 离线 FP8 + talker 3.9GiB + VAD 0.22GiB）；1gpu 配置 KV 池 stage0 117,856/stage1 60,992 token；就绪后宿主可用内存 25.7G(/125G)，压测最低 21.3G",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单路首音 3.63→2.12s（1.71×）；首字 0.43→0.18s（2.46×）；RTF 1.248→0.533（2.34×）；双路吞吐 1.32×→2.91×",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 引擎批：官方 flash 栈原样——隔离 venv（--system-site-packages：系统 torch 2.13.0+cu130 + 自建 vLLM 0.30）内 vllm-omni 0.30.0 / duplexjev-vllm 0.4.0 / transformers 5.14.1 + 官方仓 flash/plugin 的 sophon-realtime-flash 1.6.3，官方 start.sh 的等价命令 <code>vllm serve &lt;model&gt; --omni --trust-remote-code --deploy-config &lt;官方 yaml&gt;<\/code>（三阶段同卡，MPS 开，权重 lazy 加载=官方默认），镜像 vllm-ext:0.30；输入：hello_zh.wav 6.28s（官方示例，sha256 fcc09993…）、asr_zh.wav 4.20s（46dbc998…）、asr_en_16k.wav 15.05s（8571c94e…）。配置=官方 <code>sophon_realtime_flash_1gpu.yaml<\/code>（按单张 80GB 卡写：stage0/1/2 的 gmu 0.55/0.1/0.05、max_num_seqs 64/64/32，GB10 上原样可用）。<strong>启动<\/strong>：就绪 1285s（thinker lazy 权重加载 758s/34.05GiB；talker 阶段 6.5 分钟含 init 61.7s；init engine 72.7/61.7/3.1s；首轮 turn-check 预热超时一次，首句预热 16.4s）。<strong>单路<\/strong>（n=20，首音 p50/p90/p95）：官方示例 1.369/1.412/1.414s，e2e 4.024/6.334/6.548s，1.01× 实时，输出音频均值 4.59s ⇒ e2e/输出时长 p50 0.88；中文 4.2s 语音→1.374/1.442/1.450s，e2e 4.200/5.428/5.593s，1.14×；英文 15.1s 语音→1.383/1.449/1.453s，e2e 8.372/11.290/11.469s，1.02×。<strong>并发<\/strong>（audio s/s）：官方示例 C2 1.28×（首音 2.209/2.364/2.424s）；中文 C2 1.54×（首音 2.183/2.372/2.414s，e2e 6.934/8.849/9.214s）、C4 2.00×（n=80，首音 2.463/2.620/2.680s，e2e 10.216/14.938/15.422s，stall p95 7.67s）；英文 C2 1.34×（首音 2.211/2.344/2.380s）。成功率 340/340，errors={}。⚠ 坑：① PyPI <code>sophon-realtime<\/code> 1.6.3 是 32B-Tag 线插件（要 CosyVoice-BlankEN talker），Flash 系必须装官方仓 flash/plugin；② 官方 start.sh 靠 hidden_size==2560 识别 4B，ModelScope 4B 快照 hidden=4096 ⇒ 须显式指定 4b 配置；③ ⚠ 给各阶段加 <code>safetensors_load_strategy: eager<\/code> 会在 talker 阶段报 CodePredictor missing fused parameters 起不来——官方 lazy 配置能起，但 GB10 上 lazy 加载慢；④ vllm-omni 须用 <code>vllm-omni serve … --omni<\/code> 入口，且钉 transformers 5.14.1/tokenizers 0.22.2（vllm-omni 0.30 要求 transformers&lt;5.15）；⑤ 日志里 prettytable 缺 wcwidth 会刷 ModuleNotFoundError（非致命）。 未做人工听音。对照参考txt #32（首音 3.63→2.12s、首字 0.43→0.18s、RTF 1.248→0.533、双路 1.32×→2.91×）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 引擎批：官方 flash 栈原样——隔离 venv（--system-site-packages：系统 torch 2.13.0+cu130 + 自建 vLLM 0.30）内 vllm-omni 0.30.0 / duplexjev-vllm 0.4.0 / transformers 5.14.1 + 官方仓 flash/plugin 的 sophon-realtime-flash 1.6.3，官方 start.sh 的等价命令 <code>vllm serve &lt;model&gt; --omni --trust-remote-code --deploy-config &lt;官方 yaml&gt;<\/code>（三阶段同卡，MPS 开，权重 lazy 加载=官方默认），镜像 vllm-ext:0.30",
+   "输入：hello_zh.wav 6.28s（官方示例，sha256 fcc09993…）、asr_zh.wav 4.20s（46dbc998…）、asr_en_16k.wav 15.05s（8571c94e…）",
+   "配置=官方 <code>sophon_realtime_flash_1gpu.yaml<\/code>（按单张 80GB 卡写：stage0/1/2 的 gmu 0.55/0.1/0.05、max_num_seqs 64/64/32，GB10 上原样可用）",
+   "<strong>启动<\/strong>：就绪 1285s（thinker lazy 权重加载 758s/34.05GiB；talker 阶段 6.5 分钟含 init 61.7s；init engine 72.7/61.7/3.1s；首轮 turn-check 预热超时一次，首句预热 16.4s）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "sophon-rt-4b-flash": {
+  "slug": "sophon-rt-4b-flash",
+  "title": "Sophon-Realtime-4B-Flash",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "RT-TTS",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "4B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.1",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 13G（thinker 7.92GiB bf16 + talker 3.94GiB + VAD 0.22GiB）；官方 4b 配置 KV 池 stage0 409,360/stage1 174,560 token；就绪后宿主可用内存 11.8G(/125G)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单路首音 0.67→0.31s（2.20×）；首字 0.13→0.07s（2.00×）；RTF 0.625→0.285（2.19×）；双路吞吐 2.30×→5.56×",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 引擎批：官方 flash 栈原样——隔离 venv（--system-site-packages：系统 torch 2.13.0+cu130 + 自建 vLLM 0.30）内 vllm-omni 0.30.0 / duplexjev-vllm 0.4.0 / transformers 5.14.1 + 官方仓 flash/plugin 的 sophon-realtime-flash 1.6.3，官方 start.sh 的等价命令 <code>vllm serve &lt;model&gt; --omni --trust-remote-code --deploy-config &lt;官方 yaml&gt;<\/code>（三阶段同卡，MPS 开，权重 lazy 加载=官方默认），镜像 vllm-ext:0.30；输入：hello_zh.wav 6.28s（官方示例，sha256 fcc09993…）、asr_zh.wav 4.20s（46dbc998…）、asr_en_16k.wav 15.05s（8571c94e…）。<strong>启动<\/strong>：就绪 1044s（thinker lazy 权重加载 567s、talker 336s；init engine 15.4/70.3/5.7s；首请求预热 10.5s）。<strong>单路<\/strong>（n=20，首音=first_audio_received p50/p90/p95）：官方示例 0.673/0.790/0.799s，e2e 2.937/4.606/5.444s，1.71× 实时（audio s/s），输出音频均值 5.77s ⇒ e2e/输出时长 p50 0.51；中文 4.2s 语音→0.692/0.698/0.705s，e2e 4.219/4.978/5.270s，1.77×；英文 15.1s 语音→0.672/0.702/0.705s，e2e 5.688/7.027/7.142s，1.69×。<strong>并发<\/strong>（audio s/s，实时倍数）：中文 C2 2.66×（n=40，首音 1.258/1.413/1.429s，e2e 5.510/7.205/7.598s）、C4 3.84×（n=80，首音 1.272/1.518/1.548s，e2e 7.399/11.224/12.442s，stall p95 3.54s）；英文 C2 2.35×（首音 1.350/1.500/1.527s）；官方示例 C2 2.47×。成功率 340/340，errors={}。⚠ 坑：① PyPI <code>sophon-realtime<\/code> 1.6.3 是 32B-Tag 线插件（要 CosyVoice-BlankEN talker），Flash 系必须装官方仓 flash/plugin；② 官方 start.sh 靠 hidden_size==2560 识别 4B，ModelScope 4B 快照 hidden=4096 ⇒ 须显式指定 4b 配置；③ ⚠ 给各阶段加 <code>safetensors_load_strategy: eager<\/code> 会在 talker 阶段报 CodePredictor missing fused parameters 起不来——官方 lazy 配置能起，但 GB10 上 lazy 加载慢；④ vllm-omni 须用 <code>vllm-omni serve … --omni<\/code> 入口，且钉 transformers 5.14.1/tokenizers 0.22.2（vllm-omni 0.30 要求 transformers&lt;5.15）；⑤ 日志里 prettytable 缺 wcwidth 会刷 ModuleNotFoundError（非致命）。 未做人工听音。对照参考txt #33（首音 0.67→0.31s、首字 0.13→0.07s、RTF 0.625→0.285、双路 2.30×→5.56×）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 引擎批：官方 flash 栈原样——隔离 venv（--system-site-packages：系统 torch 2.13.0+cu130 + 自建 vLLM 0.30）内 vllm-omni 0.30.0 / duplexjev-vllm 0.4.0 / transformers 5.14.1 + 官方仓 flash/plugin 的 sophon-realtime-flash 1.6.3，官方 start.sh 的等价命令 <code>vllm serve &lt;model&gt; --omni --trust-remote-code --deploy-config &lt;官方 yaml&gt;<\/code>（三阶段同卡，MPS 开，权重 lazy 加载=官方默认），镜像 vllm-ext:0.30",
+   "输入：hello_zh.wav 6.28s（官方示例，sha256 fcc09993…）、asr_zh.wav 4.20s（46dbc998…）、asr_en_16k.wav 15.05s（8571c94e…）",
+   "<strong>启动<\/strong>：就绪 1044s（thinker lazy 权重加载 567s、talker 336s；init engine 15.4/70.3/5.7s；首请求预热 10.5s）",
+   "<strong>单路<\/strong>（n=20，首音=first_audio_received p50/p90/p95）：官方示例 0.673/0.790/0.799s，e2e 2.937/4.606/5.444s，1.71× 实时（audio s/s），输出音频均值 5.77s ⇒ e2e/输出时长 p50 0.51"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "unlimited-ocr": {
+  "slug": "unlimited-ocr",
+  "title": "Unlimited-OCR",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "OCR",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 6.67GB（33.4 亿参数，单片 sha256 2bc48a7a…）；加载后宿主占用 13.7G（pread 读入）",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "短图 0.35→0.21s（1.69×）；长页 4.68→2.61s（1.79×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 Transformers 原生路径实测完成（v2 见 unlimited-ocr-2.md）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "提示 <code>&lt;image&gt;document parsing.<\/code>，gundam，ngram 35/128，max_length 32768；权重经 os.pread 读入匿名内存后以 state_dict 载入（pread 1.0s＋加载 1.0s，绕开 safetensors mmap 首访慢路径）。时延=整页识别墙钟（含前后处理），热态 P50/P95：<strong>短文字页<\/strong>（1654×584，官方版面样例顶部 1/4 裁切，sha256 d0dabcb6…）5105.9/5106.0ms（n=5，首请求 6136ms），输出 430 字；<strong>长页<\/strong>（1654×2339，官方版面样例，sha256 785b7d19…）12724.8/12802.1ms（n=5，首请求 12771ms），输出 1969 字；短页文字在长页输出中的命中率 0.993。输出结构 <code>&lt;|det|&gt;text [x1,y1,x2,y2]&lt;|/det|&gt;文字…<\/code>。⚠ 街景招牌照片（720×1150）用同一 document parsing 提示只输出一个整图 image 检出框（798.1/813.9ms，n=20），<strong>未出文字，不作 OCR 有效样本<\/strong>——通用 OCR 提示档未测。对照参考txt #35（短图 0.35→0.21s、长页 4.68→2.61s）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "提示 <code>&lt;image&gt;document parsing.<\/code>，gundam，ngram 35/128，max_length 32768",
+   "权重经 os.pread 读入匿名内存后以 state_dict 载入（pread 1.0s＋加载 1.0s，绕开 safetensors mmap 首访慢路径）",
+   "时延=整页识别墙钟（含前后处理），热态 P50/P95：<strong>短文字页<\/strong>（1654×584，官方版面样例顶部 1/4 裁切，sha256 d0dabcb6…）5105.9/5106.0ms（n=5，首请求 6136ms），输出 430 字",
+   "<strong>长页<\/strong>（1654×2339，官方版面样例，sha256 785b7d19…）12724.8/12802.1ms（n=5，首请求 12771ms），输出 1969 字",
+   "短页文字在长页输出中的命中率 0.993",
+   "输出结构 <code>&lt;|det|&gt;text [x1,y1,x2,y2]&lt;|/det|&gt;文字…<\/code>",
+   "⚠ 街景招牌照片（720×1150）用同一 document parsing 提示只输出一个整图 image 检出框（798.1/813.9ms，n=20），<strong>未出文字，不作 OCR 有效样本<\/strong>——通用 OCR 提示档未测",
+   "对照参考txt #35（短图 0.35→0.21s、长页 4.68→2.61s）=跨 harness 只并排"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "unlimited-ocr-2": {
+  "slug": "unlimited-ocr-2",
+  "title": "Unlimited-OCR-2",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "OCR",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.2.2",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bf16 权重 6.5G/2 片（33.4 亿参数）；加载后宿主可用内存降约 13.7G（含读入的 state_dict 副本）",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "短图 0.39→0.32s（1.24×）；长页 5.92→4.67s（1.27×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成（Transformers 原生路径）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作底座：torch 2.13.0+cu130，transformers 4.52.1（README 同款 torch 版本），bf16，GB10 sm_121）。口径：时延=被测函数墙钟（读图→切片→贪心生成→解码，<code>model.infer<\/code> 调用墙钟，不落盘），热态=串行 30 次的 P50/P95/min；并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）。<strong>AutoModel + 仓内远端代码（trust_remote_code）+ <code>model.infer(tokenizer, image_file=…, eval_mode=True, save_results=False)<\/code><\/strong>，其余取仓内默认（gundam 切片、贪心、max_length 131072）。<strong>短文本页<\/strong>（官方 layout_demo.jpg 顶部 1/4 裁切，1654×584，输出 430 字）：P50 5882.1ms/P95 5907.2ms（n=5，首请求 10.9s）；<strong>长页<\/strong>（layout_demo.jpg 1654×2339，输出 1930 字）：22003.9/23072.2ms（n=5，首请求 24.0s），输出形如「&lt;PAGE&gt;&lt;BLOCK&gt;text[…]…味着有25%的商险公司劳动力将在未来10年内退休…」；<strong>街景招牌照片<\/strong>（general_ocr_001.png 720×1150）：843.5/865.2ms（n=20，首请求 0.88s），输出「&lt;PAGE&gt;&lt;BLOCK&gt;image[0, 0, 999, 999]&lt;FORK&gt;」（整页判为图像块，不出文字）。一致性自检：短文本页识别出的汉字 98.7% 出现在长页结果里。加载 1.9s（权重另用 1.0s 经 os.pread 读入，绕开 mmap 慢路径）；缺失/多余键均为 0。⚠",
+    "items_html": []
+   },
+   {
+    "k": "vLLM 路径在 GB10 不可行",
+    "v_html": "① 仓的 auto_map 指向按 transformers 4.x 写的远端代码，镜像内 5.17 缺 <code>is_torch_fx_available<\/code>（垫片后可过）；② vLLM 0.30 的原生钩子读 <code>hf_config.text_config<\/code>，本仓配置是扁平的 <code>language_config<\/code>；③ 视觉塔被钉死 FlashAttention，aarch64 无此实现。对照参考txt #36（短图 0.39→0.32s、长页 5.92→4.67s，vLLM）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作底座：torch 2.13.0+cu130，transformers 4.52.1（README 同款 torch 版本），bf16，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（读图→切片→贪心生成→解码，<code>model.infer<\/code> 调用墙钟，不落盘），热态=串行 30 次的 P50/P95/min",
+   "并发=线程 Barrier 同起聚合 rps（<strong>非引擎批处理<\/strong>）",
+   "<strong>AutoModel + 仓内远端代码（trust_remote_code）+ <code>model.infer(tokenizer, image_file=…, eval_mode=True, save_results=False)<\/code><\/strong>，其余取仓内默认（gundam 切片、贪心、max_length 131072）",
+   "<strong>短文本页<\/strong>（官方 layout_demo.jpg 顶部 1/4 裁切，1654×584，输出 430 字）：P50 5882.1ms/P95 5907.2ms（n=5，首请求 10.9s）",
+   "<strong>长页<\/strong>（layout_demo.jpg 1654×2339，输出 1930 字）：22003.9/23072.2ms（n=5，首请求 24.0s），输出形如「&lt;PAGE&gt;&lt;BLOCK&gt;text[…]…味着有25%的商险公司劳动力将在未来10年内退休…」",
+   "<strong>街景招牌照片<\/strong>（general_ocr_001.png 720×1150）：843.5/865.2ms（n=20，首请求 0.88s），输出「&lt;PAGE&gt;&lt;BLOCK&gt;image[0, 0, 999, 999]&lt;FORK&gt;」（整页判为图像块，不出文字）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "whisper-lv3-turbo": {
+  "slug": "whisper-lv3-turbo",
+  "title": "Whisper-Large-V3-Turbo",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "ASR",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.1.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 1.51GiB；宿主可用内存降 65.4G(gmu 0.5)",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "短音频 46.2/48.3ms（1.49×）；长音频 1.69-1.73×；整体 66.5×→109.4× 实时；4并发 171.0× 实时",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 引擎直起（vLLM 0.30.0 镜像 8a69ffad015f；非流式 /v1/chat/completions，system 提示 <code>&lt;|audio_start|&gt;ASR&lt;|audio_end|&gt;{Chinese|English}<\/code>，temperature 0、max_tokens 1024；16k/16bit 单声道 wav）。输入：asr_zh.wav 4.204s（sha256 46dbc998…）；asr_en_16k.wav 15.051s（48k/24bit 源经 3 点均值抽取转 16k/16bit，sha256 8571c94e…）。端点=<code>/v1/audio/transcriptions<\/code>（multipart，language=zh/en）。⚠ 两个坑：① 配方镜像缺 soundfile（端点报 vllm[audio]）——用同镜像+<code>pip install soundfile-0.14.0<\/code> 派生（派生镜像，id 7fc4541f299c，不动推理路径）；② language 只收 ISO 码（传 Chinese 报 Unsupported language）。<strong>中文 4.204s<\/strong>：P50 120.6ms/P95 126.5ms（n=20，首请求 148ms）、RTF 0.0287（≈34.9× 实时），C4 11.25/C8 12.16 rps，转写「甚至出现交易几乎停滞的情况。」；<strong>英文 15.051s<\/strong>：P50 197.2ms/P95 198.8ms（首请求 192ms）、RTF 0.0131（≈76.3× 实时），C4 9.26/C8 10.67 rps，转写「Mm-hmm. Oh, yeah, yeah. He wasn't even that big when I started listening to him…」。第三个自备片段（5.55s，内容未经核对）输出「Welcome to the D'Ammorium.」，不计入。启动就绪 29s（eager 权重加载 0.49s）；KV 池 548,630 token。对照参考txt #21（整体 109.4×RT、4 并发 171×RT）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 引擎直起（vLLM 0.30.0 镜像 8a69ffad015f；非流式 /v1/chat/completions，system 提示 <code>&lt;|audio_start|&gt;ASR&lt;|audio_end|&gt;{Chinese|English}<\/code>，temperature 0、max_tokens 1024；16k/16bit 单声道 wav）",
+   "输入：asr_zh.wav 4.204s（sha256 46dbc998…）",
+   "asr_en_16k.wav 15.051s（48k/24bit 源经 3 点均值抽取转 16k/16bit，sha256 8571c94e…）",
+   "端点=<code>/v1/audio/transcriptions<\/code>（multipart，language=zh/en）",
+   "⚠ 两个坑：① 配方镜像缺 soundfile（端点报 vllm[audio]）——用同镜像+<code>pip install soundfile-0.14.0<\/code> 派生（派生镜像，id 7fc4541f299c，不动推理路径）",
+   "② language 只收 ISO 码（传 Chinese 报 Unsupported language）",
+   "<strong>中文 4.204s<\/strong>：P50 120.6ms/P95 126.5ms（n=20，首请求 148ms）、RTF 0.0287（≈34.9× 实时），C4 11.25/C8 12.16 rps，转写「甚至出现交易几乎停滞的情况",
+   "」"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
+ "zh-clip": {
+  "slug": "zh-clip",
+  "title": "ZH-CLIP",
+  "measured": "2026-11-29",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "向量",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "配方v0.3.3",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "fp32 权重 2.5G（6.31 亿参数）；加载后宿主可用内存降约 5.1G（fp32）/2.7G（fp16）",
+    "items_html": []
+   },
+   {
+    "k": "配方参考指标（上游 harness）",
+    "v_html": "单文 3.99ms（1.28×）；单图 10.07ms（1.17×）；8 图 29.60ms（1.24×）；32 图 84.16ms（1.58×）",
+    "items_html": []
+   },
+   {
+    "k": "配方对位",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "11-29 实测完成",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作底座：torch 2.13.0+cu130，transformers 4.57.1，GB10 sm_121）。口径：时延=被测函数墙钟（模型前向；分词与 224² 裁切预处理在计时外；批量=一次前向的张数），热态=串行 30 次的 P50/P95/min；<strong>ZhCLIPModel（官方 models/zhclip，RoBERTa-wwm-ext-large 文本塔 + ViT-L/14 视觉塔，输出 768 维）<\/strong>，BertTokenizer + CLIPImageProcessor（官方处理器同款）。<strong>fp16<\/strong>：单条文本 P50 5.47ms/P95 6.87ms（首请求 7.43s 为半精度核预热）；8 条文本批量 5.30/6.42ms（0.66ms/条）；单图 6.04/6.86ms（首请求 1.43s）；8 图批量 42.60/43.42ms（5.33ms/图）；32 图批量 97.68/99.73ms（3.05ms/图，n=10）。<strong>fp32<\/strong>：单条文本 9.90/10.97ms（首请求 142ms）；8 条 16.52/17.64ms；单图 20.82/21.01ms（首请求 308ms）；8 图 116.36/117.80ms（14.54ms/图）；32 图 463.45/466.71ms（14.48ms/图）。图文匹配自检（3 图 × 3 文）：沙滩女人与狗照片→对应描述 1.000 ✓、版面文档→「扫描件」0.984 ✓、街景招牌照片→无正确候选（判给「路边红汽车」0.954，不计）。⚠ 坑：① 官方配置类要求两个位置参数，transformers 5.x 会无参实例化它求默认值→置 <code>has_no_defaults_at_init=True<\/code>；② 官方图像分支把 return_dict 传给 <code>CLIPVisionTransformer<\/code>（4.5x 起无此参数）→垫片按官方同序调用不传该参；③ model_type=zhclip 不在 AutoConfig 映射里，分词器须直接用 BertTokenizer；④ 检查点无 visual_projection.bias（官方 <code>_init_weights<\/code> 即置零）；⑤ 权重经 os.pread 读入再以 state_dict 载入（加载 0.5s；3 个投影权重与 safetensors 原值逐位相等）。对照参考txt #42（单文 3.99ms、单图 10.07ms、8 图 29.60ms、32 图 84.16ms）=跨 harness 只并排。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-11-29 DGX Spark 容器内原生 Python 路径（vLLM 0.30 镜像 8a69ffad 作底座：torch 2.13.0+cu130，transformers 4.57.1，GB10 sm_121）",
+   "口径：时延=被测函数墙钟（模型前向；分词与 224² 裁切预处理在计时外；批量=一次前向的张数），热态=串行 30 次的 P50/P95/min",
+   "<strong>ZhCLIPModel（官方 models/zhclip，RoBERTa-wwm-ext-large 文本塔 + ViT-L/14 视觉塔，输出 768 维）<\/strong>，BertTokenizer + CLIPImageProcessor（官方处理器同款）",
+   "<strong>fp16<\/strong>：单条文本 P50 5.47ms/P95 6.87ms（首请求 7.43s 为半精度核预热）",
+   "8 条文本批量 5.30/6.42ms（0.66ms/条）",
+   "单图 6.04/6.86ms（首请求 1.43s）",
+   "8 图批量 42.60/43.42ms（5.33ms/图）",
+   "32 图批量 97.68/99.73ms（3.05ms/图，n=10）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-11-25；"
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ }
+};

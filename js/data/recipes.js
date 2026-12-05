@@ -1,0 +1,3147 @@
+/* spark/site/js/data/recipes.js — 由 tools/build.py 生成，勿手改。mode=public schema=1 generated=2026-12-03T11:34:24+0800 */
+window.RZ_DATA = window.RZ_DATA || {};
+window.RZ_DATA.recipes = [
+ {
+  "id": "nemotron-3.5-lightning",
+  "board": "decode",
+  "name": "Nemotron-3.5-Lightning",
+  "variant": "",
+  "sub": "30B-A3B MoE",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "sglang",
+  "headline": {
+   "value": 152.6,
+   "text": "152.6",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 152.6,
+  "config": {
+   "engine_html": "sglang a04d9a1a",
+   "setup_html": " · NVFP4 21.58G + DSpark 草稿",
+   "detail_html": "贪心 · accept≈3.9 · gmu 0.6 / mamba float16 / ctx 1M / cuda-graph-bs 4 · 2026-11-28"
+  },
+  "notes_html": [],
+  "date": "2026-11-28",
+  "card": "nemotron-3.5-lightning",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "30B-A3B MoE（52 层/26 MoE 层×128 专家+Mamba2 混合）"
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(21.58G)+DSpark 草稿(1.35G)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "sglang 配方镜像 a04d9a1a+DSPARK"
+   },
+   {
+    "k": "上下文",
+    "v_html": "1048576"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "22.9G 权重；gmu.6；宿主可用内存最低 39.6G"
+   }
+  ],
+  "index": {
+   "c1_html": "110.1(我方,采样)/152.6(我方,贪心补测)",
+   "c4_html": "209.6(我方)",
+   "c8_html": "298.0",
+   "prefill_html": "5192",
+   "ttft_html": "103.8ms"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "sglang",
+    "engine_label_html": "sglang a04d9a1a",
+    "setup_html": " · NVFP4 21.58G + DSpark 草稿",
+    "detail_html": "贪心 · accept≈3.9 · gmu 0.6 / mamba float16 / ctx 1M / cuda-graph-bs 4 · 2026-11-28",
+    "date": null,
+    "headline": {
+     "value": 152.6,
+     "text": "152.6",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "minicpm5-2b-nvfp4",
+  "board": "decode",
+  "name": "MiniCPM5-2B",
+  "variant": "NVFP4",
+  "sub": "llama.cpp · DGX Spark GB10",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "llamacpp",
+  "headline": {
+   "value": 144.9,
+   "text": "144.9",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 144.9,
+  "config": {
+   "engine_html": "llama.cpp b11221",
+   "setup_html": " · WhiskyAKM NVFP4 GGUF 1.49G · c8 合计 626 / prefill 11.1k tok/s",
+   "detail_html": "⚠不推荐档：compass v20.18 仅 7/55（质量崩，同机 Q8_0=16/55） · 详见 <a href=\"#board-small\" data-board=\"small\">1B–2B 小模型线<\/a> · 2026-11-29"
+  },
+  "notes_html": [
+   " ⚠不推荐档：compass v20.18 仅 7/55（质量崩，同机 Q8_0=16/55）"
+  ],
+  "date": "2026-11-29",
+  "card": "minicpm5-2b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "2B"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.8 / vLLM 实测线；llama.cpp b11221"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "4.7G 权重；峰≈54G(gmu.45)"
+   }
+  ],
+  "index": {
+   "c1_html": "39.9(我方vLLM)",
+   "c4_html": "",
+   "c8_html": "391.0(我方vLLM)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "llamacpp",
+    "engine_label_html": "llama.cpp b11221",
+    "setup_html": " · WhiskyAKM NVFP4 GGUF 1.49G · c8 合计 626 / prefill 11.1k tok/s",
+    "detail_html": "⚠不推荐档：compass v20.18 仅 7/55（质量崩，同机 Q8_0=16/55） · 详见 <a href=\"#board-small\" data-board=\"small\">1B–2B 小模型线<\/a> · 2026-11-29",
+    "date": null,
+    "headline": {
+     "value": 144.9,
+     "text": "144.9",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "muse-glimmer-30b",
+  "board": "decode",
+  "name": "Muse-Glimmer-30B",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 139.5,
+   "text": "139.5",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 139.5,
+  "config": {
+   "engine_html": "vllm-openai@8a69ffad",
+   "setup_html": " · NVFP4 23.4G + DFlash16 草稿",
+   "detail_html": "贪心单流（134.9–144.2） · gmu 0.42 / ctx 131072 · 2026-11-29 · ⚠合成提示接受率 98% 偏高（真实对话 21.7–35.2）"
+  },
+  "notes_html": [
+   "⚠合成提示接受率 98% 偏高（真实对话 21.7–35.2）"
+  ],
+  "date": "2026-11-29",
+  "card": "muse-glimmer-30b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "30B MoE+DFlash 草稿"
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(23.4G)+草稿(5.1G)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM 0.30.0 配方镜像 8a69ffad+DFlash16"
+   },
+   {
+    "k": "上下文",
+    "v_html": "131072"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "27.1GiB 加载；gmu.42；宿主可用内存最低 58.1G"
+   }
+  ],
+  "index": {
+   "c1_html": "139.5(我方,贪心)/131.7(我方,采样)",
+   "c4_html": "370.4–425.2(我方,合成提示)",
+   "c8_html": "150.8(中位)/715.6(最佳)",
+   "prefill_html": "3171",
+   "ttft_html": "243.8ms"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vllm-openai@8a69ffad",
+    "setup_html": " · NVFP4 23.4G + DFlash16 草稿",
+    "detail_html": "贪心单流（134.9–144.2） · gmu 0.42 / ctx 131072 · 2026-11-29 · ⚠合成提示接受率 98% 偏高（真实对话 21.7–35.2）",
+    "date": null,
+    "headline": {
+     "value": 139.5,
+     "text": "139.5",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "minicpm5-2b-q4-k-m",
+  "board": "decode",
+  "name": "MiniCPM5-2B",
+  "variant": "Q4_K_M",
+  "sub": "llama.cpp · DGX Spark GB10",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "llamacpp",
+  "headline": {
+   "value": 129.1,
+   "text": "129.1",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 129.1,
+  "config": {
+   "engine_html": "llama.cpp b11221",
+   "setup_html": " · openbmb 官方 Q4_K_M GGUF 1.56G@8ad02b78",
+   "detail_html": "备选档：v20.18 10/55 · 快测 38/47 · c8 合计 564 / prefill 8.6k · 2026-11-29"
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "minicpm5-2b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "2B"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.8 / vLLM 实测线；llama.cpp b11221"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "4.7G 权重；峰≈54G(gmu.45)"
+   }
+  ],
+  "index": {
+   "c1_html": "39.9(我方vLLM)",
+   "c4_html": "",
+   "c8_html": "391.0(我方vLLM)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "llamacpp",
+    "engine_label_html": "llama.cpp b11221",
+    "setup_html": " · openbmb 官方 Q4_K_M GGUF 1.56G@8ad02b78",
+    "detail_html": "备选档：v20.18 10/55 · 快测 38/47 · c8 合计 564 / prefill 8.6k · 2026-11-29",
+    "date": null,
+    "headline": {
+     "value": 129.1,
+     "text": "129.1",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "flint",
+  "board": "decode",
+  "name": "Flint",
+  "variant": "",
+  "sub": "40B-A2.5B",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 123.3,
+   "text": "123.3",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 123.3,
+  "config": {
+   "engine_html": "vLLM dev 镜像+overlay",
+   "setup_html": "（他方栈采收 A/B） · int4 22G + fast-head 头压缩",
+   "detail_html": "他方 bench.py temp1.0 / 256tok · 与 pi-H3 共栖 · 2026-11-25 · stock 臂 95.4"
+  },
+  "notes_html": [],
+  "date": "2026-11-25",
+  "card": "flint",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "40B-A2.5B"
+   },
+   {
+    "k": "量化",
+    "v_html": "int4(22G 盘占,config 无 quant 字段=整档文件)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.6 / vLLM dev 实测线"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "22G 权重（他方栈未记峰）"
+   }
+  ],
+  "index": {
+   "c1_html": "123.3(我方vLLM fast-head)",
+   "c4_html": "—",
+   "c8_html": "412.54(配方)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM dev 镜像+overlay",
+    "setup_html": "（他方栈采收 A/B） · int4 22G + fast-head 头压缩",
+    "detail_html": "他方 bench.py temp1.0 / 256tok · 与 pi-H3 共栖 · 2026-11-25 · stock 臂 95.4",
+    "date": null,
+    "headline": {
+     "value": 123.3,
+     "text": "123.3",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "inkling-2-mini",
+  "board": "decode",
+  "name": "Inkling-2-Mini",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "tf",
+  "headline": {
+   "value": 106.4,
+   "text": "106.4",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 106.4,
+  "config": {
+   "engine_html": "TensorFold c4-dc2ca8a",
+   "setup_html": "（本地 build） · 官方 NVFP4+MXFP8 + DFlash2 草稿",
+   "detail_html": "贪心 · code · 单发最高（median 81.6 / prose 66.1） · temp0 / 1024tok / token 级计数 · 2026-11-27"
+  },
+  "notes_html": [],
+  "date": "2026-11-27",
+  "card": "inkling-2-mini",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "19G MoE"
+   },
+   {
+    "k": "量化",
+    "v_html": "HF NVFP4+MXFP8(官方)+DFlash2 草稿"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "TensorFold c4-dc2ca8a(本地 build) / sglang PR#51926 专用镜像"
+   },
+   {
+    "k": "上下文",
+    "v_html": "262144"
+   }
+  ],
+  "index": {
+   "c1_html": "<strong>106.4(TF 贪心code 单发；median 81.6/prose 66.1)<\/strong>/~44(sglang DSpark)",
+   "c4_html": "—",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "tf",
+    "engine_label_html": "TensorFold c4-dc2ca8a",
+    "setup_html": "（本地 build） · 官方 NVFP4+MXFP8 + DFlash2 草稿",
+    "detail_html": "贪心 · code · 单发最高（median 81.6 / prose 66.1） · temp0 / 1024tok / token 级计数 · 2026-11-27",
+    "date": null,
+    "headline": {
+     "value": 106.4,
+     "text": "106.4",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3.8-27b",
+  "board": "decode",
+  "name": "Qwen3.8-27B",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "tf",
+  "headline": {
+   "value": 92.3,
+   "text": "92.3",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 92.3,
+  "config": {
+   "engine_html": "TensorFold 代码档",
+   "setup_html": " · NVFP4 + MTP(modelopt) · --parallel 2",
+   "detail_html": "单条 n=5 中位 · ctx 262144 · 复测（vLLM 基线 84.65；TF EXL3-3.5bpw 51.2）"
+  },
+  "notes_html": [],
+  "date": null,
+  "card": "qwen3.8-27b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "27B dense"
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM+MTP→TensorFold 代码档"
+   },
+   {
+    "k": "上下文",
+    "v_html": "262144"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "48.2G@262K 单会话(实测)；A轨 TF MLX4+草稿峰≈29-35G；vLLM=22G权重(gmu.5)"
+   }
+  ],
+  "index": {
+   "c1_html": "92.31(复测)/84.65(基线)",
+   "c4_html": "—",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "tf",
+    "engine_label_html": "TensorFold 代码档",
+    "setup_html": " · NVFP4 + MTP(modelopt) · --parallel 2",
+    "detail_html": "单条 n=5 中位 · ctx 262144 · 复测（vLLM 基线 84.65；TF EXL3-3.5bpw 51.2）",
+    "date": null,
+    "headline": {
+     "value": 92.3,
+     "text": "92.3",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "minicpm5-2b-q8-0",
+  "board": "decode",
+  "name": "MiniCPM5-2B",
+  "variant": "Q8_0",
+  "sub": "llama.cpp · DGX Spark GB10",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "llamacpp",
+  "headline": {
+   "value": 89.4,
+   "text": "89.4",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 89.4,
+  "config": {
+   "engine_html": "llama.cpp b11221",
+   "setup_html": " · openbmb 官方 Q8_0 GGUF 2.68G",
+   "detail_html": "首选档：v20.18 16/55（T4 轨 19/55） · 快测 37/47 · c8 合计 434 · 2026-11-29"
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "minicpm5-2b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "2B"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.8 / vLLM 实测线；llama.cpp b11221"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "4.7G 权重；峰≈54G(gmu.45)"
+   }
+  ],
+  "index": {
+   "c1_html": "39.9(我方vLLM)",
+   "c4_html": "",
+   "c8_html": "391.0(我方vLLM)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "llamacpp",
+    "engine_label_html": "llama.cpp b11221",
+    "setup_html": " · openbmb 官方 Q8_0 GGUF 2.68G",
+    "detail_html": "首选档：v20.18 16/55（T4 轨 19/55） · 快测 37/47 · c8 合计 434 · 2026-11-29",
+    "date": null,
+    "headline": {
+     "value": 89.4,
+     "text": "89.4",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "gemma-4-26b-a4b",
+  "board": "decode",
+  "name": "Gemma-4-26B-A4B-IT",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 85.3,
+   "text": "85.3",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 85.3,
+  "config": {
+   "engine_html": "裸 vLLM 0.32.0",
+   "setup_html": "（uv venv + py3.12 + cu130） · capyctl r3 NVFP4 17.9G 无草稿",
+   "detail_html": "temp1.0 / 256tok / uniq 文本 · 2026-11-27 · C4 205.8 / C8 388.4 agg"
+  },
+  "notes_html": [],
+  "date": "2026-11-27",
+  "card": "gemma-4-26b-a4b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "26B-A4B MoE"
+   },
+   {
+    "k": "量化",
+    "v_html": "capyctl r3 NVFP4(17.9G)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM 0.32.0 裸 venv(uv+py3.12+cu130)"
+   }
+  ],
+  "index": {
+   "c1_html": "85.3(我方,无草稿)",
+   "c4_html": "205.8(我方)",
+   "c8_html": "388.4 agg",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "裸 vLLM 0.32.0",
+    "setup_html": "（uv venv + py3.12 + cu130） · capyctl r3 NVFP4 17.9G 无草稿",
+    "detail_html": "temp1.0 / 256tok / uniq 文本 · 2026-11-27 · C4 205.8 / C8 388.4 agg",
+    "date": null,
+    "headline": {
+     "value": 85.3,
+     "text": "85.3",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3.8-flash-next",
+  "board": "decode",
+  "name": "Qwen3.8-Flash-Next",
+  "variant": "",
+  "sub": "125B-A6B",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "tf",
+  "headline": {
+   "value": 81.7,
+   "text": "81.7",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 81.7,
+  "config": {
+   "engine_html": "TensorFold v1.1.4",
+   "setup_html": "（TP1） · FP4 95.1G + Engram",
+   "detail_html": "C1 code greedy（prose 64.4 / chat 52.7） · ctx 262144 / KV fp8 / 6 drafts / medium 档"
+  },
+  "notes_html": [],
+  "date": null,
+  "card": "qwen3.8-flash-next",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "125B-A6B+51B n-gram+4B MTP"
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(FP4-Local@b9ce18a6)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "TensorFold v1.1.4"
+   },
+   {
+    "k": "上下文",
+    "v_html": "262144"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "≈70G 权重；55G 预算(medium 档)"
+   }
+  ],
+  "index": {
+   "c1_html": "81.7(code greedy)",
+   "c4_html": "197.1(聚合)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "tf",
+    "engine_label_html": "TensorFold v1.1.4",
+    "setup_html": "（TP1） · FP4 95.1G + Engram",
+    "detail_html": "C1 code greedy（prose 64.4 / chat 52.7） · ctx 262144 / KV fp8 / 6 drafts / medium 档",
+    "date": null,
+    "headline": {
+     "value": 81.7,
+     "text": "81.7",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "deepseek-v4.1-flash-1017",
+  "board": "decode",
+  "name": "DeepSeek-V4.1-Flash-1017",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 2,
+  "tp": 2,
+  "engine": "tf",
+  "headline": {
+   "value": 79.5,
+   "text": "79.5",
+   "unit": "tok/s",
+   "caption": "单流解码 · fresh 口径"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 79.5,
+  "config": {
+   "engine_html": "TensorFold 双机 TP2",
+   "setup_html": " · EXL3-EAQv1 2.9bpw + DSpark",
+   "detail_html": "贪心 · fresh 口径（短提示 60.4 / 45K 续写 55.7） · 窗 512K"
+  },
+  "notes_html": [],
+  "date": "2026-11-30",
+  "card": "deepseek-v4.1-flash-1017",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "MoE"
+   },
+   {
+    "k": "量化",
+    "v_html": "EXL3-EAQv1 2.9bpw+Engram"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "TensorFold"
+   },
+   {
+    "k": "上下文",
+    "v_html": "524288窗/2.1M池"
+   }
+  ],
+  "index": {
+   "c1_html": "79.45(fresh)",
+   "c4_html": "135.8(≈C5 133.76)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "tp2",
+    "sparks": 2,
+    "tp": 2,
+    "engine": "tf",
+    "engine_label_html": "TensorFold 双机 TP2",
+    "setup_html": " · EXL3-EAQv1 2.9bpw + DSpark",
+    "headline": {
+     "value": 79.5,
+     "text": "79.5",
+     "unit": "tok/s",
+     "caption": "单流解码 · fresh 口径"
+    },
+    "detail_html": "贪心 · fresh 口径（短提示 60.4 / 45K 续写 55.7） · 窗 512K",
+    "date": null,
+    "hardware": "spark"
+   },
+   {
+    "id": "tp3",
+    "sparks": 3,
+    "tp": 3,
+    "engine": "sglang",
+    "engine_label_html": "sglang 三机 TP3",
+    "setup_html": "（11-30，sglang dev-dsv41 + MiaAI 配方，MXFP8）",
+    "headline": {
+     "value": 61.1,
+     "text": "61.1",
+     "unit": "tok/s",
+     "caption": "code 单流（prose 44.8）"
+    },
+    "detail_html": "prose c1 44.8 / prose c4 聚合 87.3 / code c4 聚合 119.9 · prefill 1.4–1.9k tok/s · ctx 262144 · 并发上限 4",
+    "date": "2026-11-30",
+    "hardware": "spark"
+   }
+  ]
+ },
+ {
+  "id": "qwen3.6-35b-a3b",
+  "board": "decode",
+  "name": "Qwen3.6-35B-A3B",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 70.2,
+   "text": "70.2",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 70.2,
+  "config": {
+   "engine_html": "vLLM",
+   "setup_html": "（复用镜像） · NVFP4 26.5G（FP8 臂 56.4）",
+   "detail_html": "len 32768 / seqs 8 · 2026-11-26 · 深窗衰减 259K→39.0"
+  },
+  "notes_html": [],
+  "date": "2026-11-26",
+  "card": "qwen3.6-35b-a3b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "35B-A3B"
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(26.5G,首选)/FP8(35G,对照)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.3 / vLLM 实测线"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "26.5G/35G 权重；峰≈60G(gmu.5)"
+   }
+  ],
+  "index": {
+   "c1_html": "70.2(我方vLLM NVFP4)",
+   "c4_html": "167.3(我方vLLM NVFP4)",
+   "c8_html": "239.0(NVFP4)/170.7(FP8)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM",
+    "setup_html": "（复用镜像） · NVFP4 26.5G（FP8 臂 56.4）",
+    "detail_html": "len 32768 / seqs 8 · 2026-11-26 · 深窗衰减 259K→39.0",
+    "date": null,
+    "headline": {
+     "value": 70.2,
+     "text": "70.2",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "glm-5.3-flash",
+  "board": "decode",
+  "name": "GLM-5.3-Flash",
+  "variant": "",
+  "sub": "320B-A18B",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 2,
+  "tp": 2,
+  "engine": "tf",
+  "headline": {
+   "value": 59.1,
+   "text": "59.1",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 59.1,
+  "config": {
+   "engine_html": "TensorFold v0.6.0 双机 TP2",
+   "setup_html": "（单缆双轨 MTU 9000） · EXL3 4bpw + MTP",
+   "detail_html": "greedy 关思考 512tok · code（三次 59.1/56.4/59.1；prose 44.5） · 窗 1M · 2026-11-28"
+  },
+  "notes_html": [],
+  "date": "2026-11-28",
+  "card": "glm-5.3-flash",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "320B-A18B"
+   },
+   {
+    "k": "量化",
+    "v_html": "EXL3:4bpw-TF(164G,双机)/SAGE 2.49bpw(104.5G,单机)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.5.28（双机）/TF v0.6.0 单机尝试"
+   },
+   {
+    "k": "上下文",
+    "v_html": "1048576窗"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "104.5G(SAGE)/164G(4bpw,双机)；起服后 head 可用余 ~13G"
+   }
+  ],
+  "index": {
+   "c1_html": "59.1(code,MTP greedy 512tok,三次 59.1/56.4/59.1)/44.5(prose,MTP)",
+   "c4_html": "73.1(code)/73.4(prose)(无草稿聚合)(我方)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 2,
+    "tp": 2,
+    "hardware": "spark",
+    "engine": "tf",
+    "engine_label_html": "TensorFold v0.6.0 双机 TP2",
+    "setup_html": "（单缆双轨 MTU 9000） · EXL3 4bpw + MTP",
+    "detail_html": "greedy 关思考 512tok · code（三次 59.1/56.4/59.1；prose 44.5） · 窗 1M · 2026-11-28",
+    "date": null,
+    "headline": {
+     "value": 59.1,
+     "text": "59.1",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "lfm2.5-24b",
+  "board": "decode",
+  "name": "LFM2.5-24B-A2B",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 41.3,
+   "text": "41.3",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 41.3,
+  "config": {
+   "engine_html": "vLLM 原生",
+   "setup_html": "",
+   "detail_html": "全标准臂 · gmu 0.45 · 2026-11-26 · C4 96.9 / C8 149.4"
+  },
+  "notes_html": [],
+  "date": "2026-11-26",
+  "card": "lfm2.5-24b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "24B-A2B MoE"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(45G)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM 实测线"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "45G 权重(gmu.45)"
+   }
+  ],
+  "index": {
+   "c1_html": "41.3(我方vLLM)",
+   "c4_html": "96.9(我方vLLM)",
+   "c8_html": "149.4",
+   "prefill_html": "7181.6",
+   "ttft_html": "136.8ms"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM 原生",
+    "setup_html": "",
+    "detail_html": "全标准臂 · gmu 0.45 · 2026-11-26 · C4 96.9 / C8 149.4",
+    "date": null,
+    "headline": {
+     "value": 41.3,
+     "text": "41.3",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "minicpm5-2b",
+  "board": "decode",
+  "name": "MiniCPM5-2B",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 39.9,
+   "text": "39.9",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 39.9,
+  "config": {
+   "engine_html": "vLLM（复用镜像）",
+   "setup_html": " · bf16 · len 32768 / seqs 8 / no-prefix-cache",
+   "detail_html": "median8×256tok · 2026-11-25 · 同模型 llama.cpp GB10 量化线见上（89.4–144.9）"
+  },
+  "notes_html": [],
+  "date": "2026-11-25",
+  "card": "minicpm5-2b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "2B"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.8 / vLLM 实测线；llama.cpp b11221"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "4.7G 权重；峰≈54G(gmu.45)"
+   }
+  ],
+  "index": {
+   "c1_html": "39.9(我方vLLM)",
+   "c4_html": "",
+   "c8_html": "391.0(我方vLLM)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM（复用镜像）",
+    "setup_html": " · bf16 · len 32768 / seqs 8 / no-prefix-cache",
+    "detail_html": "median8×256tok · 2026-11-25 · 同模型 llama.cpp GB10 量化线见上（89.4–144.9）",
+    "date": null,
+    "headline": {
+     "value": 39.9,
+     "text": "39.9",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "gpt-oss-120b",
+  "board": "decode",
+  "name": "gpt-oss-120b",
+  "variant": "",
+  "sub": "120B-A5.1B",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 35.5,
+   "text": "35.5",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 35.5,
+  "config": {
+   "engine_html": "vLLM 实测线",
+   "setup_html": " · MXFP4 原生 61G · gmu 0.78（峰≈94G）",
+   "detail_html": "model-00014 坏片定位修复后全臂复测 · 2026-11-26 · C4 82.4 / C8 111.5"
+  },
+  "notes_html": [],
+  "date": "2026-11-26",
+  "card": "gpt-oss-120b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "120B-A5.1B MoE"
+   },
+   {
+    "k": "量化",
+    "v_html": "MXFP4 原生(61G)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM 实测线"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "61G 权重；峰≈94G(gmu.78)"
+   }
+  ],
+  "index": {
+   "c1_html": "35.5(修复后真值)",
+   "c4_html": "82.4(修复后真值)",
+   "c8_html": "111.5",
+   "prefill_html": "4843.9",
+   "ttft_html": "163.2ms"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM 实测线",
+    "setup_html": " · MXFP4 原生 61G · gmu 0.78（峰≈94G）",
+    "detail_html": "model-00014 坏片定位修复后全臂复测 · 2026-11-26 · C4 82.4 / C8 111.5",
+    "date": null,
+    "headline": {
+     "value": 35.5,
+     "text": "35.5",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3.5-122b",
+  "board": "decode",
+  "name": "Qwen3.5-122B-A10B",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 26.9,
+   "text": "26.9",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 26.9,
+  "config": {
+   "engine_html": "vLLM（复用镜像）",
+   "setup_html": " · NVFP4 74G · gmu 0.85",
+   "detail_html": "单 GB10 最大旗舰档 · 2026-11-26 · C4 60.8 / C8 84.4"
+  },
+  "notes_html": [],
+  "date": "2026-11-26",
+  "card": "qwen3.5-122b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "122B-A10B MoE"
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4(74G)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM 实测线"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "74G 权重；峰≈103G(gmu.85)"
+   }
+  ],
+  "index": {
+   "c1_html": "26.9(我方vLLM)",
+   "c4_html": "60.8(我方vLLM)",
+   "c8_html": "84.4",
+   "prefill_html": "3537.6",
+   "ttft_html": "178.8ms"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM（复用镜像）",
+    "setup_html": " · NVFP4 74G · gmu 0.85",
+    "detail_html": "单 GB10 最大旗舰档 · 2026-11-26 · C4 60.8 / C8 84.4",
+    "date": null,
+    "headline": {
+     "value": 26.9,
+     "text": "26.9",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3.5-4b",
+  "board": "decode",
+  "name": "Qwen3.5-4B",
+  "variant": "",
+  "sub": "",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 22.4,
+   "text": "22.4",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 22.4,
+  "config": {
+   "engine_html": "vLLM（复用镜像）",
+   "setup_html": " · bf16 8.7G · gmu 0.45",
+   "detail_html": "2026-11-25 · C4 106.8 / C8 201.1"
+  },
+  "notes_html": [],
+  "date": "2026-11-25",
+  "card": "qwen3.5-4b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "4B"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16(8.7GiB 2片)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.16 / vLLM 实测线"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "8.7G 权重；峰≈54G(gmu.45)"
+   }
+  ],
+  "index": {
+   "c1_html": "22.4(我方vLLM)",
+   "c4_html": "106.8(我方vLLM)",
+   "c8_html": "201.1(我方vLLM)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM（复用镜像）",
+    "setup_html": " · bf16 8.7G · gmu 0.45",
+    "detail_html": "2026-11-25 · C4 106.8 / C8 201.1",
+    "date": null,
+    "headline": {
+     "value": 22.4,
+     "text": "22.4",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "nemotron-3.5-bolt",
+  "board": "decode",
+  "name": "Nemotron-3.5-Bolt",
+  "variant": "",
+  "sub": "E4B",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 20.6,
+   "text": "20.6",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 20.6,
+  "config": {
+   "engine_html": "vLLM",
+   "setup_html": "（复用镜像） · bf16 15G · len 32768 / gmu 0.5",
+   "detail_html": "与 pi-H3 共栖 · 2026-11-26 · C4 94.7 / C8 185.2 · 外部 80.4（text-142）未采"
+  },
+  "notes_html": [],
+  "date": "2026-11-26",
+  "card": "nemotron-3.5-bolt",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "E4B"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16 15G / 官方 IQ2/GGUF 线"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM(复用镜像,DGX Spark) / Jetson AGX Thor sglang0.4"
+   },
+   {
+    "k": "上下文",
+    "v_html": "32768(我方)/262144(配方)"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "15G 权重 bf16(gmu.5)"
+   }
+  ],
+  "index": {
+   "c1_html": "<strong>20.6(我方 DGX Spark vLLM,与 pi-H3 共栖)<\/strong>",
+   "c4_html": "94.7(我方)",
+   "c8_html": "185.2(我方)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM",
+    "setup_html": "（复用镜像） · bf16 15G · len 32768 / gmu 0.5",
+    "detail_html": "与 pi-H3 共栖 · 2026-11-26 · C4 94.7 / C8 185.2 · 外部 80.4（text-142）未采",
+    "date": null,
+    "headline": {
+     "value": 20.6,
+     "text": "20.6",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pp-ocrv6",
+  "board": "latency",
+  "name": "PP-OCRv6 Small",
+  "variant": "",
+  "sub": "OCR",
+  "task": "ocr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "onnx",
+  "headline": {
+   "value": 4.0,
+   "text": "4.0",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 4.0,
+  "config": {
+   "engine_html": "ONNX + onnxruntime-gpu 1.32（CUDA EP）",
+   "setup_html": " + 自写 DB/CTC 前后处理 · 短图 P50（检测 2.79ms）",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "pp-ocrv6",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "Small"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.14"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "det 9.4MB + rec 20.2MB ONNX；预热后宿主可用内存降约 5.4G（含 ORT CUDA 池）"
+   }
+  ],
+  "index": {
+   "c1_html": "4.0ms(短图)/17ms(官方样例)(我方)",
+   "c4_html": "254rps(短图)/79rps(样例)(我方C4线程)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "onnx",
+    "engine_label_html": "ONNX + onnxruntime-gpu 1.32（CUDA EP）",
+    "setup_html": " + 自写 DB/CTC 前后处理 · 短图 P50（检测 2.79ms）",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 4.0,
+     "text": "4.0",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "decision-3.0",
+  "board": "latency",
+  "name": "Decision-3.0",
+  "variant": "",
+  "sub": "决策 0.6B",
+  "task": "vision",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 7.3,
+   "text": "7.3",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 7.3,
+  "config": {
+   "engine_html": "transformers 5.17 system_one",
+   "setup_html": "（trust_remote_code 参考实现） · 文本 1 问 P50（图 3 问 273.9ms）",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "decision-3.0",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "0.6B"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "BF16 主干+FP32 readout（参考称峰值 5.2GiB）"
+   }
+  ],
+  "index": {
+   "c1_html": "7.3ms(文本1问)/274ms(图3问)(我方)",
+   "c4_html": "35.4rps(我方C8线程)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "transformers 5.17 system_one",
+    "setup_html": "（trust_remote_code 参考实现） · 文本 1 问 P50（图 3 问 273.9ms）",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 7.3,
+     "text": "7.3",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "nemotron-3-diarization",
+  "board": "latency",
+  "name": "Nemotron-3-Diarization",
+  "variant": "",
+  "sub": "分离",
+  "task": "voice",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 7.2,
+   "text": "7.2",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 7.2,
+  "config": {
+   "engine_html": "transformers 5.24.1 原生",
+   "setup_html": " · 5s P50（60s 55ms / 300s 275ms） · ≈699× 实时",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "nemotron-3-diarization",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 678M；加载后宿主可用内存降约 0.9G"
+   }
+  ],
+  "index": {
+   "c1_html": "7ms(5s)/55ms(60s)/275ms(300s)(我方)",
+   "c4_html": "46.5rps(我方C4线程,25s)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "transformers 5.24.1 原生",
+    "setup_html": " · 5s P50（60s 55ms / 300s 275ms） · ≈699× 实时",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 7.2,
+     "text": "7.2",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bge-m3",
+  "board": "latency",
+  "name": "BGE-M3",
+  "variant": "",
+  "sub": "向量",
+  "task": "embed",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 8.4,
+   "text": "8.4",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 8.4,
+  "config": {
+   "engine_html": "vLLM --runner pooling",
+   "setup_html": " · gmu 0.35 · 单条中位 · C4 211.3 rps / C8 149.8 rps",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": null,
+  "card": "bge-m3",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "稠密"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.10"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "4.3G 权重(gmu.35)"
+   }
+  ],
+  "index": {
+   "c1_html": "8.39ms(我方vLLM实测)",
+   "c4_html": "—",
+   "c8_html": "149.8rps/C4=211.3rps(我方)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM --runner pooling",
+    "setup_html": " · gmu 0.35 · 单条中位 · C4 211.3 rps / C8 149.8 rps",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 8.4,
+     "text": "8.4",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3-embedding",
+  "board": "latency",
+  "name": "Qwen3-Embedding-0.6B",
+  "variant": "",
+  "sub": "向量",
+  "task": "embed",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 10.0,
+   "text": "10.0",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 10.0,
+  "config": {
+   "engine_html": "vLLM --runner pooling",
+   "setup_html": " · 1K tok 文本 · gmu 0.35 · C8 376.7 rps · 批量 8 条 21.11ms",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": null,
+  "card": "qwen3-embedding",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "0.6B"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.13"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "1.4G 权重(gmu.35)"
+   }
+  ],
+  "index": {
+   "c1_html": "9.99ms(我方vLLM实测)",
+   "c4_html": "—",
+   "c8_html": "376.7rps/批量8条 21.11ms(≈配方打平)",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM --runner pooling",
+    "setup_html": " · 1K tok 文本 · gmu 0.35 · C8 376.7 rps · 批量 8 条 21.11ms",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 10.0,
+     "text": "10.0",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "bge-reranker-v2-m3",
+  "board": "latency",
+  "name": "BGE-Reranker-v2-M3",
+  "variant": "",
+  "sub": "重排",
+  "task": "embed",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 12.4,
+   "text": "12.4",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 12.4,
+  "config": {
+   "engine_html": "vLLM /v1/rerank",
+   "setup_html": " · query+3 文档 · 暖态中位 · 排序正确 top 0.970 · 冷启 2.06s",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": null,
+  "card": "bge-reranker-v2-m3",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.12"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "2.2G 权重(gmu.35)"
+   }
+  ],
+  "index": {
+   "c1_html": "12.4ms(我方vLLM暖态中位)",
+   "c4_html": "8并发 402req/s(配方)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM /v1/rerank",
+    "setup_html": " · query+3 文档 · 暖态中位 · 排序正确 top 0.970 · 冷启 2.06s",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 12.4,
+     "text": "12.4",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "campp",
+  "board": "latency",
+  "name": "CAM++",
+  "variant": "",
+  "sub": "声纹",
+  "task": "voice",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "funasr",
+  "headline": {
+   "value": 13.2,
+   "text": "13.2",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 13.2,
+  "config": {
+   "engine_html": "funasr 1.4.29 GPU fp32",
+   "setup_html": "（685 万参数，192 维向量） · 3s P50（10s 16.4ms） · 批4×10s 96.0 条/s",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "campp",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   }
+  ],
+  "index": {
+   "c1_html": "13ms(3s)/16ms(10s)/25ms(30s)/45ms(60s)(我方)",
+   "c4_html": "96.0rps(我方,批4×10s)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "funasr",
+    "engine_label_html": "funasr 1.4.29 GPU fp32",
+    "setup_html": "（685 万参数，192 维向量） · 3s P50（10s 16.4ms） · 批4×10s 96.0 条/s",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 13.2,
+     "text": "13.2",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "embeddinggemma-2",
+  "board": "latency",
+  "name": "EmbeddingGemma-2",
+  "variant": "",
+  "sub": "向量",
+  "task": "embed",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 14.1,
+   "text": "14.1",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 14.1,
+  "config": {
+   "engine_html": "sentence-transformers 6.3.0 + transformers 5.24.1",
+   "setup_html": " bf16 · 文本 P50（图 78.9 / 音频 33.4 / 视频 130.7ms）",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "embeddinggemma-2",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bf16 权重 1.42GiB（7.44 亿参数）；加载后宿主可用内存降约 3.1G"
+   }
+  ],
+  "index": {
+   "c1_html": "14ms(文本)/79ms(图)/33ms(音频)/131ms(视频)(我方)",
+   "c4_html": "28.4rps(我方C4线程,文本)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "sentence-transformers 6.3.0 + transformers 5.24.1",
+    "setup_html": " bf16 · 文本 P50（图 78.9 / 音频 33.4 / 视频 130.7ms）",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 14.1,
+     "text": "14.1",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3-forcedaligner",
+  "board": "latency",
+  "name": "Qwen3-ForcedAligner-0.6B",
+  "variant": "",
+  "sub": "对齐",
+  "task": "asr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 22.0,
+   "text": "22.0",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 22.0,
+  "config": {
+   "engine_html": "transformers 5.17 原生",
+   "setup_html": "（-hf 仓，单次前向）bf16 · 4.2s 中文 P50（英文 30.5ms）",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "qwen3-forcedaligner",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bf16 权重 1.85G；加载后宿主可用内存降约 1.75G"
+   }
+  ],
+  "index": {
+   "c1_html": "22ms(我方,4.2s中文)/30ms(15s英文)",
+   "c4_html": "22.8rps(我方C4线程)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "transformers 5.17 原生",
+    "setup_html": "（-hf 仓，单次前向）bf16 · 4.2s 中文 P50（英文 30.5ms）",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 22.0,
+     "text": "22.0",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sensevoice-small",
+  "board": "latency",
+  "name": "SenseVoiceSmall",
+  "variant": "",
+  "sub": "ASR",
+  "task": "asr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "funasr",
+  "headline": {
+   "value": 27.0,
+   "text": "27",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 27.0,
+  "config": {
+   "engine_html": "funasr 1.4.29 AutoModel GPU",
+   "setup_html": " fp32 无 VAD · 4.2s 中文 P50（RTF 0.0064） · 批32×4.2s 92.8 条/s",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "sensevoice-small",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "Small(Q4_K)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.20"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "fp32 权重（936MB model.pt）；加载后宿主可用内存降约 3.0G"
+   }
+  ],
+  "index": {
+   "c1_html": "27ms(我方,4.2s中文)/42ms(15s英文)",
+   "c4_html": "92.8rps(我方,批32×4.2s)/35rps(批8×15s)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "funasr",
+    "engine_label_html": "funasr 1.4.29 AutoModel GPU",
+    "setup_html": " fp32 无 VAD · 4.2s 中文 P50（RTF 0.0064） · 批32×4.2s 92.8 条/s",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 27.0,
+     "text": "27",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3-asr",
+  "board": "latency",
+  "name": "Qwen3-ASR-0.6B",
+  "variant": "",
+  "sub": "ASR",
+  "task": "asr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 92.0,
+   "text": "92",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 92.0,
+  "config": {
+   "engine_html": "vLLM 0.30 @8a69ffad",
+   "setup_html": " · 非流式 chat ASR 提示 · 4.2s 中文 P50（RTF 0.022） · 1.7B 臂 227.6ms",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "qwen3-asr",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "0.6B/1.7B"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.4"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 1.8G/4.5G；宿主可用内存降 63.4G/64.9G(gmu 0.5)"
+   }
+  ],
+  "index": {
+   "c1_html": "92ms(我方0.6B,4.2s语音)/369ms(15.1s)",
+   "c4_html": "38.9rps(我方C4)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM 0.30 @8a69ffad",
+    "setup_html": " · 非流式 chat ASR 提示 · 4.2s 中文 P50（RTF 0.022） · 1.7B 臂 227.6ms",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 92.0,
+     "text": "92",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "zh-clip",
+  "board": "latency",
+  "name": "ZH-CLIP",
+  "variant": "",
+  "sub": "向量",
+  "task": "embed",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 5.5,
+   "text": "5.5",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 5.5,
+  "config": {
+   "engine_html": "官方 thu-ml/zh-clip + transformers 4.57.1",
+   "setup_html": "（两处垫片）fp16 · 单文 P50（单图 6.0ms） · 32 图批量 3.05ms/图",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "zh-clip",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.3.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "fp32 权重 2.5G（6.31 亿参数）；加载后宿主可用内存降约 5.1G（fp32）/2.7G（fp16）"
+   }
+  ],
+  "index": {
+   "c1_html": "5.5ms(我方,fp16,单文)/6.0ms(我方,fp16,单图)",
+   "c4_html": "3.05ms/图(我方,fp16,32图批量)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "官方 thu-ml/zh-clip + transformers 4.57.1",
+    "setup_html": "（两处垫片）fp16 · 单文 P50（单图 6.0ms） · 32 图批量 3.05ms/图",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 5.5,
+     "text": "5.5",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "whisper-lv3-turbo",
+  "board": "latency",
+  "name": "Whisper-Large-V3-Turbo",
+  "variant": "",
+  "sub": "ASR",
+  "task": "asr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 121.0,
+   "text": "121",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 121.0,
+  "config": {
+   "engine_html": "vLLM 0.30 派生镜像",
+   "setup_html": "（补 soundfile） · 4.2s 中文 P50（34.9× 实时；英文 197.2ms）",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "whisper-lv3-turbo",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 1.51GiB；宿主可用内存降 65.4G(gmu 0.5)"
+   }
+  ],
+  "index": {
+   "c1_html": "121ms(我方,4.2s中文)/197ms(15s英文)",
+   "c4_html": "11.25rps(我方C4)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM 0.30 派生镜像",
+    "setup_html": "（补 soundfile） · 4.2s 中文 P50（34.9× 实时；英文 197.2ms）",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 121.0,
+     "text": "121",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "confucius4-r2t2",
+  "board": "latency",
+  "name": "Confucius4-R2T2",
+  "variant": "",
+  "sub": "ASR",
+  "task": "asr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 229.0,
+   "text": "229",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 229.0,
+  "config": {
+   "engine_html": "vLLM 0.30 原生 qwen3_asr",
+   "setup_html": " · 非流式 · 4.2s 中文 P50（英文 911.3ms） · C4 18.6 rps",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "confucius4-r2t2",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.17"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 3.9GiB；宿主可用内存降 65.1G(gmu 0.5)"
+   }
+  ],
+  "index": {
+   "c1_html": "229ms(我方,4.2s中文)/911ms(15s英文)",
+   "c4_html": "18.6rps(我方C4)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "vllm",
+    "engine_label_html": "vLLM 0.30 原生 qwen3_asr",
+    "setup_html": " · 非流式 · 4.2s 中文 P50（英文 911.3ms） · C4 18.6 rps",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 229.0,
+     "text": "229",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "blip",
+  "board": "latency",
+  "name": "BLIP base",
+  "variant": "",
+  "sub": "图片描述",
+  "task": "vision",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 51.0,
+   "text": "51",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 51.0,
+  "config": {
+   "engine_html": "transformers 5.17",
+   "setup_html": " 无条件描述 max_length 20 · fp16 臂 P50（fp32 63.4 / large fp16 68.6ms）",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "blip",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   }
+  ],
+  "index": {
+   "c1_html": "51ms(base fp16)/63ms(base fp32)/69ms(large fp16)(我方)",
+   "c4_html": "10.1rps(我方C4线程,base)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "transformers 5.17",
+    "setup_html": " 无条件描述 max_length 20 · fp16 臂 P50（fp32 63.4 / large fp16 68.6ms）",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 51.0,
+     "text": "51",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "pp-doclayoutv3",
+  "board": "latency",
+  "name": "PP-DocLayoutV3",
+  "variant": "",
+  "sub": "版面",
+  "task": "ocr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 52.0,
+   "text": "52",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 52.0,
+  "config": {
+   "engine_html": "transformers 5.17 原生",
+   "setup_html": "（safetensors）fp32 · 单图 P50（检出 13 框） · C4 17.6 条/s",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "pp-doclayoutv3",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.2"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "fp32 权重 127MB（3318 万参数）；加载后宿主可用内存降约 0.5G"
+   }
+  ],
+  "index": {
+   "c1_html": "52ms(我方,单图)",
+   "c4_html": "17.6rps(我方C4线程)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "transformers 5.17 原生",
+    "setup_html": "（safetensors）fp32 · 单图 P50（检出 13 框） · C4 17.6 条/s",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 52.0,
+     "text": "52",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "kokoro-82m-zh",
+  "board": "latency",
+  "name": "Kokoro-82M-v1.1-zh",
+  "variant": "",
+  "sub": "TTS",
+  "task": "tts",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "native",
+  "headline": {
+   "value": 51.0,
+   "text": "51",
+   "unit": "ms"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 51.0,
+  "config": {
+   "engine_html": "KPipeline GPU fp32 24kHz",
+   "setup_html": "（kokoro 0.9.4 + misaki[zh]） · 中文短句→4.92s 音频 P50（RTF 0.010） · 英文 41.4ms",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "kokoro-82m-zh",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "82M"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.2"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "fp32 权重 312MB（8181 万参数）；加载后宿主可用内存降约 2.5G"
+   }
+  ],
+  "index": {
+   "c1_html": "51ms(我方,中文短句→4.9s音频)/41ms(我方,英文短句→3.5s)",
+   "c4_html": "13.1rps(我方C4线程)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "native",
+    "engine_label_html": "KPipeline GPU fp32 24kHz",
+    "setup_html": "（kokoro 0.9.4 + misaki[zh]） · 中文短句→4.92s 音频 P50（RTF 0.010） · 英文 41.4ms",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 51.0,
+     "text": "51",
+     "unit": "ms"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sophon-rt-4b-flash",
+  "board": "latency",
+  "name": "Sophon-Realtime-4B-Flash",
+  "variant": "",
+  "sub": "RT-TTS",
+  "task": "tts",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "native",
+  "headline": {
+   "value": 0.67,
+   "text": "0.67",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 670.0,
+  "config": {
+   "engine_html": "官方 flash 栈原样",
+   "setup_html": "（vllm-omni 0.30 / duplexjev 0.4 / sophon-realtime 1.6.3） · 首音 P50 / e2e 2.94s（1.71× 实时） · C4 3.84×",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "sophon-rt-4b-flash",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "4B"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.1"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 13G（thinker 7.92GiB bf16 + talker 3.94GiB + VAD 0.22GiB）；官方 4b 配置 KV 池 stage0 409,360/stage1 174,560 token；就绪后宿主可用内存 11.8G(/125G)"
+   }
+  ],
+  "index": {
+   "c1_html": "首音0.67s(我方,官方示例6.28s,p50)/e2e 2.94s",
+   "c4_html": "C2 2.35–2.66×实时/C4 3.84×(我方,audio s/s)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "native",
+    "engine_label_html": "官方 flash 栈原样",
+    "setup_html": "（vllm-omni 0.30 / duplexjev 0.4 / sophon-realtime 1.6.3） · 首音 P50 / e2e 2.94s（1.71× 实时） · C4 3.84×",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 0.67,
+     "text": "0.67",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "sophon-rt-32b",
+  "board": "latency",
+  "name": "Sophon-Realtime-32B",
+  "variant": "",
+  "sub": "RT-TTS",
+  "task": "tts",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "native",
+  "headline": {
+   "value": 1.37,
+   "text": "1.37",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 1370.0,
+  "config": {
+   "engine_html": "官方 1gpu yaml 三阶段同卡",
+   "setup_html": "（gmu 0.55/0.1/0.05） · 首音 P50 / e2e 4.02s（1.01× 实时） · C4 2.0×",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "sophon-rt-32b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "32B"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 39G（thinker 34.05GiB 离线 FP8 + talker 3.9GiB + VAD 0.22GiB）；1gpu 配置 KV 池 stage0 117,856/stage1 60,992 token；就绪后宿主可用内存 25.7G(/125G)，压测最低 21.3G"
+   }
+  ],
+  "index": {
+   "c1_html": "首音1.37s(我方,官方示例6.28s,p50)/e2e 4.02s",
+   "c4_html": "C2 1.28–1.54×实时/C4 2.00×(我方,audio s/s)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "native",
+    "engine_label_html": "官方 1gpu yaml 三阶段同卡",
+    "setup_html": "（gmu 0.55/0.1/0.05） · 首音 P50 / e2e 4.02s（1.01× 实时） · C4 2.0×",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 1.37,
+     "text": "1.37",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "indextts-2.5",
+  "board": "latency",
+  "name": "IndexTTS-2.5",
+  "variant": "",
+  "sub": "TTS",
+  "task": "tts",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "native",
+  "headline": {
+   "value": 1.58,
+   "text": "1.58",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 1580.0,
+  "config": {
+   "engine_html": "官方 PyPI indextts==2.0.0",
+   "setup_html": "（transformers 4.52.1，bf16） · 中文短句→4.23s 音频 P50（RTF 0.37） · 英文 1.17s",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "indextts-2.5",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "主权重 5.2G + w2v-bert 2.3G + BigVGAN 3.4G；bf16；加载后宿主可用内存降约 7.3G，CUDA 峰值分配 4.98G"
+   }
+  ],
+  "index": {
+   "c1_html": "1.58s(我方,中文短句→4.2s音频,RTF0.37)",
+   "c4_html": "0.51条/s(我方C4线程)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "native",
+    "engine_label_html": "官方 PyPI indextts==2.0.0",
+    "setup_html": "（transformers 4.52.1，bf16） · 中文短句→4.23s 音频 P50（RTF 0.37） · 英文 1.17s",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 1.58,
+     "text": "1.58",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "unlimited-ocr",
+  "board": "latency",
+  "name": "Unlimited-OCR",
+  "variant": "",
+  "sub": "OCR",
+  "task": "ocr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 5.11,
+   "text": "5.11",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 5110.0,
+  "config": {
+   "engine_html": "README Transformers 原生路径",
+   "setup_html": "（4.57.1，pread 读入） · 短文字页 430 字 P50 · 长页 12.7s",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "unlimited-ocr",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.3"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 6.67GB（33.4 亿参数，单片 sha256 2bc48a7a…）；加载后宿主占用 13.7G（pread 读入）"
+   }
+  ],
+  "index": {
+   "c1_html": "5.11s(我方,短文字页430字)/12.72s(长页1969字)",
+   "c4_html": "—",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "README Transformers 原生路径",
+    "setup_html": "（4.57.1，pread 读入） · 短文字页 430 字 P50 · 长页 12.7s",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 5.11,
+     "text": "5.11",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "unlimited-ocr-2",
+  "board": "latency",
+  "name": "Unlimited-OCR-2",
+  "variant": "",
+  "sub": "OCR",
+  "task": "ocr",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "transformers",
+  "headline": {
+   "value": 5.9,
+   "text": "5.9",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 5900.0,
+  "config": {
+   "engine_html": "transformers 4.52.1 隔离 venv",
+   "setup_html": " · 短文本页 430 字 P50 · 长页 22.0s · vLLM 路径 GB10 不可行",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "unlimited-ocr-2",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "N/A"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.2"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bf16 权重 6.5G/2 片（33.4 亿参数）；加载后宿主可用内存降约 13.7G（含读入的 state_dict 副本）"
+   }
+  ],
+  "index": {
+   "c1_html": "5.9s(我方,短文本页430字)/22.0s(我方,长页1930字)(Transformers路径)",
+   "c4_html": "未测(原生路径非线程安全)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "transformers",
+    "engine_label_html": "transformers 4.52.1 隔离 venv",
+    "setup_html": " · 短文本页 430 字 P50 · 长页 22.0s · vLLM 路径 GB10 不可行",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 5.9,
+     "text": "5.9",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3-tts-0.6b",
+  "board": "latency",
+  "name": "Qwen3-TTS-0.6B",
+  "variant": "",
+  "sub": "TTS",
+  "task": "tts",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "native",
+  "headline": {
+   "value": 3.19,
+   "text": "3.19",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 3190.0,
+  "config": {
+   "engine_html": "qwen-tts 0.1.1 + transformers 4.57.3",
+   "setup_html": "（隔离 venv，bf16+sdpa） · 中文短句→5.92s 音频 P50（RTF 0.54）",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "qwen3-tts-0.6b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "0.6B"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.2.1"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bf16 权重 2.4G（9.06 亿参数）；加载后宿主可用内存降约 3.0G，压测后降约 6.3G"
+   }
+  ],
+  "index": {
+   "c1_html": "3.19s(我方,中文短句→5.9s音频,RTF0.54)",
+   "c4_html": "0.12条/s(我方C4线程)",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "native",
+    "engine_label_html": "qwen-tts 0.1.1 + transformers 4.57.3",
+    "setup_html": "（隔离 venv，bf16+sdpa） · 中文短句→5.92s 音频 P50（RTF 0.54）",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 3.19,
+     "text": "3.19",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "funasr-zh-stack",
+  "board": "latency",
+  "name": "FunASR-zh-stack",
+  "variant": "",
+  "sub": "ASR · Jetson AGX Thor",
+  "task": "asr",
+  "hardware": "thor",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "funasr",
+  "headline": {
+   "value": 1.2,
+   "text": "1.2–1.4",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 1200.0,
+  "config": {
+   "engine_html": "FunASR 本地镜像",
+   "setup_html": " · torch 2.6.0 <b>CPU<\/b> · 暖请求 · RTF/并发口径待补",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": null,
+  "card": "funasr-zh-stack",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "四模型 1.33G"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "FunASR 本地镜像(CPU)"
+   }
+  ],
+  "index": {
+   "c1_html": "暖请求 1.2-1.4s",
+   "c4_html": "—",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "thor",
+    "engine": "funasr",
+    "engine_label_html": "FunASR 本地镜像",
+    "setup_html": " · torch 2.6.0 <b>CPU<\/b> · 暖请求 · RTF/并发口径待补",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 1.2,
+     "text": "1.2–1.4",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "qwen3-tts-12hz-1.7b",
+  "board": "latency",
+  "name": "Qwen3-TTS-12Hz-1.7B",
+  "variant": "",
+  "sub": "TTS · Jetson AGX Thor",
+  "task": "tts",
+  "hardware": "thor",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "native",
+  "headline": {
+   "value": 3.4,
+   "text": "3.4–7.5",
+   "unit": "s/句"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 3400.0,
+  "config": {
+   "engine_html": "Qwen-TTS 本地镜像",
+   "setup_html": "（NGC pytorch:26.05 基底）TTS_ATTN_IMPL=sdpa · 九音色+alloy 10/10 · 首音/并发待补",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": null,
+  "card": "qwen3-tts-12hz-1.7b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "1.7B"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "Qwen-TTS 本地镜像"
+   }
+  ],
+  "index": {
+   "c1_html": "3.4-7.5s/句",
+   "c4_html": "—",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "thor",
+    "engine": "native",
+    "engine_label_html": "Qwen-TTS 本地镜像",
+    "setup_html": "（NGC pytorch:26.05 基底）TTS_ATTN_IMPL=sdpa · 九音色+alloy 10/10 · 首音/并发待补",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 3.4,
+     "text": "3.4–7.5",
+     "unit": "s/句"
+    }
+   }
+  ]
+ },
+ {
+  "id": "minimax-h3-image",
+  "board": "latency",
+  "name": "MiniMax-H3-Image",
+  "variant": "",
+  "sub": "图像DiT",
+  "task": "image",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "comfyui",
+  "headline": {
+   "value": 3.68,
+   "text": "3.68",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 3680.0,
+  "config": {
+   "engine_html": "ComfyUI 0.45.3（专用环境）",
+   "setup_html": " · B 臂=int8 DiT+nvfp4_awq TE · 1024² 6 步短提示词 P50（pipe 口径；A 官方默认 4.07s） · 2048² 14.3s / 4096² 78.5s · batch=1",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-11-29",
+  "card": "minimax-h3-image",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "图像DiT"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "配方v0.1.7"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 45.9GiB（int8 DiT 19.5+int8 文本编码器 25.3+VAE 1.1）；宿主可用内存峰值降 47.5/48.0/48.5GiB（1024²/2048²/4096²）；开提示词增强约 57GiB"
+   }
+  ],
+  "index": {
+   "c1_html": "3.68s(我方B臂,1024²,6步,短提示词；A官方默认 4.07)/14.32s(2048²B)/78.47s(4096²)；官方长提示词 7.60/20.68/84.35s",
+   "c4_html": "N/A：模型实现只支持 batch=1（一次 4 张即报错）；多请求并发未测",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "comfyui",
+    "engine_label_html": "ComfyUI 0.45.3（专用环境）",
+    "setup_html": " · B 臂=int8 DiT+nvfp4_awq TE · 1024² 6 步短提示词 P50（pipe 口径；A 官方默认 4.07s） · 2048² 14.3s / 4096² 78.5s · batch=1",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 3.68,
+     "text": "3.68",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "minimax-h3",
+  "board": "latency",
+  "name": "MiniMax-H3 / pi-H3",
+  "variant": "",
+  "sub": "视频DiT",
+  "task": "video",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "comfyui",
+  "headline": {
+   "value": 120.5,
+   "text": "120.5",
+   "unit": "s"
+  },
+  "caption": "单流时延 · 最优口径",
+  "sort_value": 120500.0,
+  "config": {
+   "engine_html": "ComfyUI v0.45.3 + piFlow",
+   "setup_html": " · int8 convrot DiT + qwen3vl TE + pi 2-step lora · 720p/124 帧墙钟（4-step 202.2s，含音轨） · Jetson AGX Thor 形态A 480p5s 209s",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": null,
+  "card": "minimax-h3",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "视频DiT"
+   },
+   {
+    "k": "量化",
+    "v_html": "int8 convrot+NVFP4 TE+fp16 VAE"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "ComfyUI 0.37.0"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "45.8-47G(停服对差实测)"
+   }
+  ],
+  "index": {
+   "c1_html": "480p5s 209s(Jetson AGX Thor)",
+   "c4_html": "N/A",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "comfyui",
+    "engine_label_html": "ComfyUI v0.45.3 + piFlow",
+    "setup_html": " · int8 convrot DiT + qwen3vl TE + pi 2-step lora · 720p/124 帧墙钟（4-step 202.2s，含音轨） · Jetson AGX Thor 形态A 480p5s 209s",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 120.5,
+     "text": "120.5",
+     "unit": "s"
+    }
+   }
+  ]
+ }
+];
