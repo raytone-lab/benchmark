@@ -515,7 +515,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "吞吐",
-    "v_html": "C1 60.4（bench.py 短提示）/ fresh 79.45 / 45K 续写 55.7；<strong>C4 聚合 135.8 ≈ C5 133.76（验收过）<\/strong>；<strong>C8 不可测<\/strong>（每节点仅剩 6.7/8.2GiB）；冷 prefill ~2070-2145 tok/s；MTP accept 62.5-76%（窗口样本）；逐出回访 restore 1.0-2.0s（vs 冷算 74×）；TTFT p50 2.65s（真实流量口径）。",
+    "v_html": "C1 60.4（自建 harness 短提示）/ fresh 79.45 / 45K 续写 55.7；<strong>C4 聚合 135.8 ≈ C5 133.76（验收过）<\/strong>；<strong>C8 不可测<\/strong>（每节点仅剩 6.7/8.2GiB）；冷 prefill ~2070-2145 tok/s；MTP accept 62.5-76%（窗口样本）；逐出回访 restore 1.0-2.0s（vs 冷算 74×）；TTFT p50 2.65s（真实流量口径）。",
     "items_html": []
    },
    {
@@ -540,7 +540,7 @@ window.RZ_DATA.cards = {
    }
   ],
   "highlights_html": [
-   "C1 60.4（bench.py 短提示）/ fresh 79.45 / 45K 续写 55.7",
+   "C1 60.4（自建 harness 短提示）/ fresh 79.45 / 45K 续写 55.7",
    "<strong>C4 聚合 135.8 ≈ C5 133.76（验收过）<\/strong>",
    "<strong>C8 不可测<\/strong>（每节点仅剩 6.7/8.2GiB）",
    "冷 prefill ~2070-2145 tok/s",
@@ -1326,7 +1326,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "我方实测",
-    "v_html": "C8 聚合 391.0；prefill8K 冷 12500（引擎 /metrics 隔离）；TTFT128 26.7ms/TTFT8192 659.3ms<strong>；smoke 17×23 ✓。口径=bench2.py（沿 flint-bench 同族+补 C4 臂：temp1.0/top_p0.95/top_k20/ignore_eos；C4/C8=Barrier 聚合 median3/5）。⚠ 与 pi-H3 smoke(45G) 共栖；对照参考txt #12（单流 85.5/TTFT5K 680ms）=跨 harness 只报对照不断言（我方 TTFT8K 659ms≈其 5K 680ms 量级）。原配方(TF 系)未复现=双轨记账；计时=固定输出 256 token（ignore_eos、temperature 0、流式），先一次不计时预热，并发 1/2/4/8 每档 c×4 个请求；前四档 3 遍取中位数，Ttimms 转换版只测 1 遍；单流解码=/metrics 的 tokens_predicted 增量÷解码计时增量，并发 8 合计=该档单请求引擎速率×8；提示=中文技术支持对话 1009–1088 token。读数（单流 / 并发 8 合计，tok/s）：Q8_0 89.4/433.6；Q4_K_M 129.1/563.5；WhiskyAKM NVFP4 144.9/626.3；axteam NVFP4A16 转换件 124.3/535.8；Ttimms NVFP4 转换件 124.1/561.7（n=1）。（三个 NVFP4 件里，axteam 与 Ttimms 两份是只量化权重的 NVFP4 W4A16）并发 1/2/4 各遍相差 ±1% 以内，并发 8 波动大。NVFP4 在 GB10 上默认是 4 位激活；同一文件改 8 位激活的三遍中位数：WhiskyAKM 144.3/591.1、axteam 124.0/516.3。GB10 整机内存峰值未采；有的是 llama-server 进程显存峰值（台架配置：上下文 65536、8 槽；nvidia-smi 逐进程读数，统一内存下即它实际占走的内存）：Q8_0 5233 / Q4_K_M 4297 / WhiskyAKM NVFP4 4225 / axteam 转换件 4525 / Ttimms 转换件 4525 MiB（spark lane 已从其 apps.csv 复算，一致）。首次启动 3s、第二次 2s 就绪；MemAvailable 9.8→7.5G，停后 9.7G；17×23 答 391，工具调用解码 133tok/s，150 字短文 129/133tok/s；配方 1917 字节、sha256 6818e9e4…、82 本地钥匙签名；停后端口与容器回收干净，两个在役实例未重启。各跑法的键、环境变量与读数已逐个对过（124.3/535.8 是 axteam 转换件默认 4 位激活那一组）。签名有效与 82 上的各项读数出自其日志，spark lane 未登录 82 复核。<\/strong>spark lane 对账<strong>：① 文件身份对上游一致——openbmb/MiniCPM5-2B-GGUF 的 Q8_0（2,679,710,688B，sha256 c5415f89…）与 Q4_K_M（1,561,318,368B，ec2d5801…）对 ModelScope 清单（配方按 Hub 提交 8ad02b78… 取源，ModelScope 按文件修订列出，两边字节数与 sha256 相同），WhiskyAKM NVFP4（1,490,357,184B，57bd0d29…）对 HF 清单；<\/strong>",
+    "v_html": "C8 聚合 391.0；prefill8K 冷 12500（引擎 /metrics 隔离）；TTFT128 26.7ms/TTFT8192 659.3ms<strong>；smoke 17×23 ✓。口径=自建 harness（沿同族脚本+补 C4 臂：temp1.0/top_p0.95/top_k20/ignore_eos；C4/C8=Barrier 聚合 median3/5）。⚠ 与 pi-H3 smoke(45G) 共栖；对照参考txt #12（单流 85.5/TTFT5K 680ms）=跨 harness 只报对照不断言（我方 TTFT8K 659ms≈其 5K 680ms 量级）。原配方(TF 系)未复现=双轨记账；计时=固定输出 256 token（ignore_eos、temperature 0、流式），先一次不计时预热，并发 1/2/4/8 每档 c×4 个请求；前四档 3 遍取中位数，Ttimms 转换版只测 1 遍；单流解码=/metrics 的 tokens_predicted 增量÷解码计时增量，并发 8 合计=该档单请求引擎速率×8；提示=中文技术支持对话 1009–1088 token。读数（单流 / 并发 8 合计，tok/s）：Q8_0 89.4/433.6；Q4_K_M 129.1/563.5；WhiskyAKM NVFP4 144.9/626.3；axteam NVFP4A16 转换件 124.3/535.8；Ttimms NVFP4 转换件 124.1/561.7（n=1）。（三个 NVFP4 件里，axteam 与 Ttimms 两份是只量化权重的 NVFP4 W4A16）并发 1/2/4 各遍相差 ±1% 以内，并发 8 波动大。NVFP4 在 GB10 上默认是 4 位激活；同一文件改 8 位激活的三遍中位数：WhiskyAKM 144.3/591.1、axteam 124.0/516.3。GB10 整机内存峰值未采；有的是 llama-server 进程显存峰值（台架配置：上下文 65536、8 槽；nvidia-smi 逐进程读数，统一内存下即它实际占走的内存）：Q8_0 5233 / Q4_K_M 4297 / WhiskyAKM NVFP4 4225 / axteam 转换件 4525 / Ttimms 转换件 4525 MiB（第三方清单已复算，一致）。首次启动 3s、第二次 2s 就绪；MemAvailable 9.8→7.5G，停后 9.7G；17×23 答 391，工具调用解码 133tok/s，150 字短文 129/133tok/s；配方 1917 字节、sha256 6818e9e4…、本机签名校验通过；停后端口与容器回收干净，两个在役实例未重启。各跑法的键、环境变量与读数已逐个对过（124.3/535.8 是 axteam 转换件默认 4 位激活那一组）。签名有效与该机的各项读数出自其日志，未另行登录复核。<\/strong>逐项对账<strong>：① 文件身份对上游一致——openbmb/MiniCPM5-2B-GGUF 的 Q8_0（2,679,710,688B，sha256 c5415f89…）与 Q4_K_M（1,561,318,368B，ec2d5801…）对 ModelScope 清单（配方按 Hub 提交 8ad02b78… 取源，ModelScope 按文件修订列出，两边字节数与 sha256 相同），WhiskyAKM NVFP4（1,490,357,184B，57bd0d29…）对 HF 清单；<\/strong>",
     "items_html": []
    }
   ],
@@ -1335,7 +1335,7 @@ window.RZ_DATA.cards = {
    "prefill8K 冷 12500（引擎 /metrics 隔离）",
    "TTFT128 26.7ms/TTFT8192 659.3ms****",
    "smoke 17×23 ✓",
-   "口径=bench2.py（沿 flint-bench 同族+补 C4 臂：temp1.0/top_p0.95/top_k20/ignore_eos；C4/C8=Barrier 聚合 median3/5）",
+   "口径=自建 harness（沿同族脚本+补 C4 臂：temp1.0/top_p0.95/top_k20/ignore_eos；C4/C8=Barrier 聚合 median3/5）",
    "⚠ 与 pi-H3 smoke(45G) 共栖",
    "对照参考txt #12（单流 85.5/TTFT5K 680ms）=跨 harness 只报对照不断言（我方 TTFT8K 659ms≈其 5K 680ms 量级）",
    "原配方(TF 系)未复现=双轨记账"
@@ -1680,7 +1680,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "我方实测",
-    "v_html": "2026-11-28 DGX Spark 引擎直起（权重 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4@bee75962，21.58G/69 文件；mem-fraction-static 0.6、mamba-ssm-dtype float16、cuda-graph-max-bs-decode 4、DSPARK block 3/4 draft tokens）：<strong>单流 110.1（256tok 采样 median8，95.9–155.8）；C4 聚合 209.6（188.7–244.8，每流 48–86）；C8 聚合 298.0（284.7–326.9，每流 37–61）；prefill8K 5192 tok/s（TTFT 口径）；TTFT128 103.8ms/8192 1577.7ms；smoke 17×23 ✓、工具调用 ✓<\/strong>。场景臂（512tok，2 seed 中位；thinking on/off × 贪心/采样）：code 125.9–128.7；prose 92.4–105.6；chat 103.5–143.9；accept len 2.3–3.45。补测：贪心单流 152.3–152.6（accept≈3.9）；1024tok 采样长解码 91.8/99.2；prefill 阶梯（随机 token）4K 5294/8K 5343/16K 4701/32K 4596/64K 3746/128K 2746 tok/s；KV 池 2,926,825 tok。⚠ 草稿=HF main rev 6d127b50（model.safetensors sha256 8eef955e…），<strong>非配方钉版 8a017711（27e32253…；仅 hf-mirror 有，下载中）<\/strong>——两版同尺寸不同内容，钉版对照待补。⚠ 启动税 55 分钟：load_weight 3068s/ready 3294s——引擎线程每条小 H2D 拷贝≈100ms、自旋于 cuMemcpyHtoDAsync；<strong>根因（11-29 定）=safetensors 的 MAP_SHARED mmap 页首次 GPU 访问≈5MB/s<\/strong>（同字节改匿名内存/pread/MAP_PRIVATE 为 10GB/s；NCCL/gloo/侧流/分配器均已排除）⇒ 重启一次≈1 小时，DSPARK off 臂未测；规避：vLLM 侧 <code>--safetensors-load-strategy eager<\/code> 已验证（Qwen3-ASR-0.6B 权重加载 0.82s vs lazy 63.5s）；sglang 侧=官方参数 <code>--weight-loader-disable-mmap<\/code>（11-29 在同镜像上验证加载提速：Hy-MT2 3.2GB 0.65–0.96s、8.6GB 1.7–2.6s；仅加载阶段，本款未用它复测）。对照：Thor 参考约 130 tok/s（跨 harness 不可比）。",
+    "v_html": "2026-11-28 DGX Spark 引擎直起（权重 nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4@bee75962，21.58G/69 文件；mem-fraction-static 0.6、mamba-ssm-dtype float16、cuda-graph-max-bs-decode 4、DSPARK block 3/4 draft tokens）：<strong>单流 110.1（256tok 采样 median8，95.9–155.8）；C4 聚合 209.6（188.7–244.8，每流 48–86）；C8 聚合 298.0（284.7–326.9，每流 37–61）；prefill8K 5192 tok/s（TTFT 口径）；TTFT128 103.8ms/8192 1577.7ms；smoke 17×23 ✓、工具调用 ✓<\/strong>。场景臂（512tok，2 seed 中位；thinking on/off × 贪心/采样）：code 125.9–128.7；prose 92.4–105.6；chat 103.5–143.9；accept len 2.3–3.45。补测：贪心单流 152.3–152.6（accept≈3.9）；1024tok 采样长解码 91.8/99.2；prefill 阶梯（随机 token）4K 5294/8K 5343/16K 4701/32K 4596/64K 3746/128K 2746 tok/s；KV 池 2,926,825 tok。⚠ 草稿=HF main rev 6d127b50（model.safetensors sha256 8eef955e…），<strong>非配方钉版 8a017711（27e32253…；另一分发渠道有，下载中）<\/strong>——两版同尺寸不同内容，钉版对照待补。⚠ 启动税 55 分钟：load_weight 3068s/ready 3294s——引擎线程每条小 H2D 拷贝≈100ms、自旋于 cuMemcpyHtoDAsync；<strong>根因（11-29 定）=safetensors 的 MAP_SHARED mmap 页首次 GPU 访问≈5MB/s<\/strong>（同字节改匿名内存/pread/MAP_PRIVATE 为 10GB/s；NCCL/gloo/侧流/分配器均已排除）⇒ 重启一次≈1 小时，DSPARK off 臂未测；规避：vLLM 侧 <code>--safetensors-load-strategy eager<\/code> 已验证（Qwen3-ASR-0.6B 权重加载 0.82s vs lazy 63.5s）；sglang 侧=官方参数 <code>--weight-loader-disable-mmap<\/code>（11-29 在同镜像上验证加载提速：Hy-MT2 3.2GB 0.65–0.96s、8.6GB 1.7–2.6s；仅加载阶段，本款未用它复测）。对照：Thor 参考约 130 tok/s（跨 harness 不可比）。",
     "items_html": []
    }
   ],
@@ -2680,6 +2680,66 @@ window.RZ_DATA.cards = {
   ],
   "sections": [],
   "withheld": true
+ },
+ "qwen4-35b-a3b": {
+  "slug": "qwen4-35b-a3b",
+  "title": "Qwen4-35B-A3B-NVFP4",
+  "measured": "2026-12-05",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "llm",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "35B-A3B MoE（256 专家/8 激活+1 共享）+ GDN/QSA 混合注意力；文本+图像多模态",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4 W4A4 专家（46.9G，含 FP8 PLE 表 20.5G）+ DFlash2 草稿（0.74G 权重 / 1.3G 常驻）",
+    "items_html": []
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "SGLang 0.5.24 + DFlash2（block 8＋块验证）",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "32768（测档；原生 1M）",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重常驻 48.9G（含 FP8 PLE 表）+ 草稿 1.3G；util 0.65 静态池约 79G（KV ≈ 29G）；bench 全程宿主可用内存最低 24.4G",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "2026-12-05 1× Spark 实测（SGLang 0.5.24 + DFlash2 block 8＋块验证、ReplaySSM 验证、BF16 KV、NVFP4 46.9G（含 20.5G PLE 表）、util 0.65、ctx 32K）：<strong>贪心档单流 197.9（141.3–203.1）/ C4 聚合 543.7 / C8 聚合 830.7<\/strong>；采样档（temp 1.0/top_p 0.95/top_k 20）单流 64.1 / C4 183.4 / C8 245.1——贪心使草稿几乎全中，是 DFlash2 的最佳档",
+   "贪心档复测一轮（独立启停）：单流 197.1（192.5–199.9）/ C4 539.4 / C8 822.8；code 口径单流 183.7（178.6–188.9）——单流两轮差 ≤0.5%，C4/C8 差 ≤1%",
+   "prefill8K 4294 tok/s（TTFT 口径）；TTFT128 105.0ms / TTFT8192 1907.7ms——预填比 vLLM 对照低约两成",
+   "vLLM day-0 对照（MTP=1）：单流 52.6 / C4 129.5 / C8 209.1 / prefill 5483；同栈无草稿：31.3 / 106.6 / 172.9 / 4483",
+   "smoke 17×23=391 ✓；首次启动 560s（权重装载 174s）——GB10 上 safetensors mmap 首页访问仅 ~5MB/s，起服需加 <code>--weight-loader-disable-mmap<\/code>（否则装载可拖到 30 分钟以上）",
+   "社区对照（同为贪心、400tok、code 提示）：社区单流 181.9 / C4 531.9；本机 code 口径单流 185.2（+1.8%）、C4 392.1；本机 prose 口径 C4 543.7——不同提示集下 C4 差异明显，只作量级对照",
+   "同机同口径对照站内 Qwen3.6-35B-A3B 条目（11-26 口径：单流 70.2 / C8 239.0 / prefill8K 8716；同机复测 76.9 / 278.5 / 7787）：本模型采样档单流 64.1（低 9–17%）、C8 245.1（持平，+2.6%）、prefill8K 4411（低 43–49%）；贪心+DFlash2 档单流 197.9 显著反超",
+   "内存口径（统一内存，读 MemAvailable）：装载后可用 100.96G→50.73G，bench 全程宿主可用内存最低 24.4G；util 0.65 为 GB10 NVFP4 官方推荐档（0.80 档只剩约 8G 余量，易触发整机冻结）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "⚠ 配方数字=上游/他人 harness 口径，与我方实测跨 harness 不可比（先核 prompt/采样/thinking/MTP/计时口径再对照）。<br>生成于 2026-12-05；"
+     }
+    ]
+   }
+  ],
+  "withheld": false
  },
  "sensevoice-small": {
   "slug": "sensevoice-small",

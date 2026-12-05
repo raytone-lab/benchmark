@@ -3,8 +3,8 @@ window.RZ_DATA = window.RZ_DATA || {};
 window.RZ_DATA.meta = {
  "schema": 1,
  "mode": "public",
- "updated": "2026-11-30",
- "meter_max": 160,
+ "updated": "2026-12-05",
+ "meter_max": 210,
  "hardware": {
   "spark": {
    "label": "DGX Spark",
@@ -68,12 +68,12 @@ window.RZ_DATA.meta = {
  },
  "copy": {
   "title": "推理配方 · 实测榜 · 睿动AI",
-  "description": "DGX Spark 与 Jetson AGX Thor 上的本地推理实测榜：46 项「模型 × 引擎 × 量化」组合的单流速度、时延与最佳配置，附口径注记。",
+  "description": "RTX Spark、DGX Spark 与 Jetson AGX Thor 上的本地推理实测榜：47 项「模型 × 引擎 × 量化」组合的单流速度、时延与最佳配置，附口径注记。",
   "eyebrow": "本地推理 · 实测配方",
   "h1_before": "本地跑大模型：",
   "h1_em": "配方和实测速度",
   "h1_after": "",
-  "lede": "睿动AI 在自有的 DGX Spark（GB10）与 Jetson AGX Thor 上，逐项跑过 46 组「模型 × 引擎 × 量化」。榜上数字均为我方实测的最优单流值，附最佳配置与口径注记；上游与社区数据只做对照，不采入榜单。",
+  "lede": "睿动AI 在自有的 RTX Spark（N1X）、DGX Spark（GB10）与 Jetson AGX Thor 上，逐项跑过 47 组「模型 × 引擎 × 量化」。榜上数字均为我方实测的最优单流值，附最佳配置与口径注记；上游与社区数据只做对照，不采入榜单。",
   "cta_primary": "浏览实测榜",
   "cta_secondary": "社区配方总榜",
   "cta_secondary_note": "Awesome Local Inference Recipes · GitHub",
@@ -104,7 +104,7 @@ window.RZ_DATA.meta = {
   {
    "id": "n",
    "label": "实测条目",
-   "value": "46",
+   "value": "47",
    "hint": "模型 × 引擎 × 量化"
   },
   {
@@ -116,13 +116,13 @@ window.RZ_DATA.meta = {
   {
    "id": "fastest",
    "label": "单流最快",
-   "value": "152.6 tok/s",
-   "hint": "Nemotron-3.5-Lightning · 1× Spark"
+   "value": "197.9 tok/s",
+   "hint": "Qwen4-35B-A3B · 1× Spark · 贪心"
   },
   {
    "id": "updated",
    "label": "数据更新",
-   "value": "2026-11-30",
+   "value": "2026-12-05",
    "hint": "口径注记见页末"
   }
  ],
@@ -133,7 +133,7 @@ window.RZ_DATA.meta = {
   },
   {
    "level": "info",
-   "html": "同一模型测了多档时取最大值并注明档位：Inkling-2-Mini 106.4＝贪心 code 单发（median 81.6）；Nemotron-3.5-Lightning 152.6＝贪心补测；Muse-Glimmer-30B 139.5＝贪心。"
+   "html": "同一模型测了多档时取最大值并注明档位：Inkling-2-Mini 106.4＝贪心 code 单发（median 81.6）；Nemotron-3.5-Lightning 152.6＝贪心补测；Qwen4-35B-A3B 197.9＝贪心＋DFlash2 草稿（采样档 64.1）；Muse-Glimmer-30B 139.5＝贪心。"
   },
   {
    "level": "info",
@@ -149,13 +149,13 @@ window.RZ_DATA.meta = {
   }
  ],
  "stats": {
-  "n": 46,
-  "decode": 19,
+  "n": 47,
+  "decode": 20,
   "latency": 27,
   "tasks": 9,
   "fastest": {
-   "id": "nemotron-3.5-lightning",
-   "name": "Nemotron-3.5-Lightning"
+   "id": "qwen4-35b-a3b",
+   "name": "Qwen4-35B-A3B"
   }
  }
 };

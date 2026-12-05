@@ -2,6 +2,80 @@
 window.RZ_DATA = window.RZ_DATA || {};
 window.RZ_DATA.recipes = [
  {
+  "id": "qwen4-35b-a3b",
+  "board": "decode",
+  "name": "Qwen4-35B-A3B",
+  "variant": "",
+  "sub": "35B-A3B MoE · 多模态",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "sglang",
+  "headline": {
+   "value": 197.9,
+   "text": "197.9",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径（贪心）",
+  "sort_value": 197.9,
+  "config": {
+   "engine_html": "SGLang 0.5.24 · DFlash2",
+   "setup_html": " · NVFP4 46.9G（含 PLE 表）+ DFlash2 草稿 0.74G",
+   "detail_html": "贪心 · DFlash2 block 8＋块验证/ReplaySSM · BF16 KV · util 0.65 / ctx 32K / 256tok · 2026-12-05"
+  },
+  "notes_html": [],
+  "date": "2026-12-05",
+  "card": "qwen4-35b-a3b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "35B-A3B MoE（256 专家/8 激活+1 共享）+ GDN/QSA 混合注意力；文本+图像多模态"
+   },
+   {
+    "k": "量化",
+    "v_html": "NVFP4 W4A4 专家（46.9G，含 FP8 PLE 表 20.5G）+ DFlash2 草稿（0.74G 权重 / 1.3G 常驻）"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "SGLang 0.5.24 + DFlash2（block 8＋块验证）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "32768（测档；原生 1M）"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "bench 全程宿主可用内存最低 24.4G（util 0.65 静态池约 79G，KV ≈ 29G）"
+   }
+  ],
+  "index": {
+   "c1_html": "197.9(贪心)/64.1(采样)",
+   "c4_html": "543.7(贪心)/183.4(采样)",
+   "c8_html": "830.7(贪心)/245.1(采样)",
+   "prefill_html": "4294",
+   "ttft_html": "105.0ms"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "sglang",
+    "engine_label_html": "SGLang 0.5.24 · DFlash2",
+    "setup_html": " · NVFP4 46.9G（含 PLE 表）+ DFlash2 草稿 0.74G",
+    "detail_html": "贪心 · DFlash2 block 8＋块验证/ReplaySSM · BF16 KV · util 0.65 / ctx 32K / 256tok · 2026-12-05",
+    "date": null,
+    "headline": {
+     "value": 197.9,
+     "text": "197.9",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
   "id": "nemotron-3.5-lightning",
   "board": "decode",
   "name": "Nemotron-3.5-Lightning",

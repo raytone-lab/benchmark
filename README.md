@@ -7,7 +7,7 @@
 ## 结构
 
 ```
-index.html      # 单页榜单（46 卡 · 分榜 · 详情开合）
+index.html      # 单页榜单（47 组配置 · 分榜 · 详情开合）
 js/data/*.js    # 规范化后的实测数据（由配方卡数据表生成）
 css/            # 样式（品牌令牌：纸色 #F8FAFE / 深navy #0A1725 / 琥珀 #EDAC2C）
 fonts/ assets/  # 字体与图标资源

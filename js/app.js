@@ -168,8 +168,8 @@
       var label = (HW.spark && HW.spark.label) || "DGX Spark";
       return s.sparks > 1 ? s.sparks + " 台 " + label : label;
     }
-    function hwKey(s) { return s.hardware === "thor" ? "thor" : "spark:" + s.sparks; }
-    function hwLabel(k) { return k === "thor" ? hwName({ hardware: "thor" }) : k.slice(6) + "× " + hwUnit("spark"); }
+    function hwKey(s) { return "m" + (s.hardware === "thor" ? 1 : s.sparks); }   // 机型不分列：按台数归组（单机/双机/三机）
+    function hwLabel(k) { var n = parseInt(k.slice(1), 10); return { 1: "单机", 2: "双机", 3: "三机" }[n] || (n + " 机"); }
     function meterHTML(s) {          // 速度条：全榜共用一条刻度 0–MAX，读屏念数值与刻度
       var pct = Math.max(0, Math.min(100, s.headline.value / MAX * 100));
       return '<div class="rz-meter" role="img" aria-label="' + esc(s.headline.text + " " + s.headline.unit + "，刻度 0–" + MAX + " " + s.headline.unit) +
@@ -224,7 +224,7 @@
       state.task = t;
       state.tab = boardOf(t);
     }
-    function optsFor(tab) {          // 这张榜上出现过的筛选项（固定顺序：台数升序、Thor 殿后；引擎按元信息顺序）
+    function optsFor(tab) {          // 这张榜上出现过的筛选项（台数键 mN 升序；引擎按元信息顺序）
       if (!optsCache[tab]) {
         var hw = {}, en = {}, tk = {};
         poolFor(tab).forEach(function (r) {
@@ -232,7 +232,7 @@
           r.setups.forEach(function (s) { hw[hwKey(s)] = 1; en[s.engine] = 1; });
         });
         optsCache[tab] = {
-          hw: Object.keys(hw).sort(function (a, b) { return (a === "thor" ? 99 : Number(a.slice(6))) - (b === "thor" ? 99 : Number(b.slice(6))); }),
+          hw: Object.keys(hw).sort(function (a, b) { return Number(a.slice(1)) - Number(b.slice(1)); }),
           engine: Object.keys(ENGINES).filter(function (k) { return en[k]; }),
           task: Object.keys(TASKS).filter(function (k) { return tk[k]; })
         };
@@ -265,7 +265,7 @@
       var tab = p.get("tab"), f = p.get("for") || "", task = p.get("task") || "";
       state.task = TASKS[task] ? task : (tab === "decode" ? "llm" : "");   // 兼容旧 ?tab=decode 链接；默认＝全部
       state.tab = boardOf(state.task);
-      state.hw = /^(spark:\d+|thor)$/.test(f) ? f : "";
+      state.hw = /^m\d+$/.test(f) ? f : /^spark:\d+$/.test(f) ? "m" + f.slice(6) : f === "thor" ? "m1" : "";   // 新键 mN；兼容旧 spark:N / thor 链接
       state.engine = ENGINES[p.get("engine")] ? p.get("engine") : "";
       state.q = (p.get("q") || "").trim().slice(0, 60);
       state.view = p.get("view") === "table" ? "table" : "cards";
