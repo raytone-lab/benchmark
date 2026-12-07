@@ -33,6 +33,9 @@ claim that these marks are distinct logos for every checkpoint or quantization.
 | IndexTTS | bilibiliindex.svg | Index Team; https://github.com/index-tts/index-tts |
 | Unlimited-OCR | baidu-color.svg | Baidu; https://huggingface.co/baidu/Unlimited-OCR; https://huggingface.co/baidu/Unlimited-OCR-2 |
 | MiniMax-H3 image / video | minimax-color.svg | MiniMax family; https://www.minimax.io/ |
+| MOSS-Image-SFT | openmoss.svg | OpenMOSS; https://openmoss.ai/assets/img/openmoss-logo.svg （仅图标，已去除字标） |
+| YuE2-3B | yue-mark.svg | YuE / m-a-p; https://map-yue2.github.io/static/brand/yue-mark.svg |
+| Ace-Step 1.5 | ace-step.png | ACE-Step / ACE Studio; https://acemusic.ai/public/assets/logo.png （白色反白版，CSS 反相用于浅色卡片） |
 
 SVGs other than PaddlePaddle come from LobeHub Icons. The `*-color.svg` assets
 are the library's published full-color versions; naturally monochrome marks

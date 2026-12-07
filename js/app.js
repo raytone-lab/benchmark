@@ -154,12 +154,15 @@
       [/^sophon/i, 'sophon.jpg', 'Sophon · Adventists AI'],
       [/^indextts/i, 'bilibiliindex.svg', 'IndexTTS · Index Team'],
       [/^unlimited/i, 'baidu-color.svg', 'Unlimited-OCR · Baidu'],
+      [/^yue2/i, 'yue-mark.svg', 'YuE2 · m-a-p'],
+      [/^ace/i, 'ace-step.png', 'ACE-Step'],
+      [/^moss/i, 'openmoss.svg', 'MOSS · OpenMOSS'],
       [/^minimax/i, 'minimax-color.svg', 'MiniMax']
     ];
     function logoHTML(r, eager) {
       var key = r.id || r.name || '', mark = MODEL_LOGOS.find(function (x) { return x[0].test(key); });
       if (!mark) return '<span class="rz-model-logo rz-model-logo--text" aria-hidden="true">' + esc((r.name || key).slice(0, 2)) + '</span>';
-      return '<span class="rz-model-logo' + (/\.(png|jpe?g)$/i.test(mark[1]) ? ' rz-model-logo--raster' : '') + (mark[1] === 'sophon.jpg' ? ' rz-model-logo--sophon' : '') + '" title="' + esc(mark[2]) + '" aria-hidden="true"><img src="assets/model-logos/' + mark[1] + '" alt="" width="32" height="32" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async"></span>';
+      return '<span class="rz-model-logo' + (/\.(png|jpe?g)$/i.test(mark[1]) ? ' rz-model-logo--raster' : '') + (mark[1] === 'sophon.jpg' ? ' rz-model-logo--sophon' : '') + (mark[1] === 'ace-step.png' ? ' rz-model-logo--invert' : '') + '" title="' + esc(mark[2]) + '" aria-hidden="true"><img src="assets/model-logos/' + mark[1] + '" alt="" width="32" height="32" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async"></span>';
     }
 
     function hwUnit(key) { return key === "thor" ? ((HW.thor && HW.thor.unit) || "AGX Thor") : ((HW.spark && HW.spark.unit) || "Spark"); }
@@ -290,6 +293,25 @@
       try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* 忽略 */ }
     }
     function linkFor(id) { return location.href.split("#")[0] + "#r-" + id; }
+    function revealTask() {          // ?task= 直达时把该任务分组顶到吸顶栏下方
+      if (!state.task || location.hash) return;
+      var el = document.getElementById("rz-g-" + state.tab + "-" + state.task) || document.getElementById("recipes");
+      if (!el) return;
+      var bar = document.querySelector(".rz-bar");
+      var off = (bar ? bar.getBoundingClientRect().height : 64) + 16;
+      window.scrollTo(0, Math.max(0, el.getBoundingClientRect().top + (window.pageYOffset || 0) - off));
+    }
+    function scheduleReveal() {      // 卡片入场会改变布局：字体就绪后再校一次；用户一动就停手
+      var cancelled = false, cancel = function () { cancelled = true; };
+      window.addEventListener("wheel", cancel, { once: true, passive: true });
+      window.addEventListener("touchstart", cancel, { once: true, passive: true });
+      window.addEventListener("keydown", cancel, { once: true });
+      var run = function () { if (!cancelled) revealTask(); };
+      requestAnimationFrame(function () { requestAnimationFrame(run); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(run, 60); });
+      setTimeout(run, 320);
+      setTimeout(run, 900);
+    }
 
     /* ------------------------------------------------------------ 片段 */
     function hasMeter(s) { return isToks(s.headline.unit); }
@@ -1359,6 +1381,10 @@
     init();
     render(false);
     onHash();
+    if (state.task && !location.hash) {    // ?task=music 直达：布局与入场动效落位后再定位，避免停在页首
+      try { history.scrollRestoration = "manual"; } catch (e) { /* 忽略 */ }
+      scheduleReveal();
+    }
     heroData();
     return api;
   }
