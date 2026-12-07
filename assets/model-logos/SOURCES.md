@@ -14,6 +14,7 @@ claim that these marks are distinct logos for every checkpoint or quantization.
 | Flint | flint.png | Model mark; https://huggingface.co/RecursiveSI/flint/resolve/main/assets/flint-logo.png |
 | Inkling | thinkingmachines.png | Thinking Machines Lab; https://huggingface.co/thinkingmachines/Inkling-2-Mini/blob/main/README.md; asset https://thinkingmachines.ai/images/favicon-32x32.png |
 | Qwen, Embedding, ForcedAligner, ASR, TTS | qwen-color.svg | Qwen family; https://huggingface.co/Qwen |
+| Z-Image | alibaba-color.svg | Alibaba Tongyi Lab（与 SenseVoice 同标识）；https://huggingface.co/Comfy-Org/Z-Image-Turbo |
 | Gemma, EmbeddingGemma | gemma-color.svg | Google Gemma family; https://ai.google.dev/gemma |
 | DeepSeek | deepseek-color.svg | DeepSeek; https://huggingface.co/deepseek-ai |
 | GLM | zai.svg | Z.ai; https://huggingface.co/zai-org |

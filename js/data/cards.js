@@ -3316,5 +3316,290 @@ window.RZ_DATA.cards = {
    }
   ],
   "withheld": true
+ },
+ "z-image-turbo": {
+  "slug": "z-image-turbo",
+  "title": "Z-Image Turbo",
+  "measured": "2026-12-07",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "图像",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "图像 DiT（Z-Image Turbo 蒸馏）+ Qwen3-4B 文本编码器 + AE VAE",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "DiT NVFP4（4.5G）+ 文本编码器 FP8-mixed（5.6G）+ AE VAE（0.34G）",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "ComfyUI 0.37.0（官方 Z-Image Turbo 工作流）",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "容器内存帽 24GiB；宿主可用内存最低 74.0G（1080p 档）",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "权重 Comfy-Org/Z-Image-Turbo（split_files 三件，合计 9.8GiB）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-12-07 1× Spark 实测（ComfyUI 0.37.0；UNETLoader NVFP4 + CLIPLoader(type lumina2)+Qwen3-4B FP8 + AE VAE；KSampler 8 步 / CFG 1 / res_multistep / simple / denoise 1；短提示词）：<strong>480p 1.70s<\/strong>（1.62–1.73，n=10）、720p 4.18s（4.08–4.22）、1080p 11.00s（10.89–11.05）；计时=execution_start→execution_success（文本编码+采样+VAE 解码，不含 HTTP 与排队），墙钟 P50 480p 2.03s / 720p 4.46s / 1080p 11.36s。<strong>并发<\/strong>：8 路 480p 同时提交全部成功，ComfyUI 队列串行（总墙钟 14.24s；4 路 7.08s）；2 路 1080p 总 22.69s；单作业 batch=4 480p 6.70s（1.67s/张）。首图含权重加载 17.6s，此后稳定。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "480p（854×480，输出 848×480）P50 <strong>1.70s<\/strong>（1.62–1.73，n=10）；720p 4.18s；1080p 11.00s——8 步蒸馏档，短提示词",
+   "计时口径=ComfyUI execution_start→execution_success（文本编码+采样+VAE 解码，不含 HTTP 与排队）；墙钟比该值多约 0.3s",
+   "并发：8 路 480p 同时提交全部成功，队列串行（总 14.24s；4 路 7.08s）；2 路 1080p 22.69s；单作业 batch=4 6.70s（1.67s/张）",
+   "内存：容器内存帽 24GiB；宿主可用内存最低 74.0G（1080p 档）；首图含权重加载 17.6s",
+   "图像生成类本条最优指标=480p 单张生成时间；与其他分辨率口径的条目比较时按注记对照"
+  ],
+  "sections": [
+   {
+    "h_html": "实测记录",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "口径：ComfyUI 0.37.0 + 官方 Z-Image Turbo 工作流（UNETLoader NVFP4 / CLIPLoader lumina2 + Qwen3-4B FP8 / AE VAE / KSampler 8 步 / CFG 1 / res_multistep / simple）。每档 5 次独立种子；480p 请求 854×480（ComfyUI 按 8 像素对齐输出 848×480）。4 路并发=同时提交 4 个 480p 作业；batch=4=单作业一次生成 4 张。"
+     }
+    ]
+   }
+  ],
+  "withheld": false
+ },
+ "ace-step1-5": {
+  "slug": "ace-step1-5",
+  "title": "Ace-Step 1.5",
+  "measured": "2026-12-07",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "音频",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "音乐生成 DiT + 5Hz LM（Ace-Step 1.5 turbo）",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16（权重 9.4G）",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "Ace-Step 1.5（/v1/music）",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "容器帽 16G；权重 9.4G",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "AceStep/Ace-Step1.5（bf16）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-12-07 1× Spark 实测（RM 配方 ace-step1-5，bf16；POST /v1/music）：<strong>180s（3 分钟）歌曲 P50 4.42s<\/strong>（4.36–4.42，n=3，墙钟=POST 到完整接收 WAV）；60s 1.43s；10s 暖态 0.40s。输出 48 kHz 立体声 16-bit WAV（180s=34,560,044 B）。<strong>并发<\/strong>：4 路 180s 同时提交全部成功，总墙钟 17.53s（≈0.86s/首，引擎批处理）。响度校验 mean −19.4 dB / max −1.0 dB（180s 样本，非静音）；主观音质未评。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "180s（3 分钟）歌曲 P50 <strong>4.42s<\/strong>（4.36–4.42，n=3，墙钟含 HTTP 与写盘）；60s 1.43s；10s 暖态 0.40s",
+   "输出 48 kHz 立体声 16-bit WAV（180s = 34,560,044 B）；响度 mean −19.4 dB / max −1.0 dB，非静音；主观音质未评",
+   "并发：4 路 180s 同时提交全部成功，总墙钟 17.53s（批处理，≈0.86s/首）",
+   "单次最长 600s；请求字段 prompt / lyrics / duration / bpm / keyscale / timesignature / vocal_language / seed"
+  ],
+  "sections": [
+   {
+    "h_html": "实测记录",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "口径：147 单机，RM 配方 ace-step1-5（bf16）；每档 3 次不同种子；墙钟=POST 到完整接收 WAV；并发=4 线程同时提交 180s 请求。音频质量为主观项，未做评审。"
+     }
+    ]
+   }
+  ],
+  "withheld": false
+ },
+ "yue2-3b": {
+  "slug": "yue2-3b",
+  "title": "YuE2-3B",
+  "measured": "2026-12-07",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "音频",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "3.6B（语义 LM + NAR + VAE 音乐生成）",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16（权重 6.8G + VAE 507M）",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "yue2_infer 0.1.5（torch backend / CUDA graph）",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—（曲长由歌词决定，不是入参）",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 7.3G；147 容器直跑（raytone/comfyui:local + /deps）",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "m-a-p/YuE2-3B + m-a-p/YuE2-Vae；官方 wheel yue2_infer 0.1.5；许可 CC BY-NC 4.0（非商用）",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-12-07 1× RTX Spark N1X（147，容器直跑，CUDA graph + flash attention）：<strong>180s 歌曲 183.9s<\/strong>（暖态，曲长 179.8s）；暖态 4 首 <strong>150.6 / 157.6 / 163.3 / 183.9 s<\/strong>（曲长 151.6–179.8s，RTF 0.98–1.02）；加载 4.5–6.0s。分段：规划 24–33s、语义 LM 94–112s（40.5–42.7 tok/s）、NAR 25–32s、VAE 5.4–11.5s。<strong>首跑含一次性初始化 1189/1419 s<\/strong>（两次独立进程，不计入）。输出 48 kHz 立体声 WAV；引擎单实例串行，无批处理/并发增益。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "180s（3 分钟）歌曲暖态 <strong>183.9s<\/strong>（曲长 179.8s）；暖态 4 首 150.6–183.9s，RTF ≈ 1.0×实时",
+   "分段：规划 24–33s · 语义 LM 94–112s（40.5–42.7 tok/s） · NAR 25–32s · VAE 5.4–11.5s；加载 4.5–6.0s",
+   "曲长由歌词决定（不是入参）；输出 48 kHz 立体声 WAV；单实例串行，无并发增益",
+   "首跑含一次性初始化 1189/1419 s（独立进程各一次）；许可 CC BY-NC 4.0，仅限非商用"
+  ],
+  "sections": [
+   {
+    "h_html": "实测记录",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "口径：147 单机，容器 raytone/comfyui:local + /deps（diffusers 0.39.0 / accelerate 1.14.0 / yue2_infer 0.1.5 / tiktoken），device=cuda，backend=torch（CUDA graph），memory_budget 110G；墙钟=pipe() 调用返回；每首不同种子；曲长由模型按歌词规划，非入参。暖态统计剔除每个进程的首跑。音质为主观项，未做评审。"
+     }
+    ]
+   }
+  ],
+  "withheld": false
+ },
+ "moss-image": {
+  "slug": "moss-image",
+  "title": "MOSS-Image-SFT",
+  "measured": "2026-12-07",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "图像",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "5B DiT + Qwen3.5-9B 文本编码 + FLUX.2 VAE",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16（权重 25G，VAE fp32）",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "diffusers 0.39.0（custom_pipeline pipeline_moss_image）+ accelerate 1.14.0",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "—（分辨率须为 16 的倍数；50 步 / CFG 3.0 / uncond_skip_layers [22]）",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "峰值 30.3G（864×480–1024²）；权重 25G",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "OpenMOSS/MOSS-Image-SFT；许可 Apache-2.0",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-12-07 1× RTX Spark N1X（147，容器直跑，CUDA）：<strong>480p（864×480）49.1 s<\/strong>（暖态两张 49.14/49.15；进程首张 55.8–56.1）；<strong>720p（1280×720）123.0 s<\/strong>；<strong>1024² 139.5 s<\/strong>（各 n=2）。加载 = from_pretrained 3.7–4.1 s + 预触页 1.6 s + 搬卡 1.1–1.4 s（25G）；峰值 28.5–30.3G。50 步 / CFG 3.0 / uncond_skip_layers [22]；输出 PNG 尺寸 σ 65–72（非空图）。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "480p（864×480）<strong>49.1 s<\/strong>（暖态；进程首张 55.8–56.1 s）；720p 123.0 s；1024² 139.5 s（50 步）",
+   "加载：from_pretrained 3.7–4.1 s + 预触页 1.6 s + 搬卡 1.1–1.4 s；峰值显存 28.5–30.3 GB",
+   "🔴搬卡前必须逐 tensor CPU 预触页：safetensors mmap 首次 CUDA pin 仅 ~5 MB/s（25G ≈ 90 分钟，假死）",
+   "许可 Apache-2.0；分辨率须为 16 的倍数；单 worker 串行"
+  ],
+  "sections": [
+   {
+    "h_html": "实测记录",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "口径：147 单机，容器 raytone/comfyui:local + /deps（diffusers 0.39.0 / accelerate 1.14.0 / safetensors 加载 custom_pipeline），torch_dtype={default: bf16, vae: fp32}；常驻加载口径（只计生成，不计加载）；50 步、CFG 3.0、uncond_skip_layers [22]；墙钟=pipe() 返回；每档不同种子 n=2。图像质量为主观项，未做评审。"
+     }
+    ]
+   }
+  ],
+  "withheld": false
  }
 };

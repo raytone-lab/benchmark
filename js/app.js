@@ -136,6 +136,7 @@
       [/^flint/i, 'flint.png', 'Flint · Recursive'],
       [/^inkling/i, 'thinkingmachines.png', 'Inkling · Thinking Machines Lab'],
       [/^qwen/i, 'qwen-color.svg', 'Qwen'],
+      [/^z-image/i, 'alibaba-color.svg', 'Z-Image · Alibaba Tongyi Lab'],
       [/^(gemma|embeddinggemma)/i, 'gemma-color.svg', 'Gemma · Google'],
       [/^deepseek/i, 'deepseek-color.svg', 'DeepSeek'],
       [/^glm/i, 'zai.svg', 'GLM · Z.ai'],
@@ -445,7 +446,7 @@
     }
     function shellHTML() {
       var tasks = [''].concat(optsFor('all').task);
-      var taskIcons = {llm:'text', ocr:'scan', embed:'layers', voice:'audio', vision:'eye', asr:'mic', tts:'volume', image:'image', video:'video'};
+      var taskIcons = {llm:'text', ocr:'scan', embed:'layers', voice:'audio', vision:'eye', asr:'mic', tts:'volume', image:'image', music:'audio', video:'video'};
       var tabs = '<div class="rz-tabs" role="group" aria-label="任务类别" data-rz-tabs><span class="rz-tabs__ink" aria-hidden="true"></span>' +
         tasks.map(function (k) {
           return '<button type="button" class="rz-tab" data-rz-f="task" data-rz-v="' + k + '" aria-pressed="false">' + icon(taskIcons[k] || 'grid', 18) +

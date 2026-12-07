@@ -3083,6 +3083,80 @@ window.RZ_DATA.recipes = [
   ]
  },
  {
+  "id": "z-image-turbo",
+  "board": "latency",
+  "name": "Z-Image Turbo",
+  "variant": "",
+  "sub": "图像DiT",
+  "task": "image",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "comfyui",
+  "headline": {
+   "value": 1.7,
+   "text": "1.70",
+   "unit": "s"
+  },
+  "caption": "480p 单张 · 最优口径",
+  "sort_value": 1700.0,
+  "config": {
+   "engine_html": "ComfyUI 0.37.0（官方 Z-Image Turbo 工作流）",
+   "setup_html": " · NVFP4 DiT + FP8 Qwen3-4B 文本编码器 + AE VAE · 480p 8 步短提示词 P50（execution 口径） · 720p 4.18s / 1080p 11.00s · 2026-12-07",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-12-07",
+  "card": "z-image-turbo",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "图像 DiT（Z-Image Turbo 蒸馏）+ Qwen3-4B 文本编码器 + AE VAE"
+   },
+   {
+    "k": "量化",
+    "v_html": "DiT NVFP4 4.5G + 文本编码器 FP8-mixed 5.6G + AE VAE 0.34G（合计 9.8GiB）"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "ComfyUI 0.37.0"
+   },
+   {
+    "k": "上下文",
+    "v_html": "—"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "容器内存帽 24GiB；实测宿主可用内存最低 74.0G（1080p 档）"
+   }
+  ],
+  "index": {
+   "c1_html": "1.70s(480p,848×480,8步)；4.18s(720p,1280×720)；11.00s(1080p,1920×1080)",
+   "c4_html": "8 路并发 480p 全部成功，队列串行（总 14.24s）；4 路 7.08s；2 路 1080p 22.69s；单作业 batch=4 6.70s（1.67s/张）",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "comfyui",
+    "engine_label_html": "ComfyUI 0.37.0（官方 Z-Image Turbo 工作流）",
+    "setup_html": " · NVFP4 DiT + FP8 Qwen3-4B 文本编码器 + AE VAE · 480p 8 步短提示词 P50（execution 口径） · 720p 4.18s / 1080p 11.00s · 2026-12-07",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 1.7,
+     "text": "1.70",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
   "id": "minimax-h3-image",
   "board": "latency",
   "name": "MiniMax-H3-Image",
@@ -3094,19 +3168,21 @@ window.RZ_DATA.recipes = [
   "tp": 1,
   "engine": "comfyui",
   "headline": {
-   "value": 3.68,
-   "text": "3.68",
+   "value": 2.48,
+   "text": "2.48",
    "unit": "s"
   },
-  "caption": "单流时延 · 最优口径",
-  "sort_value": 3680.0,
+  "caption": "480p 单张 · 最优口径",
+  "sort_value": 2480.0,
   "config": {
    "engine_html": "ComfyUI 0.45.3（专用环境）",
-   "setup_html": " · B 臂=int8 DiT+nvfp4_awq TE · 1024² 6 步短提示词 P50（pipe 口径；A 官方默认 4.07s） · 2048² 14.3s / 4096² 78.5s · batch=1",
+   "setup_html": " · B 臂=int8 DiT + NVFP4 TE + fp16 VAE · 480p(854×480) 6 步短提示词 P50（execution 口径） · 1024² 3.56s · 2048²/4096² 旧口径见注记 · 2026-12-07",
    "detail_html": ""
   },
-  "notes_html": [],
-  "date": "2026-11-29",
+  "notes_html": [
+   "旧口径保留（pipe）：1024² 3.68s（n=7）、2048² 14.32s（n=8）、4096² 78.47s（n=4）；本条 headline 已改为 480p execution 口径。"
+  ],
+  "date": "2026-12-07",
   "card": "minimax-h3-image",
   "facts": [
    {
@@ -3115,16 +3191,16 @@ window.RZ_DATA.recipes = [
    },
    {
     "k": "推理引擎",
-    "v_html": "配方v0.1.7"
+    "v_html": "ComfyUI 0.45.3（B 臂）"
    },
    {
     "k": "内存占用",
-    "v_html": "权重 45.9GiB（int8 DiT 19.5+int8 文本编码器 25.3+VAE 1.1）；宿主可用内存峰值降 47.5/48.0/48.5GiB（1024²/2048²/4096²）；开提示词增强约 57GiB"
+    "v_html": "宿主可用最低 63.8G（本轮）；权重 36.7G（int8 DiT 21G + NVFP4 TE 15.7G + VAE 1.2G）"
    }
   ],
   "index": {
-   "c1_html": "3.68s(我方B臂,1024²,6步,短提示词；A官方默认 4.07)/14.32s(2048²B)/78.47s(4096²)；官方长提示词 7.60/20.68/84.35s",
-   "c4_html": "N/A：模型实现只支持 batch=1（一次 4 张即报错）；多请求并发未测",
+   "c1_html": "2.48s(480p,854×480,6步)；3.56s(1024² 复测)",
+   "c4_html": "4 路并发 480p 全部成功，队列串行（总 10.14s）；8 路 20.49s；batch 不支持（模型限 batch=1）",
    "c8_html": "",
    "prefill_html": "",
    "ttft_html": ""
@@ -3137,12 +3213,86 @@ window.RZ_DATA.recipes = [
     "hardware": "spark",
     "engine": "comfyui",
     "engine_label_html": "ComfyUI 0.45.3（专用环境）",
-    "setup_html": " · B 臂=int8 DiT+nvfp4_awq TE · 1024² 6 步短提示词 P50（pipe 口径；A 官方默认 4.07s） · 2048² 14.3s / 4096² 78.5s · batch=1",
+    "setup_html": " · B 臂=int8 DiT + NVFP4 TE + fp16 VAE · 480p(854×480) 6 步短提示词 P50（execution 口径） · 1024² 3.56s · 2048²/4096² 旧口径见注记 · 2026-12-07",
     "detail_html": "",
     "date": null,
     "headline": {
-     "value": 3.68,
-     "text": "3.68",
+     "value": 2.48,
+     "text": "2.48",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "ace-step1-5",
+  "board": "latency",
+  "name": "Ace-Step 1.5",
+  "variant": "",
+  "sub": "音乐生成",
+  "task": "music",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "acestep",
+  "headline": {
+   "value": 4.42,
+   "text": "4.42",
+   "unit": "s"
+  },
+  "caption": "180s 歌曲 · 最优口径",
+  "sort_value": 4420.0,
+  "config": {
+   "engine_html": "Ace-Step 1.5 turbo（/v1/music）",
+   "setup_html": " · bf16 DiT + Qwen3-Embedding TE + 5Hz LM · 180s 歌曲 P50（墙钟） · 60s 1.43s / 10s 0.40s · 48 kHz 立体声 WAV · 2026-12-07",
+   "detail_html": ""
+  },
+  "notes_html": [],
+  "date": "2026-12-07",
+  "card": "ace-step1-5",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "音乐生成 DiT + 5Hz LM（Ace-Step 1.5 turbo）"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16（权重 9.4G）"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "Ace-Step 1.5（/v1/music）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "—"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "容器帽 16G；权重 9.4G"
+   }
+  ],
+  "index": {
+   "c1_html": "180s 4.42s；60s 1.43s；10s 0.40s",
+   "c4_html": "4 路并发 180s：总 17.53s，全部成功（≈0.86s/首，批处理）",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "acestep",
+    "engine_label_html": "Ace-Step 1.5 turbo（/v1/music）",
+    "setup_html": " · bf16 DiT + Qwen3-Embedding TE + 5Hz LM · 180s 歌曲 P50（墙钟） · 60s 1.43s / 10s 0.40s · 48 kHz 立体声 WAV · 2026-12-07",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 4.42,
+     "text": "4.42",
      "unit": "s"
     }
    }
@@ -3160,19 +3310,21 @@ window.RZ_DATA.recipes = [
   "tp": 1,
   "engine": "comfyui",
   "headline": {
-   "value": 120.5,
-   "text": "120.5",
+   "value": 61.4,
+   "text": "61.4",
    "unit": "s"
   },
-  "caption": "单流时延 · 最优口径",
-  "sort_value": 120500.0,
+  "caption": "480p 5s · 最优口径",
+  "sort_value": 61400.0,
   "config": {
-   "engine_html": "ComfyUI v0.45.3 + piFlow",
-   "setup_html": " · int8 convrot DiT + qwen3vl TE + pi 2-step lora · 720p/124 帧墙钟（4-step 202.2s，含音轨） · Jetson AGX Thor 形态A 480p5s 209s",
+   "engine_html": "ComfyUI 0.37.0（pi 2-step）",
+   "setup_html": " · int8 convrot DiT + NVFP4 TE + fp16 VAE · 480p(864×480) 124 帧 5s · 10s 243 帧 148.0s · 768p(1344×768) 5s 175.4s · 2-step · 2026-12-07",
    "detail_html": ""
   },
-  "notes_html": [],
-  "date": null,
+  "notes_html": [
+   "旧口径参考：720p/124 帧 120.5s（ComfyUI v0.45.3+piFlow，跨引擎只作对照）"
+  ],
+  "date": "2026-12-07",
   "card": "minimax-h3",
   "facts": [
    {
@@ -3189,12 +3341,88 @@ window.RZ_DATA.recipes = [
    },
    {
     "k": "内存占用",
-    "v_html": "45.8-47G(停服对差实测)"
+    "v_html": "宿主观测最低可用 6.0G（10s/768p 档）；容器帽 50G"
    }
   ],
   "index": {
-   "c1_html": "480p5s 209s(Jetson AGX Thor)",
-   "c4_html": "N/A",
+   "c1_html": "5s 61.4s(480p,864×480,124帧)；10s 148.0s(243帧)；768p 5s 175.4s",
+   "c4_html": "720p / 1080p：本配方不支持（尺寸仅 480p/768p）",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": "—"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "comfyui",
+    "engine_label_html": "ComfyUI 0.37.0（pi 2-step）",
+    "setup_html": " · int8 convrot DiT + NVFP4 TE + fp16 VAE · 480p(864×480) 124 帧 5s · 10s 243 帧 148.0s · 768p(1344×768) 5s 175.4s · 2-step · 2026-12-07",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 61.4,
+     "text": "61.4",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "yue2-3b",
+  "board": "latency",
+  "name": "YuE2-3B",
+  "variant": "",
+  "sub": "音乐生成",
+  "task": "music",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "yue2",
+  "headline": {
+   "value": 183.9,
+   "text": "183.9",
+   "unit": "s"
+  },
+  "caption": "180s 歌曲 · 暖态",
+  "sort_value": 183900.0,
+  "config": {
+   "engine_html": "yue2_infer 0.1.5（CUDA graph）",
+   "setup_html": " · YuE2-3B bf16（语义 LM + NAR + VAE） · CUDA graph + flash attention · 180s 歌曲 183.9s（暖态，曲长由歌词决定） · 暖态 4 首 150.6–183.9s（RTF≈1.0） · 48 kHz 立体声 WAV · 2026-12-07",
+   "detail_html": ""
+  },
+  "notes_html": [
+   "许可：CC BY-NC 4.0（仅限非商用）。首跑含一次性初始化 1189/1419 s（两次独立进程），不计入暖态统计；曲长由歌词决定，不是入参。"
+  ],
+  "date": "2026-12-07",
+  "card": "yue2-3b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "3.6B（语义 LM + NAR + VAE 音乐生成）"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16（权重 6.8G + VAE 507M）"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "yue2_infer 0.1.5（torch backend / CUDA graph）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "—（曲长由歌词决定）"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 7.3G；147 容器直跑"
+   }
+  ],
+  "index": {
+   "c1_html": "180s 歌曲 183.9s；暖态 4 首 150.6–183.9s（曲长 151.6–179.8s）",
+   "c4_html": "串行单引擎，无批处理/并发增益",
    "c8_html": "",
    "prefill_html": "",
    "ttft_html": ""
@@ -3205,14 +3433,90 @@ window.RZ_DATA.recipes = [
     "sparks": 1,
     "tp": 1,
     "hardware": "spark",
-    "engine": "comfyui",
-    "engine_label_html": "ComfyUI v0.45.3 + piFlow",
-    "setup_html": " · int8 convrot DiT + qwen3vl TE + pi 2-step lora · 720p/124 帧墙钟（4-step 202.2s，含音轨） · Jetson AGX Thor 形态A 480p5s 209s",
+    "engine": "yue2",
+    "engine_label_html": "yue2_infer 0.1.5（CUDA graph）",
+    "setup_html": " · YuE2-3B bf16（语义 LM + NAR + VAE） · CUDA graph + flash attention · 180s 歌曲 183.9s（暖态，曲长由歌词决定） · 暖态 4 首 150.6–183.9s（RTF≈1.0） · 48 kHz 立体声 WAV · 2026-12-07",
     "detail_html": "",
     "date": null,
     "headline": {
-     "value": 120.5,
-     "text": "120.5",
+     "value": 183.9,
+     "text": "183.9",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "moss-image",
+  "board": "latency",
+  "name": "MOSS-Image-SFT",
+  "variant": "",
+  "sub": "图像DiT",
+  "task": "image",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "moss",
+  "headline": {
+   "value": 49.1,
+   "text": "49.1",
+   "unit": "s"
+  },
+  "caption": "480p 单张 · 暖态",
+  "sort_value": 49100.0,
+  "config": {
+   "engine_html": "diffusers 0.39.0（custom pipeline）",
+   "setup_html": " · bf16（5B DiT + Qwen3.5-9B TE + FLUX.2 VAE） · diffusers 0.39.0 custom pipeline · 864×480 50 步（暖态） · 720p 123.0s / 1024² 139.5s · 峰值 30.3G · 2026-12-07",
+   "detail_html": ""
+  },
+  "notes_html": [
+   "进程首张 55.8–56.1 s（暖态后 49.1 s）。分辨率须为 16 的倍数。🔴搬卡前必须逐 tensor CPU 预触页，否则 safetensors mmap 首次 CUDA pin 仅 ~5 MB/s（25G 约 90 分钟，表现为假死）。"
+  ],
+  "date": "2026-12-07",
+  "card": "moss-image",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "5B DiT + Qwen3.5-9B 文本编码 + FLUX.2 VAE"
+   },
+   {
+    "k": "量化",
+    "v_html": "bf16（权重 25G，VAE fp32）"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "diffusers 0.39.0（pipeline_moss_image）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "—（分辨率须为 16 的倍数）"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "峰值 30.3G（864×480–1024²）"
+   }
+  ],
+  "index": {
+   "c1_html": "480p(864×480) 49.1s（暖态，首张 55.8–56.1s）；720p 123.0s；1024² 139.5s",
+   "c4_html": "单 worker 串行，并发未测",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "moss",
+    "engine_label_html": "diffusers 0.39.0（custom pipeline）",
+    "setup_html": " · bf16（5B DiT + Qwen3.5-9B TE + FLUX.2 VAE） · diffusers 0.39.0 custom pipeline · 864×480 50 步（暖态） · 720p 123.0s / 1024² 139.5s · 峰值 30.3G · 2026-12-07",
+    "detail_html": "",
+    "date": null,
+    "headline": {
+     "value": 49.1,
+     "text": "49.1",
      "unit": "s"
     }
    }
