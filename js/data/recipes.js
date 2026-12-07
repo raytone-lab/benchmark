@@ -3394,7 +3394,8 @@ window.RZ_DATA.recipes = [
    "detail_html": ""
   },
   "notes_html": [
-   "许可：CC BY-NC 4.0（仅限非商用）。首跑含一次性初始化 1189/1419 s（两次独立进程），不计入暖态统计；曲长由歌词决定，不是入参。"
+   "许可：CC BY-NC 4.0（仅限非商用）。首跑含一次性初始化 1189/1419 s（两次独立进程），不计入暖态统计；曲长由歌词决定，不是入参。",
+   "已封装为该机 Raytone Models 配方 yue2-3b（engine=yue2，镜像 raytone/media，已签名）：recipe apply 后 ready ≈8.6 s，首请求 139.3 s；容器直跑的首调用含一次性初始化（880–1419 s）。"
   ],
   "date": "2026-12-07",
   "card": "yue2-3b",
@@ -3470,7 +3471,8 @@ window.RZ_DATA.recipes = [
    "detail_html": ""
   },
   "notes_html": [
-   "进程首张 55.8–56.1 s（暖态后 49.1 s）。分辨率须为 16 的倍数。🔴搬卡前必须逐 tensor CPU 预触页，否则 safetensors mmap 首次 CUDA pin 仅 ~5 MB/s（25G 约 90 分钟，表现为假死）。"
+   "进程首张 55.8–56.1 s（暖态后 49.1 s）。分辨率须为 16 的倍数。🔴搬卡前必须逐 tensor CPU 预触页，否则 safetensors mmap 首次 CUDA pin 仅 ~5 MB/s（25G 约 90 分钟，表现为假死）。",
+   "已封装为该机 Raytone Models 配方 moss-image（engine=moss，镜像 raytone/media，已签名）：recipe apply 后 ready ≈18 s；启动即预触页并常驻。"
   ],
   "date": "2026-12-07",
   "card": "moss-image",

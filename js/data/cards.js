@@ -3502,7 +3502,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "来源与关系",
-    "v_html": "m-a-p/YuE2-3B + m-a-p/YuE2-Vae；官方 wheel yue2_infer 0.1.5；许可 CC BY-NC 4.0（非商用）",
+    "v_html": "m-a-p/YuE2-3B + m-a-p/YuE2-Vae；官方 wheel yue2_infer 0.1.5；许可 CC BY-NC 4.0（非商用）；Raytone Models 配方 yue2-3b（engine=yue2，raytone/media，已签名）",
     "items_html": []
    },
    {
@@ -3573,7 +3573,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "来源与关系",
-    "v_html": "OpenMOSS/MOSS-Image-SFT；许可 Apache-2.0",
+    "v_html": "OpenMOSS/MOSS-Image-SFT；许可 Apache-2.0；Raytone Models 配方 moss-image（engine=moss，raytone/media，已签名）",
     "items_html": []
    },
    {
