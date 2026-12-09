@@ -394,6 +394,9 @@ a.rz-bar__crumb:hover,a.rz-bar__crumb:focus-visible{color:#FFF}
    Its component layers live in gradient-cover.css; this section lays out real content. */
 .rz-notes{margin-top:56px;padding:56px 0 60px;background:#FFF;scroll-margin-top:8px;border-top:1px solid #E7E9EB}
 .rz-notes-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:64px;align-items:stretch}
+/* 说明区右侧封面：宽度必须服从栅格列。aspect-ratio:1 会按高度反推宽度（562px > 467px 列宽），
+   多机实测在 1280 视口把文档撑宽 41px；这里改为铺满列宽、高度随行高。 */
+.rz-notes-grid>.rz-cover{width:100%;height:100%;min-height:460px;aspect-ratio:auto}
 .rz-notes__content{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0}
 .rz-notes .rz-h2{font-size:27px}
 .rz-notes__content>.rz-h2,.rz-notes-list,.rz-note--warn{position:relative;z-index:1}
