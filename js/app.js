@@ -359,7 +359,7 @@
       return '<div class="rz-card__surface"><div class="rz-card__head">' + logoHTML(r) +
         '<span class="rz-card__rank" aria-label="组内第 ' + rank + ' 名">' + pad(rank) + '</span>' +
         '<h4 class="rz-card__name"><button type="button" data-rz-open="' + esc(r.id) + '" aria-haspopup="dialog" aria-label="' + esc(r.name + (r.variant ? ' · ' + r.variant : '')) + '">' + esc(r.name) + '</button></h4>' +
-        '<p class="rz-card__sub" title="' + esc(r.variant || r.sub || '') + '">' + esc(r.variant || r.sub || '') + '</p></div>' +
+        '<p class="rz-card__sub" title="' + esc(r.sub || r.variant || '') + '">' + esc(r.sub || r.variant || '') + '</p></div>' +
         '<div class="rz-card__fig"><div class="rz-card__metric-label"><span>' + (hasMeter(s) ? '单流解码速度' : '单流处理时延') + '</span>' +
         (best ? '<span class="rz-best-label">本榜最快</span>' : '') + '</div>' + figHTML(r, s, {simple:true}) + '</div>' +
         '<dl class="rz-card__facts"><div><dt>运行硬件</dt><dd title="' + esc(hwName(s)) + '">' + esc(tagHW(s)) + '</dd></div><div><dt>推理引擎</dt><dd>' + esc(ENGINES[s.engine] || s.engine) + '</dd></div></dl>' +

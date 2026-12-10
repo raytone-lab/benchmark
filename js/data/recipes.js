@@ -6,7 +6,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Qwen4-35B-A3B",
   "variant": "",
-  "sub": "35B-A3B MoE · 多模态",
+  "sub": "35B-A3B-PLE20B-MTP2B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -30,7 +30,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "35B-A3B MoE（256 专家/8 激活+1 共享）+ GDN/QSA 混合注意力；文本+图像多模态"
+    "v_html": "35B-A3B-PLE20B-MTP2B NVFP4"
    },
    {
     "k": "量化",
@@ -80,7 +80,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Nemotron-3.5-Lightning",
   "variant": "",
-  "sub": "30B-A3B MoE",
+  "sub": "30B-A3B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -104,7 +104,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "30B-A3B MoE（52 层/26 MoE 层×128 专家+Mamba2 混合）"
+    "v_html": "30B-A3B NVFP4"
    },
    {
     "k": "量化",
@@ -154,7 +154,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "MiniCPM5-2B",
   "variant": "NVFP4",
-  "sub": "llama.cpp · DGX Spark GB10",
+  "sub": "2B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -180,11 +180,11 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "2B"
+    "v_html": "2B NVFP4"
    },
    {
     "k": "量化",
-    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4"
+    "v_html": "BF16（4.7GiB 单片）；GGUF Q8/Q4_K_M/NVFP4"
    },
    {
     "k": "推理引擎",
@@ -226,7 +226,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Muse-Glimmer-30B",
   "variant": "",
-  "sub": "",
+  "sub": "30B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -252,7 +252,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "30B MoE+DFlash 草稿"
+    "v_html": "30B NVFP4"
    },
    {
     "k": "量化",
@@ -302,7 +302,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "MiniCPM5-2B",
   "variant": "Q4_K_M",
-  "sub": "llama.cpp · DGX Spark GB10",
+  "sub": "2B Q4_K_M",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -326,11 +326,11 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "2B"
+    "v_html": "2B Q4_K_M"
    },
    {
     "k": "量化",
-    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4"
+    "v_html": "BF16（4.7GiB 单片）；GGUF Q8/Q4_K_M/NVFP4"
    },
    {
     "k": "推理引擎",
@@ -372,7 +372,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Flint",
   "variant": "",
-  "sub": "40B-A2.5B",
+  "sub": "40B-A2.5B INT4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -396,7 +396,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "40B-A2.5B"
+    "v_html": "40B-A2.5B INT4"
    },
    {
     "k": "量化",
@@ -442,7 +442,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Inkling-2-Mini",
   "variant": "",
-  "sub": "",
+  "sub": "26.4B-A3.4B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -466,7 +466,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "19G MoE"
+    "v_html": "26.4B-A3.4B NVFP4"
    },
    {
     "k": "量化",
@@ -512,7 +512,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Qwen3.8-27B",
   "variant": "",
-  "sub": "",
+  "sub": "27B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -536,7 +536,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "27B dense"
+    "v_html": "27B NVFP4"
    },
    {
     "k": "量化",
@@ -585,8 +585,8 @@ window.RZ_DATA.recipes = [
   "id": "minicpm5-2b-q8-0",
   "board": "decode",
   "name": "MiniCPM5-2B",
-  "variant": "Q8_0",
-  "sub": "llama.cpp · DGX Spark GB10",
+  "variant": "Q8",
+  "sub": "2B Q8",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -610,11 +610,11 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "2B"
+    "v_html": "2B Q8"
    },
    {
     "k": "量化",
-    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4"
+    "v_html": "BF16（4.7GiB 单片）；GGUF Q8/Q4_K_M/NVFP4"
    },
    {
     "k": "推理引擎",
@@ -656,7 +656,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Gemma-4-26B-A4B-IT",
   "variant": "",
-  "sub": "",
+  "sub": "26B-A4B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -680,7 +680,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "26B-A4B MoE"
+    "v_html": "26B-A4B NVFP4"
    },
    {
     "k": "量化",
@@ -722,7 +722,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Qwen3.8-Flash-Next",
   "variant": "",
-  "sub": "125B-A6B",
+  "sub": "125B-A6B-PLE51B-MTP4B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -746,7 +746,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "125B-A6B+51B n-gram+4B MTP"
+    "v_html": "125B-A6B-PLE51B-MTP4B NVFP4"
    },
    {
     "k": "量化",
@@ -796,7 +796,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "DeepSeek-V4.1-Flash-1017",
   "variant": "",
-  "sub": "",
+  "sub": "552B-A8B/16B EXL3-2.9bpw",
   "task": "llm",
   "hardware": "spark",
   "sparks": 2,
@@ -821,7 +821,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "MoE"
+    "v_html": "552B-A8B/16B EXL3-2.9bpw"
    },
    {
     "k": "量化",
@@ -885,7 +885,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Qwen3.6-35B-A3B",
   "variant": "",
-  "sub": "",
+  "sub": "35B-A3B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -909,7 +909,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "35B-A3B"
+    "v_html": "35B-A3B NVFP4"
    },
    {
     "k": "量化",
@@ -955,7 +955,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "GLM-5.3-Flash",
   "variant": "",
-  "sub": "320B-A18B",
+  "sub": "320B-A18B EXL3-4bpw",
   "task": "llm",
   "hardware": "spark",
   "sparks": 2,
@@ -979,7 +979,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "320B-A18B"
+    "v_html": "320B-A18B EXL3-4bpw"
    },
    {
     "k": "量化",
@@ -1029,7 +1029,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "LFM2.5-24B-A2B",
   "variant": "",
-  "sub": "",
+  "sub": "24B-A2.45B BF16",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -1053,7 +1053,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "24B-A2B MoE"
+    "v_html": "24B-A2.45B BF16"
    },
    {
     "k": "量化",
@@ -1099,7 +1099,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "MiniCPM5-2B",
   "variant": "",
-  "sub": "",
+  "sub": "2B BF16",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -1123,11 +1123,11 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "2B"
+    "v_html": "2B BF16"
    },
    {
     "k": "量化",
-    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4"
+    "v_html": "BF16（4.7GiB 单片）；GGUF Q8/Q4_K_M/NVFP4"
    },
    {
     "k": "推理引擎",
@@ -1169,7 +1169,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "gpt-oss-120b",
   "variant": "",
-  "sub": "120B-A5.1B",
+  "sub": "120B-A5.1B MXFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -1193,7 +1193,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "120B-A5.1B MoE"
+    "v_html": "120B-A5.1B MXFP4"
    },
    {
     "k": "量化",
@@ -1239,7 +1239,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Qwen3.5-122B-A10B",
   "variant": "",
-  "sub": "",
+  "sub": "122B-A10B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -1263,7 +1263,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "122B-A10B MoE"
+    "v_html": "122B-A10B NVFP4"
    },
    {
     "k": "量化",
@@ -1309,7 +1309,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Qwen3.5-4B",
   "variant": "",
-  "sub": "",
+  "sub": "4B BF16",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -1333,7 +1333,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "4B"
+    "v_html": "4B BF16"
    },
    {
     "k": "量化",
@@ -1379,7 +1379,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Nemotron-3.5-Bolt",
   "variant": "",
-  "sub": "E4B",
+  "sub": "E4B IQ2",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -1403,7 +1403,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "E4B"
+    "v_html": "E4B IQ2"
    },
    {
     "k": "量化",
@@ -1453,7 +1453,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "PP-OCRv6 Small",
   "variant": "",
-  "sub": "OCR",
+  "sub": "7.7M",
   "task": "ocr",
   "hardware": "spark",
   "sparks": 1,
@@ -1477,7 +1477,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "Small"
+    "v_html": "7.7M"
    },
    {
     "k": "推理引擎",
@@ -1519,7 +1519,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Decision-3.0",
   "variant": "",
-  "sub": "决策 0.6B",
+  "sub": "0.6B",
   "task": "vision",
   "hardware": "spark",
   "sparks": 1,
@@ -1585,7 +1585,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Nemotron-3-Diarization",
   "variant": "",
-  "sub": "分离",
+  "sub": "678M",
   "task": "voice",
   "hardware": "spark",
   "sparks": 1,
@@ -1609,7 +1609,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "678M"
    },
    {
     "k": "推理引擎",
@@ -1651,7 +1651,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "BGE-M3",
   "variant": "",
-  "sub": "向量",
+  "sub": "568M",
   "task": "embed",
   "hardware": "spark",
   "sparks": 1,
@@ -1675,7 +1675,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "稠密"
+    "v_html": "568M"
    },
    {
     "k": "推理引擎",
@@ -1717,7 +1717,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Qwen3-Embedding-0.6B",
   "variant": "",
-  "sub": "向量",
+  "sub": "0.6B",
   "task": "embed",
   "hardware": "spark",
   "sparks": 1,
@@ -1783,7 +1783,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "BGE-Reranker-v2-M3",
   "variant": "",
-  "sub": "重排",
+  "sub": "568M",
   "task": "embed",
   "hardware": "spark",
   "sparks": 1,
@@ -1807,7 +1807,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "568M"
    },
    {
     "k": "推理引擎",
@@ -1849,7 +1849,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "CAM++",
   "variant": "",
-  "sub": "声纹",
+  "sub": "7.2M",
   "task": "voice",
   "hardware": "spark",
   "sparks": 1,
@@ -1873,7 +1873,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "7.2M"
    },
    {
     "k": "推理引擎",
@@ -1911,7 +1911,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "EmbeddingGemma-2",
   "variant": "",
-  "sub": "向量",
+  "sub": "744M",
   "task": "embed",
   "hardware": "spark",
   "sparks": 1,
@@ -1935,7 +1935,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "744M"
    },
    {
     "k": "推理引擎",
@@ -1977,7 +1977,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Qwen3-ForcedAligner-0.6B",
   "variant": "",
-  "sub": "对齐",
+  "sub": "0.6B",
   "task": "asr",
   "hardware": "spark",
   "sparks": 1,
@@ -2001,7 +2001,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "0.6B"
    },
    {
     "k": "推理引擎",
@@ -2043,7 +2043,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "SenseVoiceSmall",
   "variant": "",
-  "sub": "ASR",
+  "sub": "234M",
   "task": "asr",
   "hardware": "spark",
   "sparks": 1,
@@ -2067,7 +2067,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "Small(Q4_K)"
+    "v_html": "234M"
    },
    {
     "k": "推理引擎",
@@ -2109,7 +2109,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Qwen3-ASR-0.6B",
   "variant": "",
-  "sub": "ASR",
+  "sub": "0.6B/1.7B",
   "task": "asr",
   "hardware": "spark",
   "sparks": 1,
@@ -2175,7 +2175,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "ZH-CLIP",
   "variant": "",
-  "sub": "向量",
+  "sub": "631M",
   "task": "embed",
   "hardware": "spark",
   "sparks": 1,
@@ -2199,7 +2199,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "631M"
    },
    {
     "k": "推理引擎",
@@ -2241,7 +2241,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Whisper-Large-V3-Turbo",
   "variant": "",
-  "sub": "ASR",
+  "sub": "809M",
   "task": "asr",
   "hardware": "spark",
   "sparks": 1,
@@ -2265,7 +2265,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "809M"
    },
    {
     "k": "推理引擎",
@@ -2307,7 +2307,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Confucius4-R2T2",
   "variant": "",
-  "sub": "ASR",
+  "sub": "1.7B",
   "task": "asr",
   "hardware": "spark",
   "sparks": 1,
@@ -2331,7 +2331,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "1.7B"
    },
    {
     "k": "推理引擎",
@@ -2373,7 +2373,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "BLIP base",
   "variant": "",
-  "sub": "图片描述",
+  "sub": "223M/470M",
   "task": "vision",
   "hardware": "spark",
   "sparks": 1,
@@ -2397,7 +2397,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "223M/470M"
    },
    {
     "k": "推理引擎",
@@ -2435,7 +2435,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "PP-DocLayoutV3",
   "variant": "",
-  "sub": "版面",
+  "sub": "33M FP32",
   "task": "ocr",
   "hardware": "spark",
   "sparks": 1,
@@ -2459,7 +2459,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "33M FP32"
    },
    {
     "k": "推理引擎",
@@ -2501,7 +2501,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Kokoro-82M-v1.1-zh",
   "variant": "",
-  "sub": "TTS",
+  "sub": "82M",
   "task": "tts",
   "hardware": "spark",
   "sparks": 1,
@@ -2567,7 +2567,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Sophon-Realtime-4B-Flash",
   "variant": "",
-  "sub": "RT-TTS",
+  "sub": "4B BF16",
   "task": "tts",
   "hardware": "spark",
   "sparks": 1,
@@ -2591,7 +2591,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "4B"
+    "v_html": "4B BF16"
    },
    {
     "k": "推理引擎",
@@ -2633,7 +2633,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Sophon-Realtime-32B",
   "variant": "",
-  "sub": "RT-TTS",
+  "sub": "32B FP8",
   "task": "tts",
   "hardware": "spark",
   "sparks": 1,
@@ -2657,7 +2657,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "32B"
+    "v_html": "32B FP8"
    },
    {
     "k": "推理引擎",
@@ -2699,7 +2699,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "IndexTTS-2.5",
   "variant": "",
-  "sub": "TTS",
+  "sub": "0.8B",
   "task": "tts",
   "hardware": "spark",
   "sparks": 1,
@@ -2723,7 +2723,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "0.8B"
    },
    {
     "k": "推理引擎",
@@ -2765,7 +2765,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Unlimited-OCR",
   "variant": "",
-  "sub": "OCR",
+  "sub": "3.34B",
   "task": "ocr",
   "hardware": "spark",
   "sparks": 1,
@@ -2789,7 +2789,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "3.34B"
    },
    {
     "k": "推理引擎",
@@ -2831,7 +2831,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Unlimited-OCR-2",
   "variant": "",
-  "sub": "OCR",
+  "sub": "3.34B",
   "task": "ocr",
   "hardware": "spark",
   "sparks": 1,
@@ -2855,7 +2855,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "N/A"
+    "v_html": "3.34B"
    },
    {
     "k": "推理引擎",
@@ -2897,7 +2897,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Qwen3-TTS-0.6B",
   "variant": "",
-  "sub": "TTS",
+  "sub": "0.6B",
   "task": "tts",
   "hardware": "spark",
   "sparks": 1,
@@ -2963,7 +2963,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "FunASR-zh-stack",
   "variant": "",
-  "sub": "ASR · Jetson AGX Thor",
+  "sub": "四模型 1.33G",
   "task": "asr",
   "hardware": "thor",
   "sparks": 1,
@@ -3025,7 +3025,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Qwen3-TTS-12Hz-1.7B",
   "variant": "",
-  "sub": "TTS · Jetson AGX Thor",
+  "sub": "1.7B",
   "task": "tts",
   "hardware": "thor",
   "sparks": 1,
@@ -3087,7 +3087,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Z-Image Turbo",
   "variant": "",
-  "sub": "图像DiT",
+  "sub": "6B NVFP4",
   "task": "image",
   "hardware": "spark",
   "sparks": 1,
@@ -3111,7 +3111,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "图像 DiT（Z-Image Turbo 蒸馏）+ Qwen3-4B 文本编码器 + AE VAE"
+    "v_html": "6B NVFP4"
    },
    {
     "k": "量化",
@@ -3161,7 +3161,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "MiniMax-H3-Image",
   "variant": "",
-  "sub": "图像DiT",
+  "sub": "33.1B INT8",
   "task": "image",
   "hardware": "spark",
   "sparks": 1,
@@ -3187,7 +3187,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "图像DiT"
+    "v_html": "33.1B INT8"
    },
    {
     "k": "推理引擎",
@@ -3229,7 +3229,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "Ace-Step 1.5",
   "variant": "",
-  "sub": "音乐生成",
+  "sub": "2.4B BF16",
   "task": "music",
   "hardware": "spark",
   "sparks": 1,
@@ -3253,7 +3253,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "音乐生成 DiT + 5Hz LM（Ace-Step 1.5 turbo）"
+    "v_html": "2.4B BF16"
    },
    {
     "k": "量化",
@@ -3303,7 +3303,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "MiniMax-H3 / pi-H3",
   "variant": "",
-  "sub": "视频DiT",
+  "sub": "33B INT8",
   "task": "video",
   "hardware": "spark",
   "sparks": 1,
@@ -3329,7 +3329,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "视频DiT"
+    "v_html": "33B INT8"
    },
    {
     "k": "量化",
@@ -3375,7 +3375,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "YuE2-3B",
   "variant": "",
-  "sub": "音乐生成",
+  "sub": "3.6B BF16",
   "task": "music",
   "hardware": "spark",
   "sparks": 1,
@@ -3402,7 +3402,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "3.6B（语义 LM + NAR + VAE 音乐生成）"
+    "v_html": "3.6B BF16"
    },
    {
     "k": "量化",
@@ -3452,7 +3452,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "MOSS-Image-SFT",
   "variant": "",
-  "sub": "图像DiT",
+  "sub": "5B BF16",
   "task": "image",
   "hardware": "spark",
   "sparks": 1,
@@ -3479,7 +3479,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "5B DiT + Qwen3.5-9B 文本编码 + FLUX.2 VAE"
+    "v_html": "5B BF16"
    },
    {
     "k": "量化",

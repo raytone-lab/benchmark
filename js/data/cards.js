@@ -13,7 +13,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "稠密",
+    "v_html": "568M",
     "items_html": []
    },
    {
@@ -84,7 +84,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "568M",
     "items_html": []
    },
    {
@@ -155,7 +155,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "223M/470M",
     "items_html": []
    },
    {
@@ -240,7 +240,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "7.2M",
     "items_html": []
    },
    {
@@ -325,7 +325,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "1.7B",
     "items_html": []
    },
    {
@@ -537,6 +537,11 @@ window.RZ_DATA.cards = {
     "k": "配方对位",
     "v_html": "comm-049（Mia 官方线：C1 散文 74.9/code 109.9、C4 130/155.5、冷 prefill 2000-2183）/x-125/x-088/x-129 等。",
     "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "552B-A8B/16B EXL3-2.9bpw",
+    "items_html": []
    }
   ],
   "highlights_html": [
@@ -579,7 +584,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "744M",
     "items_html": []
    },
    {
@@ -664,7 +669,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "40B-A2.5B",
+    "v_html": "40B-A2.5B INT4",
     "items_html": []
    },
    {
@@ -776,6 +781,11 @@ window.RZ_DATA.cards = {
     "k": "配方对位（参考）",
     "v_html": "#18-20（SenseVoiceSmall/Nemotron 3.5 Transcribe/Qwen3-ASR）为<strong>不同家族<\/strong>的 ASR 配方，仅作指标口径对照（如 #18 22s WAV 9.18ms/8 并发 388rps）；复测时按同口径补 RTF+并发。",
     "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "四模型 1.33G",
+    "items_html": []
    }
   ],
   "highlights_html": [
@@ -790,7 +800,13 @@ window.RZ_DATA.cards = {
   "slug": "gemma-4-26b-a4b",
   "title": "Gemma-4-26B-A4B-IT",
   "measured": null,
-  "facts": [],
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "26B-A4B NVFP4",
+    "items_html": []
+   }
+  ],
   "highlights_html": [],
   "sections": [
    {
@@ -843,7 +859,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "320B-A18B",
+    "v_html": "320B-A18B EXL3-4bpw",
     "items_html": []
    },
    {
@@ -928,7 +944,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "120B-A5.1B MoE",
+    "v_html": "120B-A5.1B MXFP4",
     "items_html": []
    },
    {
@@ -994,7 +1010,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "0.8B",
     "items_html": []
    },
    {
@@ -1071,7 +1087,13 @@ window.RZ_DATA.cards = {
   "slug": "inkling-2-mini",
   "title": "Inkling-2-Mini",
   "measured": null,
-  "facts": [],
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "26.4B-A3.4B NVFP4",
+    "items_html": []
+   }
+  ],
   "highlights_html": [],
   "sections": [
    {
@@ -1215,7 +1237,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "24B-A2B MoE",
+    "v_html": "24B-A2.45B BF16",
     "items_html": []
    },
    {
@@ -1281,12 +1303,12 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "2B",
+    "v_html": "2B BF16",
     "items_html": []
    },
    {
     "k": "量化",
-    "v_html": "bf16(4.7GiB 单片)；GGUF Q8_0/Q4_K_M/NVFP4",
+    "v_html": "BF16（4.7GiB 单片）；GGUF Q8/Q4_K_M/NVFP4",
     "items_html": []
    },
    {
@@ -1363,6 +1385,11 @@ window.RZ_DATA.cards = {
     "k": "状态",
     "v_html": "在产",
     "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "33B INT8",
+    "items_html": []
    }
   ],
   "highlights_html": [],
@@ -1381,7 +1408,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "图像DiT",
+    "v_html": "33.1B INT8",
     "items_html": []
    },
    {
@@ -1466,7 +1493,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "30B MoE+DFlash 草稿",
+    "v_html": "30B NVFP4",
     "items_html": []
    },
    {
@@ -1546,7 +1573,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "678M",
     "items_html": []
    },
    {
@@ -1623,7 +1650,13 @@ window.RZ_DATA.cards = {
   "slug": "nemotron-3.5-bolt",
   "title": "Nemotron 3.5 Bolt",
   "measured": null,
-  "facts": [],
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "E4B IQ2",
+    "items_html": []
+   }
+  ],
   "highlights_html": [],
   "sections": [],
   "withheld": true
@@ -1640,7 +1673,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "30B-A3B MoE（52 层/26 MoE 层×128 专家+Mamba2 混合）",
+    "v_html": "30B-A3B NVFP4",
     "items_html": []
    },
    {
@@ -1720,7 +1753,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "33M FP32",
     "items_html": []
    },
    {
@@ -1804,7 +1837,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "Small",
+    "v_html": "7.7M",
     "items_html": []
    },
    {
@@ -2040,7 +2073,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "0.6B",
     "items_html": []
    },
    {
@@ -2237,6 +2270,11 @@ window.RZ_DATA.cards = {
     "k": "配方对位（参考）",
     "v_html": "#31 Qwen3-TTS <strong>0.6B<\/strong> v0.2.1（中短 438ms/首音 101ms/4 并发 5.93 条/s）——<strong>不同型号<\/strong>（我方 1.7B CustomVoice），指标仅口径对照不可比大小。",
     "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "1.7B",
+    "items_html": []
    }
   ],
   "highlights_html": [
@@ -2259,7 +2297,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "122B-A10B MoE",
+    "v_html": "122B-A10B NVFP4",
     "items_html": []
    },
    {
@@ -2338,7 +2376,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "4B",
+    "v_html": "4B BF16",
     "items_html": []
    },
    {
@@ -2423,7 +2461,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "35B-A3B",
+    "v_html": "35B-A3B NVFP4",
     "items_html": []
    },
    {
@@ -2500,7 +2538,13 @@ window.RZ_DATA.cards = {
   "slug": "qwen3.8-27b",
   "title": "Qwen3.8-27B",
   "measured": null,
-  "facts": [],
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "27B NVFP4",
+    "items_html": []
+   }
+  ],
   "highlights_html": [],
   "sections": [
    {
@@ -2610,7 +2654,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "Qwen4Exp 预览，125B MoE / 6B 激活 + 51B n-gram（engram）+ 4B MTP；QSA 稀疏注意力；官方身份=Qwen4 前身架构。",
+    "v_html": "125B-A6B-PLE51B-MTP4B NVFP4",
     "items_html": []
    },
    {
@@ -2693,7 +2737,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "35B-A3B MoE（256 专家/8 激活+1 共享）+ GDN/QSA 混合注意力；文本+图像多模态",
+    "v_html": "35B-A3B-PLE20B-MTP2B NVFP4",
     "items_html": []
    },
    {
@@ -2753,7 +2797,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "Small(Q4_K)",
+    "v_html": "234M",
     "items_html": []
    },
    {
@@ -2838,7 +2882,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "32B",
+    "v_html": "32B FP8",
     "items_html": []
    },
    {
@@ -2914,7 +2958,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "4B",
+    "v_html": "4B BF16",
     "items_html": []
    },
    {
@@ -2990,7 +3034,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "3.34B",
     "items_html": []
    },
    {
@@ -3075,7 +3119,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "3.34B",
     "items_html": []
    },
    {
@@ -3164,7 +3208,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "809M",
     "items_html": []
    },
    {
@@ -3244,7 +3288,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "N/A",
+    "v_html": "631M",
     "items_html": []
    },
    {
@@ -3329,7 +3373,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "图像 DiT（Z-Image Turbo 蒸馏）+ Qwen3-4B 文本编码器 + AE VAE",
+    "v_html": "6B NVFP4",
     "items_html": []
    },
    {
@@ -3401,7 +3445,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "音乐生成 DiT + 5Hz LM（Ace-Step 1.5 turbo）",
+    "v_html": "2.4B BF16",
     "items_html": []
    },
    {
@@ -3472,7 +3516,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "3.6B（语义 LM + NAR + VAE 音乐生成）",
+    "v_html": "3.6B BF16",
     "items_html": []
    },
    {
@@ -3543,7 +3587,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "5B DiT + Qwen3.5-9B 文本编码 + FLUX.2 VAE",
+    "v_html": "5B BF16",
     "items_html": []
    },
    {

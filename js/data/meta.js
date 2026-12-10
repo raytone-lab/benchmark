@@ -3,7 +3,7 @@ window.RZ_DATA = window.RZ_DATA || {};
 window.RZ_DATA.meta = {
  "schema": 1,
  "mode": "public",
- "updated": "2026-12-07",
+ "updated": "2026-12-10",
  "meter_max": 210,
  "hardware": {
   "spark": {
