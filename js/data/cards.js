@@ -540,7 +540,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "552B-A8B/16B EXL3-2.9bpw",
+    "v_html": "552B-A8B/16B-N196B EXL3-2.9bpw",
     "items_html": []
    }
   ],
@@ -2654,7 +2654,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "125B-A6B-PLE51B-MTP4B NVFP4",
+    "v_html": "125B-A6B-N51B-MTP4B NVFP4",
     "items_html": []
    },
    {
@@ -2737,12 +2737,12 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "35B-A3B-PLE20B-MTP2B NVFP4",
+    "v_html": "35B-A3B-N20B-MTP2B NVFP4",
     "items_html": []
    },
    {
     "k": "量化",
-    "v_html": "NVFP4 W4A4 专家（46.9G，含 FP8 PLE 表 20.5G）+ DFlash2 草稿（0.74G 权重 / 1.3G 常驻）",
+    "v_html": "NVFP4 W4A4 专家（46.9G，含 FP8 N-gram 表 20.5G）+ DFlash2 草稿（0.74G 权重 / 1.3G 常驻）",
     "items_html": []
    },
    {
@@ -2757,12 +2757,12 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "内存占用",
-    "v_html": "权重常驻 48.9G（含 FP8 PLE 表）+ 草稿 1.3G；util 0.65 静态池约 79G（KV ≈ 29G）；bench 全程宿主可用内存最低 24.4G",
+    "v_html": "权重常驻 48.9G（含 FP8 N-gram 表）+ 草稿 1.3G；util 0.65 静态池约 79G（KV ≈ 29G）；bench 全程宿主可用内存最低 24.4G",
     "items_html": []
    }
   ],
   "highlights_html": [
-   "2026-12-05 1× Spark 实测（SGLang 0.5.24 + DFlash2 block 8＋块验证、ReplaySSM 验证、BF16 KV、NVFP4 46.9G（含 20.5G PLE 表）、util 0.65、ctx 32K）：<strong>贪心档单流 197.9（141.3–203.1）/ C4 聚合 543.7 / C8 聚合 830.7<\/strong>；采样档（temp 1.0/top_p 0.95/top_k 20）单流 64.1 / C4 183.4 / C8 245.1——贪心使草稿几乎全中，是 DFlash2 的最佳档",
+   "2026-12-05 1× Spark 实测（SGLang 0.5.24 + DFlash2 block 8＋块验证、ReplaySSM 验证、BF16 KV、NVFP4 46.9G（含 20.5G N-gram 表）、util 0.65、ctx 32K）：<strong>贪心档单流 197.9（141.3–203.1）/ C4 聚合 543.7 / C8 聚合 830.7<\/strong>；采样档（temp 1.0/top_p 0.95/top_k 20）单流 64.1 / C4 183.4 / C8 245.1——贪心使草稿几乎全中，是 DFlash2 的最佳档",
    "贪心档复测一轮（独立启停）：单流 197.1（192.5–199.9）/ C4 539.4 / C8 822.8；code 口径单流 183.7（178.6–188.9）——单流两轮差 ≤0.5%，C4/C8 差 ≤1%",
    "prefill8K 4294 tok/s（TTFT 口径）；TTFT128 105.0ms / TTFT8192 1907.7ms——预填比 vLLM 对照低约两成",
    "vLLM day-0 对照（MTP=1）：单流 52.6 / C4 129.5 / C8 209.1 / prefill 5483；同栈无草稿：31.3 / 106.6 / 172.9 / 4483",

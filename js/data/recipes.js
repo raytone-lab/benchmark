@@ -6,7 +6,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Qwen4-35B-A3B",
   "variant": "",
-  "sub": "35B-A3B-PLE20B-MTP2B NVFP4",
+  "sub": "35B-A3B-N20B-MTP2B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -21,7 +21,7 @@ window.RZ_DATA.recipes = [
   "sort_value": 197.9,
   "config": {
    "engine_html": "SGLang 0.5.24 · DFlash2",
-   "setup_html": " · NVFP4 46.9G（含 PLE 表）+ DFlash2 草稿 0.74G",
+   "setup_html": " · NVFP4 46.9G（含 N-gram 表）+ DFlash2 草稿 0.74G",
    "detail_html": "贪心 · DFlash2 block 8＋块验证/ReplaySSM · BF16 KV · util 0.65 / ctx 32K / 256tok · 2026-12-05"
   },
   "notes_html": [],
@@ -30,11 +30,11 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "35B-A3B-PLE20B-MTP2B NVFP4"
+    "v_html": "35B-A3B-N20B-MTP2B NVFP4"
    },
    {
     "k": "量化",
-    "v_html": "NVFP4 W4A4 专家（46.9G，含 FP8 PLE 表 20.5G）+ DFlash2 草稿（0.74G 权重 / 1.3G 常驻）"
+    "v_html": "NVFP4 W4A4 专家（46.9G，含 FP8 N-gram 表 20.5G）+ DFlash2 草稿（0.74G 权重 / 1.3G 常驻）"
    },
    {
     "k": "推理引擎",
@@ -64,7 +64,7 @@ window.RZ_DATA.recipes = [
     "hardware": "spark",
     "engine": "sglang",
     "engine_label_html": "SGLang 0.5.24 · DFlash2",
-    "setup_html": " · NVFP4 46.9G（含 PLE 表）+ DFlash2 草稿 0.74G",
+    "setup_html": " · NVFP4 46.9G（含 N-gram 表）+ DFlash2 草稿 0.74G",
     "detail_html": "贪心 · DFlash2 block 8＋块验证/ReplaySSM · BF16 KV · util 0.65 / ctx 32K / 256tok · 2026-12-05",
     "date": null,
     "headline": {
@@ -722,7 +722,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "Qwen3.8-Flash-Next",
   "variant": "",
-  "sub": "125B-A6B-PLE51B-MTP4B NVFP4",
+  "sub": "125B-A6B-N51B-MTP4B NVFP4",
   "task": "llm",
   "hardware": "spark",
   "sparks": 1,
@@ -746,7 +746,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "125B-A6B-PLE51B-MTP4B NVFP4"
+    "v_html": "125B-A6B-N51B-MTP4B NVFP4"
    },
    {
     "k": "量化",
@@ -796,7 +796,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "DeepSeek-V4.1-Flash-1017",
   "variant": "",
-  "sub": "552B-A8B/16B EXL3-2.9bpw",
+  "sub": "552B-A8B/16B-N196B EXL3-2.9bpw",
   "task": "llm",
   "hardware": "spark",
   "sparks": 2,
@@ -821,7 +821,7 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "552B-A8B/16B EXL3-2.9bpw"
+    "v_html": "552B-A8B/16B-N196B EXL3-2.9bpw"
    },
    {
     "k": "量化",
