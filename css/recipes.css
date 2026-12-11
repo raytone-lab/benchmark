@@ -79,8 +79,8 @@ a.rz-bar__crumb:hover,a.rz-bar__crumb:focus-visible{color:#FFF}
 .rz-lang__globe{width:14px;height:14px;opacity:.7;flex:0 0 auto}
 .rz-lang__menu{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);width:200px;display:flex;flex-direction:column;gap:8px;padding:16px;background:#FFF;color:#17212B;border-radius:6px;box-shadow:0 32px 72px -12px rgba(24,31,48,.26);z-index:90}
 .rz-lang__menu[hidden]{display:none}
-.rz-lang__menu button{display:block;width:100%;padding:10px 0;border:0;background:none;color:#17212B;font:inherit;font-size:14px;font-weight:400;text-align:left;cursor:pointer}
-.rz-lang__menu button>span{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rz-lang__menu button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:10px 0;border:0;background:none;color:#17212B;font:inherit;font-size:14px;font-weight:400;text-align:left;white-space:nowrap;cursor:pointer}
+.rz-lang__menu button>span{display:inline-block;white-space:nowrap}
 .rz-lang__menu button:hover,.rz-lang__menu button:focus-visible{font-weight:600;color:#0A1725;outline:none}
 .rz-lang__check{width:16px;height:16px;color:#B8860B;visibility:hidden;flex:0 0 auto}
 .rz-lang__menu button.is-active .rz-lang__check{visibility:visible}
