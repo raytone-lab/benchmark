@@ -327,9 +327,14 @@
     function figHTML(r, s, o) {      // o.count＝数字从旧值滚到新值；o.full＝说明文字不截断
       var cap = captionOf(r, s);
       if (o.simple && cap === '单流解码 · 最优口径') cap = '';
+      var ttft = r.index && r.index.ttft_html ? String(r.index.ttft_html).trim() : '';
+      if (ttft === '—') ttft = '';
+      var capTitle = esc((cap ? cap + ' · ' : '') + (ttft ? 'TTFT:' + ttft : ''));
       return '<p class="rz-num"><span class="rz-num__v"' + (o.count ? " data-rz-count" : "") + ">" + esc(s.headline.text) + '</span><span class="rz-num__u">' +
         esc(s.headline.unit) + "</span></p>" + (!o.simple && hasMeter(s) ? meterHTML(s) : "") +
-        (cap ? '<p class="rz-cap"' + (o.full ? "" : ' title="' + esc(cap) + '"') + ">" + esc(cap) + "</p>" : "");
+        (cap || ttft ? '<p class="rz-cap"' + (o.full ? "" : ' title="' + capTitle + '"') + '>' +
+          (cap ? '<span class="rz-cap__txt">' + esc(cap) + '</span>' : '') +
+          (ttft ? '<span class="rz-cap__ttft">' + (cap ? '· ' : '') + 'TTFT:' + esc(ttft) + '</span>' : '') + "</p>" : "");
     }
     function metaHTML(r, s, rank) {  // 机型 · 引擎（· 几种配置）：一行安静的说明，不贴药丸
       return '<p class="rz-card__meta"><span>' + esc(tagHW(s)) + "</span>" +

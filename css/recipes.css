@@ -253,7 +253,10 @@ a.rz-bar__crumb:hover,a.rz-bar__crumb:focus-visible{color:#FFF}
 .rz-num{display:flex;align-items:baseline;gap:7px;font-variant-numeric:tabular-nums;line-height:1.1}
 .rz-num__v{font-size:39px;font-weight:500;letter-spacing:-.045em;color:var(--tx-pri)}
 .rz-num__u{font:11px var(--font-mono);color:var(--tx-sec)}
-.rz-cap{font-size:11px;line-height:18px;color:var(--tx-mut);margin-top:7px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rz-cap{display:flex;align-items:baseline;gap:0;font-size:11px;line-height:18px;color:var(--tx-mut);margin-top:7px!important;white-space:nowrap;overflow:hidden}
+.rz-cap__txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rz-cap__ttft{flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rz-cap__ttft:not(:first-child){margin-left:6px}
 .rz-card__facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-width:0;padding-top:10px}
 .rz-card__facts>div{min-width:0}
 .rz-card__facts dt{font-size:11px;line-height:18px;color:var(--tx-mut)}
@@ -333,7 +336,9 @@ a.rz-bar__crumb:hover,a.rz-bar__crumb:focus-visible{color:#FFF}
 .rz-detail__metric .rz-num__v{font-size:43px;line-height:1;color:var(--tx-pri)}
 .rz-detail__metric .rz-num__u{font-size:11px}
 .rz-detail__metric .rz-meter{margin-top:12px;height:3px;background:#DFE2E5}
-.rz-detail__metric .rz-cap{font-size:11px;color:var(--tx-sec);white-space:normal;line-height:1.6;margin-top:9px!important}
+.rz-detail__metric .rz-cap{font-size:11px;color:var(--tx-sec);display:block;white-space:normal;line-height:1.6;margin-top:9px!important}
+.rz-detail__metric .rz-cap__txt{display:inline;white-space:normal;overflow:visible}
+.rz-detail__metric .rz-cap__ttft{display:inline;white-space:normal}
 .rz-detail__quick{display:grid;gap:18px;min-width:0}
 .rz-detail__quick dt{font-size:12px;color:var(--tx-mut);margin-bottom:4px}
 .rz-detail__quick dd{font-size:14px;font-weight:500;color:var(--tx-pri);overflow-wrap:anywhere}
