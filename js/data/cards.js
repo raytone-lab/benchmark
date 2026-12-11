@@ -3645,5 +3645,120 @@ window.RZ_DATA.cards = {
    }
   ],
   "withheld": false
+ },
+ "medgemma-2-26b-a4b-7735": {
+  "slug": "medgemma-2-26b-a4b-7735",
+  "title": "MedGemma-2-26B-A4B-it",
+  "measured": "2026-12-11",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "llm / vision",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "26B-A4B（Gemma 4 多模态）",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "Q4_K_XL GGUF 16.95G + mmproj-F16 1.19G",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "llama.cpp iso-lite-v0.1.18（raytone-models，aarch64 / CUDA sm_110）",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "32K 总 / 4 槽 × 8K（单槽 8K）",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 18.2G；容器帽 90G",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "mac17 同权重的 GB10 侧验证；ModelScope unsloth Q4_K_XL + mmproj-F16，sha256 对 mac17 一致。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "单流中位 60.1 tok/s",
+   "C4 164.9 tok/s 聚合",
+   "图像通路 ✓（圆形/正方形）",
+   "77.35 RTX Spark N1X / 20 核 / 120G"
+  ],
+  "sections": [
+   {
+    "h_html": "实测",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "用例",
+       "输出",
+       "decode",
+       "口径"
+      ],
+      "rows": [
+       [
+        "中文文本 ×3（128 tok）",
+        "384 tok",
+        "60.07（中位）",
+        "temp 0，thinking off；单流 59.19/60.07/60.15"
+       ],
+       [
+        "C4（4×128 tok）",
+        "512 tok",
+        "164.93 agg",
+        "墙钟 3.10 s；单请求 43.7–44.2"
+       ],
+       [
+        "图像理解（合成图）",
+        "5 tok",
+        "53.76",
+        "红圆+蓝方 → 「圆形，正方形」；117 prompt tok"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "h_html": "配置",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "code",
+      "text": "raytone-models start unsloth/medgemma-2-26b-a4b-it-GGUF --engine llamacpp --name medgemma-2-26b-a4b --port 18080 --role vision --memory-gib 90 --arg model-file=medgemma-2-26B-A4B-it-UD-Q4_K_XL.gguf --arg mmproj-file=mmproj-F16.gguf --arg ctx-size=32768 --arg n-gpu-layers=999 --arg jinja --arg flash-attn=on --arg parallel=4"
+     },
+     {
+      "t": "p",
+      "html": "SSH 下 pkexec 不可用，需 <code>RAYTONE_MODELS_ELEVATE=sudo</code> 并走 root/sudo；服务自报 n_slots=4 / n_ctx_slot=8192 / kv_unified=false。"
+     }
+    ]
+   },
+   {
+    "h_html": "口径与边界",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "p",
+      "html": "Q4_K_XL 质量未与 BF16 或医学基准对照；图像验证是合成色块，不是临床影像。MedGemma 定位研究/辅助，不用于诊断。32K 是 4 槽总量，单请求 >8K 需改 parallel=1 或提高总 ctx。"
+     }
+    ]
+   }
+  ],
+  "withheld": false
  }
 };

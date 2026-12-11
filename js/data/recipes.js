@@ -3523,5 +3523,81 @@ window.RZ_DATA.recipes = [
     }
    }
   ]
+ },
+ {
+  "id": "medgemma-2-26b-a4b",
+  "board": "decode",
+  "name": "MedGemma-2-26B-A4B-it",
+  "variant": "",
+  "sub": "26B-A4B Q4_K_XL",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "llamacpp",
+  "headline": {
+   "value": 60.1,
+   "text": "60.1",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径（77.35）",
+  "sort_value": 60.1,
+  "config": {
+   "engine_html": "llama.cpp iso-lite-v0.1.18",
+   "setup_html": " · Q4_K_XL 16.95G + mmproj-F16 1.19G · 32K ctx / 4 slots（8K/槽）",
+   "detail_html": "77.35 RTX Spark N1X · 单流中位 60.1 tok/s · C4 164.9 agg · 图像通路 ✓ · 2026-12-11"
+  },
+  "notes_html": [
+   "⚠ Q4_K_XL 质量未与 BF16 对照；图像验证为合成图，非临床影像"
+  ],
+  "date": "2026-12-11",
+  "card": "medgemma-2-26b-a4b-7735",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "26B-A4B（Gemma 4 多模态）"
+   },
+   {
+    "k": "量化",
+    "v_html": "Q4_K_XL GGUF 16.95G + mmproj-F16 1.19G"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "llama.cpp iso-lite-v0.1.18（CUDA sm_110，raytone-models）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "32K 总 / 4 槽 × 8K"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "权重 18.2G；容器帽 90G"
+   }
+  ],
+  "index": {
+   "c1_html": "60.1（我方，77.35）",
+   "c4_html": "164.9 agg（我方）",
+   "c8_html": "",
+   "prefill_html": "435 tok/s（短提示）",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "llamacpp",
+    "engine_label_html": "llama.cpp iso-lite-v0.1.18",
+    "setup_html": " · Q4_K_XL 16.95G + mmproj-F16 1.19G · 32K ctx / 4 slots（8K/槽）",
+    "detail_html": "77.35 RTX Spark N1X · 单流中位 60.1 tok/s · C4 164.9 agg · 图像通路 ✓ · 2026-12-11",
+    "date": null,
+    "headline": {
+     "value": 60.1,
+     "text": "60.1",
+     "unit": "tok/s"
+    }
+   }
+  ]
  }
 ];
