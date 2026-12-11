@@ -67,8 +67,8 @@
     return result;
   }
   var trunk = [];
-  for (var i = 0; i <= 260; i++) {
-    var z = -300 + Math.pow(i / 260, 1.7) * 14300;
+  for (var i = 0; i <= 200; i++) {
+    var z = -300 + Math.pow(i / 200, 1.7) * 14300;
     trunk.push({ x: trunkX(z), z: z });
   }
   // side, source depth, lateral offset, merge depth, tangent length, start time, width
@@ -85,7 +85,7 @@
     var p2 = { x: end.x - dx / dl * s[4], z: end.z - s[4] / dl };
     var p0 = { x: trunkX(s[1]) + s[0] * s[2], z: s[1] };
     var p1 = { x: p0.x + (end.x - p0.x) * .12, z: p0.z + (end.z - p0.z) * .5 };
-    return { pts: resample(function (t) { return bez(p0, p1, p2, end, t); }, 90), start: s[5], width: s[6] };
+    return { pts: resample(function (t) { return bez(p0, p1, p2, end, t); }, 64), start: s[5], width: s[6] };
   });
 
   // Original six labels, pinned to their original tributary samples.
@@ -104,6 +104,23 @@
     scene.rzLandscape = true;
     var layer = document.createElement('canvas'), layerCtx = layer.getContext('2d');
     var soft = document.createElement('canvas'), softCtx = soft.getContext('2d');
+    // The stage background (gradients, glows, ground, horizon, vignette) is screen-space
+    // and only changes on resize. Painting it once per resize removes the largest per-frame
+    // full-canvas gradient cost.
+    var bg = document.createElement('canvas'), bgCtx = bg.getContext('2d');
+    var bgDirty = true;
+    // Small pre-rendered radial sprites replace per-frame createRadialGradient calls for
+    // the dust and stream-tip glows.
+    var dustSprite = document.createElement('canvas'), goldSprite = document.createElement('canvas');
+    function makeGlow(cnv, stop) {
+      cnv.width = cnv.height = 64;
+      var g = cnv.getContext('2d');
+      var grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grd.addColorStop(0, stop); grd.addColorStop(0.7, 'rgba(255,255,255,0)');
+      g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+    }
+    makeGlow(dustSprite, 'rgba(170,176,184,1)');
+    makeGlow(goldSprite, 'rgba(223,174,57,1)');
     var models = scene.querySelector('[data-rz-hero-models]');
     var outgoing = models.cloneNode(true);
     outgoing.removeAttribute('data-rz-hero-models');
@@ -117,11 +134,13 @@
     var peakValue = peak && peak.querySelector('[data-rz-peak]');
     var peakText = peakValue ? peakValue.textContent.trim() : '';
     var peakNumber = Number(peakText), peakDecimals = (peakText.split('.')[1] || '').length;
-    var visible = !('IntersectionObserver' in window), raf = 0, last = 0, time = 0;
+    var visible = !('IntersectionObserver' in window), focused = true, raf = 0, last = 0, lastDraw = 0, time = 0;
+    var frameMs = 1000/30;   // the source is 180 frames at 30fps; 60fps only duplicated work
     var view = { scale: 1, x: 0, y: 0, dpr: 1, width: W, height: H };
 
-    function reset(c) { c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,canvas.width,canvas.height); }
+    function reset(c) { c.setTransform(1,0,0,1,0,0); c.clearRect(0,0,c.canvas.width,c.canvas.height); }
     function projectView(c) { var k = view.scale * view.dpr; c.setTransform(k,0,0,k,view.x*view.dpr,view.y*view.dpr); }
+    function projectViewHalf(c) { var k = view.scale * view.dpr * 0.5; c.setTransform(k,0,0,k,view.x*view.dpr*0.5,view.y*view.dpr*0.5); }
     function line(c, a, b, width, color) {
       c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.lineWidth = width; c.strokeStyle = color; c.stroke();
     }
@@ -150,20 +169,15 @@
         node.style.setProperty('--depth-blur',(farBlur+nearBlur).toFixed(3)+'px');
       });
     }
-    function paintFrame(frame, alpha, group, detailAlpha) {
-      if (alpha < .001) { groups[group].forEach(function (n) { n.style.opacity = '0'; }); return; }
-      var fade = .35+.65*ramp(frame,0,12,ease.out);
-      if (detailAlpha === undefined) detailAlpha = alpha;
-      var t = clamp(frame / 179), z = 950 * ease.camera(t);
-      var cam = { z:z, x:SLOPE*z+mix(-140,110,ease.smooth(t)) };
-      reset(layerCtx); projectView(layerCtx);
-      var c = layerCtx;
+    function paintBackground() {
+      reset(bgCtx);
+      var c = bgCtx;
+      projectView(c);
       var xmin = -view.x/view.scale, ymin = -view.y/view.scale;
       var vw = view.width/view.scale, vh = view.height/view.scale;
-      // Original stage, key/fill lights, horizon and ground; brand palette only.
-      var bg = c.createLinearGradient(0,0,0,H);
-      bg.addColorStop(0,'#111B26'); bg.addColorStop(.52,'#0D151E'); bg.addColorStop(1,'#0B121B');
-      c.fillStyle = bg; c.fillRect(xmin,ymin,vw,vh);
+      var bgGrad = c.createLinearGradient(0,0,0,H);
+      bgGrad.addColorStop(0,'#111B26'); bgGrad.addColorStop(.52,'#0D151E'); bgGrad.addColorStop(1,'#0B121B');
+      c.fillStyle = bgGrad; c.fillRect(xmin,ymin,vw,vh);
       c.globalCompositeOperation = 'screen';
       ellipse(c,1279,HY,W*.58,H*.62,LIGHT,.55*.55);
       ellipse(c,W*.12,H*.95,W*.5,H*.46,'255,255,255',.22*.55,.72);
@@ -176,23 +190,40 @@
       horizon.addColorStop(0,'rgba(243,245,247,0)'); horizon.addColorStop(.4,'rgba(243,245,247,.16)');
       horizon.addColorStop(.66,rgba(ACCENT,.35)); horizon.addColorStop(.85,'rgba(243,245,247,.12)'); horizon.addColorStop(1,'rgba(243,245,247,0)');
       line(c,{x:xmin,y:HY-.5},{x:xmin+vw,y:HY-.5},1,horizon);
+      c.save(); c.translate(W*.5,H*.46); c.scale(W*.72,H*.72);
+      var vignette = c.createRadialGradient(0,0,0,0,0,1);
+      vignette.addColorStop(.42,'rgba(0,0,0,0)'); vignette.addColorStop(.739,'rgba(0,0,0,.192)'); vignette.addColorStop(1,'rgba(0,0,0,.6)');
+      c.fillStyle = vignette; c.fillRect(-3,-3,6,6); c.restore();
+      bgDirty = false;
+    }
+    function paintFrame(frame, alpha, group, detailAlpha) {
+      if (alpha < .001) { groups[group].forEach(function (n) { n.style.opacity = '0'; }); return; }
+      var fade = .35+.65*ramp(frame,0,12,ease.out);
+      if (detailAlpha === undefined) detailAlpha = alpha;
+      var t = clamp(frame / 179), z = 950 * ease.camera(t);
+      var cam = { z:z, x:SLOPE*z+mix(-140,110,ease.smooth(t)) };
+      reset(layerCtx); projectView(layerCtx);
+      var c = layerCtx;
+      var xmin = -view.x/view.scale, ymin = -view.y/view.scale;
+      var vw = view.width/view.scale, vh = view.height/view.scale;
+      // Static stage is cached; only the moving grid, dust and streams are repainted.
+      if (bgDirty) paintBackground();
+      c.save(); c.setTransform(1,0,0,1,0,0); c.drawImage(bg,0,0); c.restore();
       // The source's deterministic sky dust, including slow drift and twinkle.
-      for (var d = 0; d < 26; d++) {
+      for (var d = 0; d < 18; d++) {
         var dz = hash(7*31+d*7.1), size = 2+dz*dz*16;
         var dustX = ((hash(7*13+d*3.7)*2120+frame*.12*(.4+dz))%2120+2120)%2120-100;
         var dustY = hash(7*17+d*5.3)*1080-frame*.12*.3*(.5+dz);
         dustY = ((dustY%1180)+1180)%1180-50;
         if (dustY > HY) continue;
         var tw = .5+.5*Math.sin(frame/(14+dz*20)+d);
-        ellipse(c,dustX,dustY,size/2,size/2,SILVER,.35*(.25+.75*tw)*(.3+dz*.7),1);
+        var dustA = .35*(.25+.75*tw)*(.3+dz*.7);
+        c.globalAlpha = dustA;
+        c.drawImage(dustSprite, dustX-size/2, dustY-size/2, size, size);
       }
-      // Original stage vignette, before the streams so their midground stays clear.
-      c.save(); c.translate(W*.5,H*.46); c.scale(W*.72,H*.72);
-      var vignette = c.createRadialGradient(0,0,0,0,0,1);
-      vignette.addColorStop(.42,'rgba(0,0,0,0)'); vignette.addColorStop(.739,'rgba(0,0,0,.192)'); vignette.addColorStop(1,'rgba(0,0,0,.6)');
-      c.fillStyle = vignette; c.fillRect(-3,-3,6,6); c.restore();
+      c.globalAlpha = 1;
 
-      var step = 420, zStart = Math.ceil((cam.z+300)/step)*step;
+      var step = 560, zStart = Math.ceil((cam.z+300)/step)*step;
       for (var zz = zStart; zz < cam.z+9000; zz += step) {
         for (var xx = Math.floor((cam.x-5200)/step)*step; xx < cam.x+5200; xx += step) {
           var p = project({x:xx,z:zz},cam);
@@ -234,14 +265,17 @@
       });
       emit(trunk,ramp(frame,0,36,ease.out),11,true,36,0);
       // Blur whole layers, matching the source's group filters and avoiding per-segment filter seams.
-      reset(softCtx); projectView(softCtx); softCtx.lineCap = 'butt';
+      // The soft layer runs at half resolution; the upscale hides the glow's aliasing and cuts blur cost.
+      reset(softCtx); projectViewHalf(softCtx); softCtx.lineCap = 'butt';
       sharp.forEach(function (s) { if (s.main) line(softCtx,s.a,s.b,s.w*3,rgba(ACCENT,s.opacity*.45*.75)); });
-      c.save(); c.setTransform(1,0,0,1,0,0); c.filter = 'blur('+(7*view.scale*view.dpr)+'px)'; c.drawImage(soft,0,0); c.restore();
+      c.save(); c.setTransform(1,0,0,1,0,0); c.filter = 'blur('+(4*view.scale*view.dpr)+'px)'; c.drawImage(soft,0,0,canvas.width,canvas.height); c.restore();
       c.lineCap = 'butt';
       sharp.forEach(function (s) { line(c,s.a,s.b,s.w,rgba(s.color,s.opacity)); });
       tips.forEach(function (tip) {
         var r = Math.max(3,Math.min(18,(tip.main?7000:4200)/tip.p.z));
-        ellipse(c,tip.p.x,tip.p.y,r*5,r*5,ACCENT,.35,1);
+        c.globalAlpha = .35;
+        c.drawImage(goldSprite, tip.p.x-r*5, tip.p.y-r*5, r*10, r*10);
+        c.globalAlpha = 1;
         c.fillStyle = 'rgba(255,255,255,.9)'; c.beginPath(); c.arc(tip.p.x,tip.p.y,r*.6,0,Math.PI*2); c.fill();
       });
       // The reference's focused handoff light, rather than the previous single flat dot.
@@ -259,9 +293,9 @@
       ctx.globalAlpha = alpha*fade; ctx.drawImage(layer,0,0); ctx.globalAlpha = 1;
       placeLabels(frame,cam,detailAlpha*fade,groups[group]);
       // Foreground passes above the tags, reproducing the source's near-field occlusion.
-      reset(softCtx); projectView(softCtx);
+      reset(softCtx); projectViewHalf(softCtx);
       near.forEach(function (s) { line(softCtx,s.a,s.b,s.w,rgba(s.color,s.opacity)); });
-      front.globalAlpha = detailAlpha*fade; front.filter = 'blur('+(11*view.scale*view.dpr)+'px)'; front.drawImage(soft,0,0); front.filter = 'none'; front.globalAlpha = 1;
+      front.globalAlpha = detailAlpha*fade; front.filter = 'blur('+(5.5*view.scale*view.dpr)+'px)'; front.drawImage(soft,0,0,canvas.width,canvas.height); front.filter = 'none'; front.globalAlpha = 1;
     }
     function placePeak(frame, still) {
       if (!peak) return;
@@ -289,13 +323,13 @@
       }
       placePeak(phase,still);
     }
-    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; }
+    function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; lastDraw = 0; }
     function tick(now) {
       raf = 0;
-      if (!document.contains(scene) || !visible || document.hidden || motion.matches) { last = 0; return; }
+      if (!document.contains(scene) || !visible || !focused || document.hidden || motion.matches) { last = 0; lastDraw = 0; return; }
       if (last) time += Math.min((now-last)/1000,.1);
       last = now;
-      render(time,false);
+      if (!lastDraw || now-lastDraw >= frameMs-2) { lastDraw = now; render(time,false); }
       raf = requestAnimationFrame(tick);
     }
     function sync() {
@@ -304,18 +338,22 @@
       else if (!visible || document.hidden) stop();
     }
     function resize() {
-      var box = scene.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1,1.5);
+      var box = scene.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1,1);
       if (!box.width || !box.height) return;
       // Uniform scaling: retain perspective and round dots on any banner aspect ratio.
       var scale = Math.max(box.width/W,box.height/H);
       view = {scale:scale,dpr:dpr,width:box.width,height:box.height,x:box.width*.666-1279*scale,y:box.height*.39-HY*scale};
-      [canvas,foreground,layer,soft].forEach(function (n) { n.width = Math.round(box.width*dpr); n.height = Math.round(box.height*dpr); });
+      [canvas,foreground,layer].forEach(function (n) { n.width = Math.round(box.width*dpr); n.height = Math.round(box.height*dpr); });
+      bg.width = layer.width; bg.height = layer.height; bgDirty = true;
+      soft.width = Math.max(1, Math.round(box.width*dpr*.5)); soft.height = Math.max(1, Math.round(box.height*dpr*.5));
       render(time,motion.matches);
     }
     if (window.ResizeObserver) new ResizeObserver(resize).observe(scene);
     else window.addEventListener('resize',resize,{passive:true});
     if (window.IntersectionObserver) new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; sync(); },{threshold:.02}).observe(scene);
     document.addEventListener('visibilitychange',sync);
+    window.addEventListener('blur', function () { focused = false; sync(); });
+    window.addEventListener('focus', function () { focused = true; sync(); });
     if (motion.addEventListener) motion.addEventListener('change',sync);
     resize(); sync();
   }

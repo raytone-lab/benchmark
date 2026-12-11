@@ -9,9 +9,18 @@
 ```
 index.html      # 单页榜单（53 组配置 / 52 个配方条目 · 分榜 · 详情开合）
 js/data/*.js    # 规范化后的实测数据（由配方卡数据表生成）
+js/i18n.js      # 中/英切换：静态壳、UI 文案、动态 DOM 本地化
+js/data/i18n-en.js # 英文数据覆盖（构建期生成，勿手改）
 css/            # 样式（品牌令牌：纸色 #F8FAFE / 深navy #0A1725 / 琥珀 #EDAC2C）
 fonts/ assets/  # 字体与图标资源
 ```
+
+## 多语言
+
+- 右上角语言下拉（地球图标 + 当前语言，浅色菜单；中文 / English）；英文地址为 `?lang=en`，选择写入 `localStorage.rz-lang`，后续访问保持。
+- 英文版左上角使用官网的纯英文深色 logo（`assets/raytone-logo-en-dark.svg`），中文版用中文 logo。
+- 数据层只翻译榜单口径与配置/规格；卡片里的长实测日志保留中文，并在详情里明确标注为原始语言附录，避免翻译漂移。
+- 日文预留：在 `js/i18n.js` 的 `lang` 白名单、下拉 option 与 `i18n-en.js` 同构字典中加 `ja` 即可。
 
 ## 口径
 
