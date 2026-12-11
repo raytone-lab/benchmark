@@ -1,29 +1,31 @@
-/* spark/benchmark/js/i18n.js — zh/en layer.
-   Loaded after the data files and before app.js. On ?lang=en it translates the
-   data in place, then localizes the static shell and any DOM the app renders.
-   Japanese is reserved: add a dictionary and a button; the loader already accepts it. */
+/* spark/benchmark/js/i18n.js — zh/en/ja layer.
+   Loaded after the data files and before app.js. On ?lang=en or ?lang=ja it
+   translates the data in place, then localizes the static shell and any DOM the
+   app renders. */
 (function () {
   'use strict';
   var EN = window.RZ_I18N_EN || { exact: {}, ui: {}, meta: {} };
+  var JA = window.RZ_I18N_JA || { exact: {}, ui: {}, meta: {} };
   var CJK = /[㐀-鿿]/;
   var params = new URLSearchParams(location.search);
   var saved = null;
   try { saved = localStorage.getItem('rz-lang'); } catch (e) { /* private mode */ }
   var lang = String(params.get('lang') || saved || 'zh').toLowerCase();
-  if (lang !== 'zh' && lang !== 'en') lang = 'zh';
+  if (lang !== 'zh' && lang !== 'en' && lang !== 'ja') lang = 'zh';
   try { localStorage.setItem('rz-lang', lang); } catch (e) { /* private mode */ }
+  var DICT = lang === 'ja' ? JA : EN;
 
   function tr(s) {
     if (!s || !CJK.test(s)) return s;
-    if (EN.exact && EN.exact[s]) return EN.exact[s];
+    if (DICT.exact && DICT.exact[s]) return DICT.exact[s];
     var m = /^配方v([\w.]+)$/.exec(s);
-    if (m) return 'Recipe v' + m[1];
+    if (m) return (lang === 'ja' ? 'レシピ v' : 'Recipe v') + m[1];
     return s;
   }
 
   function mergeMeta(meta) {
-    if (!meta || !EN.meta) return;
-    var m = EN.meta;
+    if (!meta || !DICT.meta) return;
+    var m = DICT.meta;
     if (m.copy && meta.copy) {
       Object.keys(m.copy).forEach(function (k) {
         if (k === 'kpi') return;
@@ -50,7 +52,7 @@
   }
 
   function applyData() {
-    if (lang !== 'en') return;
+    if (lang === 'zh') return;
     var D = window.RZ_DATA;
     if (!D) return;
     mergeMeta(D.meta);
@@ -86,11 +88,17 @@
     });
   }
 
-  var UI = EN.ui || {};
-  UI['找到'] = 'Found'; UI['显示'] = 'Showing'; UI['共'] = 'Total'; UI['（共'] = '(of';
-  UI['组内第'] = 'Rank'; UI['台'] = '×'; UI['已复制'] = 'Copied'; UI['实测日期'] = 'Measured';
-  UI['注意'] = 'Note'; UI['速度条刻度'] = 'Meter scale';
-  var PATTERNS = [
+  var UI = DICT.ui || {};
+  if (lang === 'en') {
+    UI['找到'] = 'Found'; UI['显示'] = 'Showing'; UI['共'] = 'Total'; UI['（共'] = '(of';
+    UI['组内第'] = 'Rank'; UI['台'] = '×'; UI['已复制'] = 'Copied'; UI['实测日期'] = 'Measured';
+    UI['注意'] = 'Note'; UI['速度条刻度'] = 'Meter scale';
+  } else if (lang === 'ja') {
+    UI['找到'] = '該当'; UI['显示'] = '表示中'; UI['共'] = '合計'; UI['（共'] = '（全';
+    UI['组内第'] = 'グループ内'; UI['台'] = '台'; UI['已复制'] = 'コピーしました'; UI['实测日期'] = '測定日';
+    UI['注意'] = '注記'; UI['速度条刻度'] = 'メーター目盛り';
+  }
+  var EN_PATTERNS = [
     [/^组内第 (\d+) 名$/, 'Rank $1 in group'],
     [/^找到 (\d+) 组匹配配置$/, 'Found $1 matching configurations'],
     [/^显示 (\d+) 组配置（共 (\d+) 组配置，已筛选）$/, 'Showing $1 of $2 configurations (filtered)'],
@@ -111,6 +119,27 @@
     [/(\d+) 台 /, '$1× '],
     [/ · 解码$/, ' · decode']
   ];
+  var JA_PATTERNS = [
+    [/^组内第 (\d+) 名$/, 'グループ内 $1 位'],
+    [/^找到 (\d+) 组匹配配置$/, '$1 件の一致構成'],
+    [/^显示 (\d+) 组配置（共 (\d+) 组配置，已筛选）$/, '表示中 $1 / 全 $2 構成（絞り込み済み）'],
+    [/^显示 (\d+) 组配置$/, '表示中 $1 構成'],
+    [/^(\d+) 组配置$/, '$1 構成'],
+    [/^(\d+) 种配置$/, '$1 構成'],
+    [/^(\d+) 组配置，已筛选）$/, '$1 構成、絞り込み済み）'],
+    [/^(\d+) 组配置（共 $/, '$1 構成（全 '],
+    [/^(\d+) 名$/, '$1 位'],
+    [/^组内第 /, 'グループ内 '],
+    [/^全部配置$/, 'すべての構成'],
+    [/^全部引擎$/, 'すべてのエンジン'],
+    [/^共 (\d+) (.*)$/, '合計 $1 $2'],
+    [/^越高越好(.*)$/, '高いほど良い$1'],
+    [/^越低越好(.*)$/, '低いほど良い$1'],
+    [/^去掉筛选：(.+)$/, function (m, x) { return 'フィルタを解除：' + translateAttr(x); }],
+    [/ · 速度条刻度 0–(\d+) tok\/s/, ' · メーター目盛り 0–$1 tok/s'],
+    [/ · 解码$/, ' · デコード']
+  ];
+  var PATTERNS = lang === 'ja' ? JA_PATTERNS : EN_PATTERNS;
 
   function translateUI(s) {
     if (!s || !CJK.test(s)) return s;
@@ -121,8 +150,9 @@
         return s.replace(PATTERNS[i][0], PATTERNS[i][1]);
       }
     }
-    if (s.indexOf('组配置') >= 0) return s.replace(/组配置/g, 'configurations');
-    if (s.indexOf('种配置') >= 0) return s.replace(/种配置/g, 'configurations');
+    var word = lang === 'ja' ? '構成' : 'configurations';
+    if (s.indexOf('组配置') >= 0) return s.replace(/组配置/g, word);
+    if (s.indexOf('种配置') >= 0) return s.replace(/种配置/g, word);
     return s;
   }
 
@@ -132,19 +162,21 @@
     for (var i = 0; i < PATTERNS.length; i++) {
       if (PATTERNS[i][0].test(v)) return v.replace(PATTERNS[i][0], PATTERNS[i][1]);
     }
-    return v.replace(/，/g, ', ');
+    return v.replace(/，/g, lang === 'ja' ? '、' : ', ');
   }
 
   function skip(el) {
     if (!el || el.nodeType !== 1) return false;
     var tag = el.tagName;
     if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'CODE' || tag === 'PRE') return true;
-    if (el.closest && (el.closest('.rz-doc') || el.closest('.rz-hl') || el.closest('.rz-snap') || el.closest('[data-rz-keep-zh]') || el.closest('[translate="no"]'))) return true;
+    if (el.closest && (el.closest('.rz-doc') || el.closest('.rz-hl') || el.closest('.rz-snap') || el.closest('.rz-lang') || el.closest('[data-rz-keep-zh]') || el.closest('[translate="no"]'))) return true;
     return false;
   }
 
   function localizeTextNode(node) {
-    if (!node || !node.nodeValue || !CJK.test(node.nodeValue)) return;
+    if (!node || !node.nodeValue) return;
+    if (node.__rzLang === lang && node.__rzVal === node.nodeValue) return;
+    if (!CJK.test(node.nodeValue)) return;
     var parent = node.parentNode;
     if (skip(parent)) return;
     var raw = node.nodeValue;
@@ -153,21 +185,26 @@
     var core = raw.slice(lead.length, raw.length - trail.length);
     var out = translateUI(core);
     if (out !== core) node.nodeValue = lead + out + trail;
+    node.__rzLang = lang;
+    node.__rzVal = node.nodeValue;
   }
 
   function localizeAttrs(el) {
     if (!el || el.nodeType !== 1) return;
+    var done = el.__rzAttrs || (el.__rzAttrs = {});
     ['aria-label', 'title', 'placeholder', 'alt'].forEach(function (name) {
       var v = el.getAttribute(name);
-      if (v && CJK.test(v)) {
+      if (!v || done[name] === v) return;
+      if (CJK.test(v)) {
         var out = translateAttr(v);
         if (out !== v) el.setAttribute(name, out);
       }
+      done[name] = el.getAttribute(name) || v;
     });
   }
 
   function localize(root) {
-    if (lang !== 'en' || !root) return;
+    if (lang === 'zh' || !root) return;
     if (root.nodeType === 3) { localizeTextNode(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9) return;
     if (root.nodeType === 1) { localizeAttrs(root); if (skip(root)) return; }
@@ -185,8 +222,8 @@
   }
 
   function applyHead() {
-    var title = EN.meta && EN.meta.copy && EN.meta.copy.title;
-    var desc = EN.meta && EN.meta.copy && EN.meta.copy.description;
+    var title = DICT.meta && DICT.meta.copy && DICT.meta.copy.title;
+    var desc = DICT.meta && DICT.meta.copy && DICT.meta.copy.description;
     if (title) {
       document.title = title;
       var ogt = document.querySelector('meta[property="og:title"]');
@@ -199,11 +236,12 @@
       if (ogd) ogd.setAttribute('content', desc);
     }
     var loc = document.querySelector('meta[property="og:locale"]');
-    if (loc) loc.setAttribute('content', 'en_US');
-    document.documentElement.lang = 'en';
+    if (loc) loc.setAttribute('content', lang === 'ja' ? 'ja_JP' : 'en_US');
+    document.documentElement.lang = lang;
   }
 
   function applyChrome() {
+    var isJa = lang === 'ja';
     var logo = document.querySelector('.rz-brand img');
     if (logo) {
       logo.setAttribute('src', 'assets/raytone-logo-en-dark.svg');
@@ -213,19 +251,28 @@
       logo.classList.add('rz-logo-en');
     }
     var brand = document.querySelector('.rz-brand');
-    if (brand) brand.setAttribute('aria-label', 'Raytone home');
+    if (brand) brand.setAttribute('aria-label', isJa ? 'Raytone ホーム' : 'Raytone home');
     var units = document.querySelectorAll('.rz-kpi__unit');
-    if (units.length >= 3) { units[0].textContent = 'configs'; units[1].textContent = 'tasks'; units[2].textContent = 'hardware'; }
+    if (units.length >= 3) {
+      units[0].textContent = isJa ? '構成' : 'configs';
+      units[1].textContent = isJa ? 'タスク' : 'tasks';
+      units[2].textContent = isJa ? 'ハードウェア' : 'hardware';
+    }
     var kpiTime = document.querySelector('.rz-kpi__update time');
     if (kpiTime) {
       var dt = kpiTime.getAttribute('datetime');
       if (dt) {
         var d = new Date(dt + 'T00:00:00');
-        if (!isNaN(d)) kpiTime.textContent = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        if (!isNaN(d)) kpiTime.textContent = isJa
+          ? d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' })
+          : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
       }
     }
     var peak = document.querySelector('[data-rz-scene-peak]');
-    if (peak) { var al = peak.getAttribute('aria-label'); if (al) peak.setAttribute('aria-label', al.replace(/，/g, ', ')); }
+    if (peak) {
+      var al = peak.getAttribute('aria-label');
+      if (al) peak.setAttribute('aria-label', isJa ? al.replace(/，/g, '、') : al.replace(/，/g, ', '));
+    }
     updateLangUI();
   }
 
@@ -237,7 +284,7 @@
     location.href = url.toString();
   }
 
-  var LANG_LABEL = { zh: '中文', en: 'EN' };
+  var LANG_LABEL = { zh: '中文', en: 'EN', ja: '日本語' };
   function setLangOpen(open) {
     var wrap = document.querySelector('.rz-lang');
     if (!wrap) return;
@@ -260,7 +307,7 @@
     var label = wrap.querySelector('.rz-lang__label');
     if (label) { label.textContent = LANG_LABEL[lang] || lang; label.setAttribute('data-label', label.textContent); }
     var btn = wrap.querySelector('[data-rz-lang-toggle]');
-    if (btn) btn.setAttribute('aria-label', 'Language: ' + (LANG_LABEL[lang] || lang));
+    if (btn) btn.setAttribute('aria-label', (lang === 'ja' ? '言語：' : 'Language: ') + (LANG_LABEL[lang] || lang));
     wrap.querySelectorAll('[data-rz-lang-value]').forEach(function (b) {
       var on = b.getAttribute('data-rz-lang-value') === lang;
       b.classList.toggle('is-active', on);
@@ -283,7 +330,7 @@
       if (!item) return;
       var next = item.getAttribute('data-rz-lang-value');
       if (next === lang) { setLangOpen(false); btn.focus(); return; }
-      if (next !== 'zh' && next !== 'en') return;
+      if (next !== 'zh' && next !== 'en' && next !== 'ja') return;
       setLangOpen(false);
       switchLang(next);
     });
@@ -304,7 +351,7 @@
     if (!window.MutationObserver) return;
     var applying = false;
     var mo = new MutationObserver(function (muts) {
-      if (applying || lang !== 'en') return;
+      if (applying || lang === 'zh') return;
       applying = true;
       try {
         muts.forEach(function (m) {
@@ -333,7 +380,7 @@
 
   applyData();
   bindLang();
-  if (lang === 'en') {
+  if (lang !== 'zh') {
     applyHead();
     applyChrome();
     localize(document.body);

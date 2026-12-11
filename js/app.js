@@ -831,7 +831,7 @@
       var metrics = [['C1 单流', ix.c1_html], ['C4 并发', ix.c4_html], ['C8 并发', ix.c8_html], ['8K 预填', ix.prefill_html ? esc(ix.prefill_html) + ' tok/s' : ''], ['TTFT（128 输入）', ix.ttft_html]].filter(function (x) { return x[1] && txt(x[1]) !== '—'; });
       var notes = metrics.length ? '<dl class="rz-dl">' + metrics.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' : '';
       if (card && card.highlights_html.length) {
-        if (window.RZ_I18N && RZ_I18N.lang === 'en') notes += '<p class="rz-dlg__note">Highlights below are kept in the original Chinese measurement log.</p>';
+        if (window.RZ_I18N && RZ_I18N.lang !== 'zh') notes += '<p class="rz-dlg__note">' + (RZ_I18N.lang === 'ja' ? '以下のハイライトは中国語の実測ログ原文です。' : 'Highlights below are kept in the original Chinese measurement log.') + '</p>';
         notes += '<ul class="rz-hl">' + card.highlights_html.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>';
       }
       if (!notes) notes = '<p class="rz-dlg__note">暂无更多测试记录，当前结果与条件已列在运行配置中。</p>';
@@ -863,7 +863,7 @@
       var out = '<button type="button" class="rz-back" data-rz-back="1">' + icon("left", 16) + "返回</button>" +
         '<div class="rz-recipe-title">' + (r ? logoHTML(r, true) : '') + '<h2 class="rz-h2" id="rz-dlg-title">' + esc(card.title) + "</h2></div>" +
         (card.measured ? '<p class="rz-dlg__note">实测日期 <time>' + esc(card.measured) + "</time></p>" : "");
-      if (window.RZ_I18N && RZ_I18N.lang === 'en') out += '<p class="rz-dlg__note">Full card: long fact values and the measurement log below are kept in the original Chinese to avoid translation drift.</p>';
+      if (window.RZ_I18N && RZ_I18N.lang !== 'zh') out += '<p class="rz-dlg__note">' + (RZ_I18N.lang === 'ja' ? 'カード全文：長い事実値と下記の実測ログは、翻訳のずれを避けるため中国語原文のまま掲載しています。' : 'Full card: long fact values and the measurement log below are kept in the original Chinese to avoid translation drift.') + '</p>';
       var dl = "";
       (card.facts || []).forEach(function (f) {
         dl += "<div><dt>" + esc(f.k) + "</dt><dd>" + (f.v_html || "") +
