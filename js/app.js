@@ -208,6 +208,9 @@
       if (f.hw && hwKey(s) !== f.hw) return false;
       return !f.engine || s.engine === f.engine;
     }
+    function setupCount(r, f) {    // 计数一律按配置档位：同一配方的双机 / 三机档各算一组
+      return r.setups.filter(function (s) { return setupOk(s, f); }).length;
+    }
     function recipeOk(r, f) {
       if (f.task && r.task !== f.task) return false;
       if (f.q) {
@@ -249,8 +252,10 @@
       var n = { all: 0 };
       pool.forEach(function (r) {
         if (!recipeOk(r, g)) return;
-        n.all++;
-        (facet === "task" ? [r.task] : r.setups.filter(function (s) { return setupOk(s, g); }).map(facet === "hw" ? hwKey : function (s) { return s.engine; }))
+        var setups = r.setups.filter(function (s) { return setupOk(s, g); });
+        n.all += setups.length;
+        if (facet === "task") n[r.task] = (n[r.task] || 0) + setups.length;
+        else setups.map(facet === "hw" ? hwKey : function (s) { return s.engine; })
           .forEach(function (k) { n[k] = (n[k] || 0) + 1; });
       });
       return n;
@@ -388,10 +393,11 @@
       });
       groups.forEach(function (grp) {
         var single = groups.length === 1 && state.tab === "decode", id = "rz-g-" + state.tab + "-" + grp.task;
+        var nCfg = grp.items.reduce(function (n, it) { return n + setupCount(it.r, state); }, 0);
         var g = el("section", "rz-group");
         g.setAttribute("aria-labelledby", id);
         g.innerHTML = '<div class="rz-group__head"><h3 class="rz-h3" id="' + id + '">' + (single ? esc(TASKS[grp.task]) + " · 解码" : esc(TASKS[grp.task])) + "</h3>" +
-          '<span class="rz-group__n">' + grp.items.length + " 条</span>" +
+          '<span class="rz-group__n">' + nCfg + " 组配置</span>" +
           '<span class="rz-group__note">' + noteOf(grp.s0) + scaleNote(grp.s0) + "</span></div>";
         var grid = el("div", "rz-grid");
         grp.items.forEach(function (x, k) {
@@ -422,13 +428,13 @@
     /* ------------------------------------------------------------ 表格视图 */
     function tableHTML(items) {
       var single = state.tab === "decode", counts = {}, last = null, rank = 0;
-      items.forEach(function (it) { counts[it.r.task] = (counts[it.r.task] || 0) + 1; });
+      items.forEach(function (it) { counts[it.r.task] = (counts[it.r.task] || 0) + setupCount(it.r, state); });
       var head = '<thead><tr><th scope="col" class="rz-td-rank">#</th><th scope="col">模型</th><th scope="col">机型 / 引擎</th>' +
         '<th scope="col" class="rz-num-col"' + (single ? ' aria-sort="descending"' : "") + '>最优单流</th><th scope="col">最佳记录配置</th><th scope="col">日期</th></tr></thead>';
       var rows = items.map(function (it) {
         var r = it.r, s = it.s, out = "";
-        if (!single && r.task !== last) {     // 「全部」视图：每个任务一块，块头写条数与口径
-          out += '<tr class="rz-tr-group"><th scope="colgroup" colspan="6">' + esc(TASKS[r.task]) + '<span class="rz-group__n">' + counts[r.task] + " 条</span>" +
+        if (!single && r.task !== last) {     // 「全部」视图：每个任务一块，块头写配置数与口径
+          out += '<tr class="rz-tr-group"><th scope="colgroup" colspan="6">' + esc(TASKS[r.task]) + '<span class="rz-group__n">' + counts[r.task] + " 组配置</span>" +
             '<span class="rz-group__note">' + noteOf(s) + scaleNote(s) + "</span></th></tr>";
           last = r.task;
           rank = 0;
@@ -472,7 +478,7 @@
       var tabs = '<div class="rz-tabs" role="group" aria-label="任务类别" data-rz-tabs><span class="rz-tabs__ink" aria-hidden="true"></span>' +
         tasks.map(function (k) {
           return '<button type="button" class="rz-tab" data-rz-f="task" data-rz-v="' + k + '" aria-pressed="false">' + icon(taskIcons[k] || 'grid', 18) +
-            '<span>' + (k === '' ? '全部配方' : esc(TASKS[k])) + '</span><span class="rz-tab__n" data-rz-n></span></button>';
+            '<span>' + (k === '' ? '全部配置' : esc(TASKS[k])) + '</span><span class="rz-tab__n" data-rz-n></span></button>';
         }).join('') + '</div>';
       var tools = '<div class="rz-tools" data-rz-tools><div class="rz-search" data-rz-search><div class="rz-search__field">' + icon('search', 18) +
         '<label class="rz-visually-hidden" for="rz-search-input">搜索模型、引擎或配置</label>' +
@@ -688,8 +694,9 @@
       var g = { task: "", hw: state.hw, engine: state.engine, q: state.q }, nTask = {}, nAll = 0, sel = null, prev = null;
       RECIPES.forEach(function (r) {
         if (!recipeOk(r, g)) return;
-        nAll++;
-        nTask[r.task] = (nTask[r.task] || 0) + 1;
+        var n = setupCount(r, g);
+        nAll += n;
+        nTask[r.task] = (nTask[r.task] || 0) + n;
       });
       $all("[data-rz-tabs] .rz-tab").forEach(function (b) {
         var k = b.getAttribute("data-rz-v"), on = state.task === k, c = b.querySelector("[data-rz-n]");
@@ -700,8 +707,8 @@
       moveInk(sel, anim && prev ? boxOf(prev) : null);
       prevTaskTab = state.task;
     }
-    function resultText(n, total) {   // 任务是导航不算筛选；其余任一生效时说明「已筛选」
-      return state.hw || state.engine || state.q ? "显示 " + n + " 条（共 " + total + " 条，已筛选）" : "共 " + n + " 条";
+    function resultText(n, total) {   // 任务是导航不算筛选；其余任一生效时说明「已筛选」；数字按配置档位计
+      return state.hw || state.engine || state.q ? "显示 " + n + " 组配置（共 " + total + " 组配置，已筛选）" : "共 " + n + " 组配置";
     }
 
     /* ------------------------------------------------------------ 配方卡正文 */
@@ -1128,7 +1135,10 @@
         panel.appendChild(groupsHTML(items, firsts, moves));
         if (anim) playCards(moves);
       }
-      if (res) res.textContent = resultText(items.length, pool.filter(function (r) { return !state.task || r.task === state.task; }).length);
+      var shownCfg = items.reduce(function (n, it) { return n + setupCount(it.r, state); }, 0);
+      var totalCfg = pool.filter(function (r) { return !state.task || r.task === state.task; })
+        .reduce(function (n, r) { return n + setupCount(r, state); }, 0);
+      if (res) res.textContent = resultText(shownCfg, totalCfg);
       markWarn(panel);
       root.setAttribute("data-rz-state", "ready");
       sync();
