@@ -3583,7 +3583,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "复核（2026-12-12）",
-    "v_html": "原始证据自洽：180s=34,560,044 B、P50 n=3（4.36/4.42/4.42）、非静音；147 当前不可达，未就地复跑。与 ACE Music 不可直接比较（5 Hz 规划 + turbo DiT vs 25 Hz 自回归 token）。",
+    "v_html": "2026-12-12 在 77.35（RTX Spark N1X）用移动硬盘 raytone-models-kit 的同一镜像复跑：180s 歌曲 n=3 = 4.51 / 4.44 / 4.43s（P50 4.44s），输出 34,560,044 B，与 147 上原始记录（4.36/4.42/4.42）一致。与 ACE Music 不可直接比较（5 Hz 规划 + turbo DiT vs 25 Hz 自回归 token）。",
     "items_html": []
    }
   ],

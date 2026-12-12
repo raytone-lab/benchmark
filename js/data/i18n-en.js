@@ -282,7 +282,7 @@ window.RZ_I18N_EN = {
   "约 5.2B（LM 2B + DiT ~2.9B + 解码器 ~0.36B）": "About 5.2B (LM 2B + DiT ~2.9B + decoder ~0.36B)",
   "bf16（3.7 + 5.5 + 0.7 GiB，合计 ≈9.9 GiB）": "bf16 (3.7 + 5.5 + 0.7 GiB, total ≈9.9 GiB)",
   "复核（2026-12-12）": "Review (2026-12-12)",
-  "原始证据自洽：180s=34,560,044 B、P50 n=3（4.36/4.42/4.42）、非静音；147 当前不可达，未就地复跑。与 ACE Music 不可直接比较（5 Hz 规划 + turbo DiT vs 25 Hz 自回归 token）。": "Source evidence is self-consistent: 180s = 34,560,044 B, P50 n=3 (4.36/4.42/4.42), non-silent; 147 is currently unreachable, so no local re-run. Not directly comparable with ACE Music (5 Hz planning + turbo DiT vs 25 Hz autoregressive tokens).",
+  "2026-12-12 在 77.35（RTX Spark N1X）用移动硬盘 raytone-models-kit 的同一镜像复跑：180s 歌曲 n=3 = 4.51 / 4.44 / 4.43s（P50 4.44s），输出 34,560,044 B，与 147 上原始记录（4.36/4.42/4.42）一致。与 ACE Music 不可直接比较（5 Hz 规划 + turbo DiT vs 25 Hz 自回归 token）。": "2026-12-12 re-run on 77.35 (RTX Spark N1X) with the same image from the USB raytone-models-kit: 180s song n=3 = 4.51 / 4.44 / 4.43s (P50 4.44s), output 34,560,044 B, matching the original 147 records (4.36/4.42/4.42). Not directly comparable with ACE Music (5 Hz planning + turbo DiT vs 25 Hz autoregressive tokens).",
   "配方v0.2.14": "Recipe v0.2.14",
   "配方v0.2.3": "Recipe v0.2.3",
   "配方v0.1.10": "Recipe v0.1.10",
