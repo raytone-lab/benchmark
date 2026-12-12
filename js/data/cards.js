@@ -938,6 +938,95 @@ window.RZ_DATA.cards = {
   ],
   "withheld": true
  },
+ "ace-music-v1-flash": {
+  "slug": "ace-music-v1-flash",
+  "title": "ACE Music V1 Flash",
+  "measured": "2026-12-12",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "music",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "Looped LM 2B + DiT + 解码器",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "LM bf16 3.7G + DiT 5.5G + decoder 0.7G",
+    "items_html": []
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM 0.35 + PyTorch 2.14 CUDA",
+    "items_html": []
+   },
+   {
+    "k": "音频",
+    "v_html": "48 kHz 立体声（FLAC）",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "模型 ~9.9G；服务常驻",
+    "items_html": []
+   },
+   {
+    "k": "实测（RTX Spark）",
+    "v_html": "173s 中文歌词歌曲 161s 墙钟（RTF 0.93） · LM 4327 tok/149s · 2026-12-12",
+    "items_html": []
+   },
+   {
+    "k": "ACE-Step 关系",
+    "v_html": "由其派生（LM planner + DiT），非同一模型",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "ACE Music v1 Flash 是 ACE Music v1 的本地推理版，不是 ACE-Step 1.5 的同款模型",
+   "RTX Spark：173s 中文歌词歌曲 161s 墙钟（RTF 0.93），人声初听通过",
+   "首次启动 DiT Triton 编译约 13 分钟；Triton 3.8（建议 3.9+）、causal_conv1d 未装"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "quote",
+      "html": "架构沿用 ACE-Step 1.5 的「语言模型规划 + DiT」路线，但权重与模型不同。"
+     },
+     {
+      "t": "p",
+      "html": "ACE Music v1 Flash 是 ACE Music v1 的本地推理版：LM 为 Qwen3.5-2B 改造的 looped transformer，先写计划/乐谱/音乐 token，再由 DiT 与 48 kHz 解码器出声，支持歌词与 30 种语言演唱。"
+     }
+    ]
+   },
+   {
+    "h_html": "与 ACE-Step 1.5 的关系",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "p",
+      "html": "ACE Music 官方致谢写明 ACE-Step 1.5 是「本项目由之生长出来的项目：语言模型规划器在前、DiT 在后」。两者同属 ACE Studio 系，但 ACE-Step 1.5 是独立的 2.4B 扩散模型（DiT + Qwen3-Embedding TE + 5Hz LM），Flash 则是 ACE Music v1 的本地版，权重、LM 与解码链路都不同。ACE Music 自带的参考报告也把 ACE-Step 1.5 XL turbo 作为对照基线。"
+     }
+    ]
+   },
+   {
+    "h_html": "实测条件",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "p",
+      "html": "RTX Spark（N1X 120G）：中文歌词 173s 歌曲，墙钟 161s；LM 4327 tokens/149s（29 tok/s），DiT+decoder 约 10s；纯音乐对照 149s 歌曲 138s 墙钟。Triton 3.8（建议 3.9+）、causal_conv1d 未安装、DeepGEMM 因缺 nvcc 禁用，均可能拖慢速度。"
+     }
+    ]
+   }
+  ],
+  "withheld": false
+ },
  "gpt-oss-120b": {
   "slug": "gpt-oss-120b",
   "title": "gpt-oss-120b",

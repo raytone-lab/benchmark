@@ -3381,6 +3381,84 @@ window.RZ_DATA.recipes = [
   ]
  },
  {
+  "id": "ace-music-v1-flash",
+  "board": "latency",
+  "name": "ACE Music V1 Flash",
+  "variant": "",
+  "sub": "ACE Music v1 本地版",
+  "task": "music",
+  "hardware": "n1x",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "acemusic",
+  "headline": {
+   "value": 161,
+   "text": "161",
+   "unit": "s"
+  },
+  "caption": "173s 歌曲 · 暖态",
+  "sort_value": 161000,
+  "config": {
+   "engine_html": "ACE Music 服务（vLLM + PyTorch CUDA）",
+   "setup_html": "LM 2B looped + DiT + 48k 解码器 · 173s 中文歌词 · 暖态",
+   "detail_html": "墙钟 161s（RTF 0.93） · LM 4327 tok/149s · DiT+decoder ~10s · 2026-12-12"
+  },
+  "notes_html": ["2026-12-12 · RTX Spark（77.68） · 中文歌词版人声初听可 · 首次 DiT 编译约 13 分钟"],
+  "date": "2026-12-12",
+  "card": "ace-music-v1-flash",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "Looped LM 2B + DiT + 解码器"
+   },
+   {
+    "k": "量化",
+    "v_html": "LM bf16 3.7G + DiT 5.5G + decoder 0.7G"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM 0.35 + PyTorch 2.14 CUDA"
+   },
+   {
+    "k": "音频",
+    "v_html": "48 kHz 立体声（FLAC）"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "模型 ~9.9G；服务常驻"
+   },
+   {
+    "k": "ACE-Step 关系",
+    "v_html": "由其派生（LM planner + DiT），非同一模型"
+   }
+  ],
+  "index": {
+   "c1_html": "173s 歌曲 161s 墙钟（RTF 0.93）",
+   "c4_html": "",
+   "c8_html": "",
+   "prefill_html": "",
+   "ttft_html": ""
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "n1x",
+    "engine": "acemusic",
+    "engine_label_html": "ACE Music 服务（vLLM + PyTorch CUDA）",
+    "setup_html": "LM 2B looped + DiT + 48k 解码器 · 173s 中文歌词 · 暖态",
+    "detail_html": "墙钟 161s（RTF 0.93） · LM 4327 tok/149s · DiT+decoder ~10s · 2026-12-12",
+    "date": null,
+    "headline": {
+     "value": 161,
+     "text": "161",
+     "unit": "s"
+    }
+   }
+  ]
+ },
+ {
   "id": "minimax-h3",
   "board": "latency",
   "name": "MiniMax-H3 / pi-H3",
