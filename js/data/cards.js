@@ -950,12 +950,12 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "Looped LM 2B + DiT + 解码器",
+    "v_html": "约 5.2B（LM 2B + DiT ~2.9B + 解码器 ~0.36B）",
     "items_html": []
    },
    {
     "k": "量化",
-    "v_html": "LM bf16 3.7G + DiT 5.5G + decoder 0.7G",
+    "v_html": "bf16（3.7 + 5.5 + 0.7 GiB，合计 ≈9.9 GiB）",
     "items_html": []
    },
    {
@@ -1010,7 +1010,10 @@ window.RZ_DATA.cards = {
     "blocks": [
      {
       "t": "p",
-      "html": "ACE Music 官方致谢写明 ACE-Step 1.5 是「本项目由之生长出来的项目：语言模型规划器在前、DiT 在后」。两者同属 ACE Studio 系，但 ACE-Step 1.5 是独立的 2.4B 扩散模型（DiT + Qwen3-Embedding TE + 5Hz LM），Flash 则是 ACE Music v1 的本地版，权重、LM 与解码链路都不同。ACE Music 自带的参考报告也把 ACE-Step 1.5 XL turbo 作为对照基线。"
+      "html": "ACE Music 官方致谢写明 ACE-Step 1.5 是「本项目由之生长出来的项目：语言模型规划器在前、DiT 在后」。两者同属 ACE Studio 系，但 ACE-Step 1.5 是独立的 2.4B 扩散模型（DiT + Qwen3-Embedding TE + 5Hz LM），Flash 则是 ACE Music v1 的本地版，权重、LM 与解码链路都不同。ACE Music 自带的参考报告也把 ACE-Step 1.5 XL turbo 作为对照基线。"     },
+     {
+      "t": "p",
+      "html": "耗时不可直接比较：Ace-Step 1.5 以 5 Hz 规划 token + turbo DiT 生成（147 上 180 s 歌曲 P50 4.42 s），ACE Music 以 25 Hz 音乐 token 自回归生成（本机 4327 token / 149 s）。模型类别、质量定位与实测条件都不同，榜单只并排、不混排。"
      }
     ]
    },
@@ -3576,6 +3579,11 @@ window.RZ_DATA.cards = {
    {
     "k": "我方实测",
     "v_html": "2026-12-07 1× Spark 实测（RM 配方 ace-step1-5，bf16；POST /v1/music）：<strong>180s（3 分钟）歌曲 P50 4.42s<\/strong>（4.36–4.42，n=3，墙钟=POST 到完整接收 WAV）；60s 1.43s；10s 暖态 0.40s。输出 48 kHz 立体声 16-bit WAV（180s=34,560,044 B）。<strong>并发<\/strong>：4 路 180s 同时提交全部成功，总墙钟 17.53s（≈0.86s/首，引擎批处理）。响度校验 mean −19.4 dB / max −1.0 dB（180s 样本，非静音）；主观音质未评。",
+    "items_html": []
+   },
+   {
+    "k": "复核（2026-12-12）",
+    "v_html": "原始证据自洽：180s=34,560,044 B、P50 n=3（4.36/4.42/4.42）、非静音；147 当前不可达，未就地复跑。与 ACE Music 不可直接比较（5 Hz 规划 + turbo DiT vs 25 Hz 自回归 token）。",
     "items_html": []
    }
   ],

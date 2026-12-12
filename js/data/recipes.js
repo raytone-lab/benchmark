@@ -3409,11 +3409,11 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "Looped LM 2B + DiT + 解码器"
+    "v_html": "约 5.2B（LM 2B + DiT ~2.9B + 解码器 ~0.36B）"
    },
    {
     "k": "量化",
-    "v_html": "LM bf16 3.7G + DiT 5.5G + decoder 0.7G"
+    "v_html": "bf16（3.7 + 5.5 + 0.7 GiB，合计 ≈9.9 GiB）"
    },
    {
     "k": "推理引擎",

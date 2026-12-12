@@ -321,6 +321,11 @@
 
     /* ------------------------------------------------------------ 片段 */
     function hasMeter(s) { return isToks(s.headline.unit); }
+    var GEN_TASKS = { image: 1, music: 1, video: 1 };
+    function metricLabel(r, s) {
+      if (r && GEN_TASKS[r.task]) return "单流生成耗时";
+      return hasMeter(s) ? "单流解码速度" : "单流处理时延";
+    }
     function captionOf(r, s) { return (s && s.headline.caption) || r.caption || ""; }
     function noteOf(s) { return lowerBetter(s) ? "越低越好" : "越高越好"; }
     function scaleNote(s) { return hasMeter(s) ? " · 速度条刻度 0–" + MAX + " tok/s" : ""; }
@@ -371,7 +376,7 @@
         '<span class="rz-card__rank" aria-label="组内第 ' + rank + ' 名">' + pad(rank) + '</span>' +
         '<h4 class="rz-card__name"><button type="button" data-rz-open="' + esc(r.id) + '" aria-haspopup="dialog" aria-label="' + esc(r.name + (r.variant ? ' · ' + r.variant : '')) + '">' + esc(r.name) + '</button></h4>' +
         '<p class="rz-card__sub" title="' + esc(r.sub || r.variant || '') + '">' + esc(r.sub || r.variant || '') + '</p></div>' +
-        '<div class="rz-card__fig"><div class="rz-card__metric-label"><span>' + (hasMeter(s) ? '单流解码速度' : '单流处理时延') + '</span>' +
+        '<div class="rz-card__fig"><div class="rz-card__metric-label"><span>' + metricLabel(r, s) + '</span>' +
         (best ? '<span class="rz-best-label">本榜最快</span>' : '') + '</div>' + figHTML(r, s, {simple:true}) + '</div>' +
         '<dl class="rz-card__facts"><div><dt>运行硬件</dt><dd title="' + esc(hwName(s)) + '">' + esc(tagHW(s)) + '</dd></div><div><dt>推理引擎</dt><dd>' + esc(ENGINES[s.engine] || s.engine) + '</dd></div></dl>' +
         '<div class="rz-card__foot"><time datetime="' + esc(dateOf(r, s)) + '">' + esc(dateOf(r, s) || '实测记录') + '</time><span class="rz-more" aria-hidden="true">查看配置 ' + icon('arrow',15) + '</span></div></div>';
@@ -837,7 +842,7 @@
       if (!notes) notes = '<p class="rz-dlg__note">暂无更多测试记录，当前结果与条件已列在运行配置中。</p>';
       var out = '<header class="rz-detail__header">' + logoHTML(r, true) + '<div><h2 class="rz-dlg__title" id="rz-dlg-title">' + displayName(r) + '</h2>' +
         (r.sub ? '<p class="rz-card__sub">' + esc(r.sub) + '</p>' : '') + '</div></header>' +
-        '<div class="rz-detail__overview"><div class="rz-detail__metric"><span class="rz-detail__metric-label">' + (hasMeter(s) ? '单流解码速度' : '单流处理时延') + '</span>' + figHTML(r,s,{full:true}) + '</div>' +
+        '<div class="rz-detail__overview"><div class="rz-detail__metric"><span class="rz-detail__metric-label">' + metricLabel(r, s) + '</span>' + figHTML(r,s,{full:true}) + '</div>' +
         '<dl class="rz-detail__quick"><div><dt>运行硬件</dt><dd>' + esc(tagHW(s)) + '</dd></div><div><dt>推理引擎</dt><dd>' + esc(ENGINES[s.engine]) + '</dd></div></dl></div>';
       if (r.setups.length > 1) {
         out += '<div class="rz-switch" role="group" aria-label="配置档位" data-rz-switch><span class="rz-switch__thumb" aria-hidden="true"></span>' + r.setups.map(function (x) {
@@ -1128,7 +1133,7 @@
       var reset = $('[data-rz-clear]');
       if (reset) reset.hidden = !(state.hw || state.engine || state.q);
       var sortNote = $('.rz-sortnote');
-      if (sortNote) sortNote.textContent = state.task ? (state.task === 'llm' ? '按单流解码速度排序 ↓' : '按单流时延排序 ↑') : '按任务分组 · 组内性能排序';
+      if (sortNote) sortNote.textContent = state.task ? (state.task === 'llm' ? '按单流解码速度排序 ↓' : (state.task === 'image' || state.task === 'music' || state.task === 'video' ? '按单流生成耗时排序 ↑' : '按单流时延排序 ↑')) : '按任务分组 · 组内性能排序';
       var act = $("[data-rz-active]");
       if (act) act.innerHTML = activeHTML();
       if (!panel) return;
