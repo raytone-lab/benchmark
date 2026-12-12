@@ -3385,7 +3385,7 @@ window.RZ_DATA.recipes = [
   "board": "latency",
   "name": "ACE Music V1 Flash",
   "variant": "",
-  "sub": "ACE Music v1 本地版",
+  "sub": "5.2B BF16",
   "task": "music",
   "hardware": "n1x",
   "sparks": 1,
