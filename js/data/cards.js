@@ -850,7 +850,7 @@ window.RZ_DATA.cards = {
  "glm-5.3-flash": {
   "slug": "glm-5.3-flash",
   "title": "GLM-5.3-Flash",
-  "measured": "2026-11-26",
+  "measured": "2026-12-12",
   "facts": [
    {
     "k": "类别",
@@ -888,6 +888,11 @@ window.RZ_DATA.cards = {
     "items_html": []
    },
    {
+    "k": "单机 TP1 实测",
+    "v_html": "44.3 tok/s（42.9/44.3/45.3）· TTFT 236 ms · prefill 1865 tok/s · 2026-12-12",
+    "items_html": []
+   },
+   {
     "k": "配方参考指标（上游 harness）",
     "v_html": "单流 61.42→62.45（+1.7%）；8并发 128.91→134.99（+4.7%）；8K/32K prefill 1193.9/1255.8；TTFT 0.183s",
     "items_html": []
@@ -904,7 +909,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "我方实测",
-    "v_html": "2026-11-26 DGX Spark 单机尝试：<strong>args 校验过、load 硬拒<\/strong>——TF glm53 CUDA 引擎只读「4-bit mcg-codebook 路由专家」EXL3（Mia 格式），SAGE 2.49bpw 为 bits 2/codebook mul1/scope None 变体，引擎无此 recipe（官方指路 recipe book 自写）。2.49bpw 质量低于在盘 4bpw-TF 双机档。<strong>重启触发条件<\/strong>：上游 TF 加 SAGE recipe，或 exllamav3 发布 sm_121 wheel 且声明 glm53 MoE EXL3 支持（届时=15 分钟纸面核查+装载验证，非建栈立项）。SAGE 104.5G 权重留盘不删。<strong>① DRAFTER=mtp、PARALLEL=1<\/strong>：首启 364s（含算子编译，权重 ~90s）；C1 greedy 关思考 512tok code 59.1/56.4/59.1、prose 45.9/43.6/44.0 tok/s（MTP 每轮 2.0-2.9 token）；T=0.7 开思考 1024tok prose 44.3/48.1、code 49.2/51.0；TTFT 0.18-0.22s；冷 prefill（prompt_tokens/TTFT）8K 1906/1787、16K 1997/1890、32K 1998/2008、64K 1947（34.4s）、128K 1908（70.2s）。<strong>② --no-drafts --parallel 4<\/strong>（重启 121s）：C1 37.4(code)/37.2(prose)；C2 每路 26.7-27.6、聚合 52.9/54.3；C4 每路 18.4-18.6、聚合 73.1/73.4；prefill 8K 2067、32K 2151、128K 2089（64.0s）；同批 8 条提示单发/4 并发/再单发逐字节一致；解码旁 33K 冷 prefill：36.96→20.00 tok/s、最长 token 间隔 0.111→0.219s。功能冒烟 7/7。MTP 对无草稿单流：code +56%、prose +20%；head 最低可用内存 ~12G（128K prefill 期间）。prefill 与 README 表（8K 1952/32K 1979/128K 1838）同口径大致相当。新配方 GLM-5.3-Flash-DGX-Sparks-1104@6c55c20d（TensorFold 1.1.9 Zig 引擎，须在 GB10 上 docker build）未做。",
+    "v_html": "2026-11-26 DGX Spark 单机尝试：<strong>args 校验过、load 硬拒<\/strong>——TF glm53 CUDA 引擎只读「4-bit mcg-codebook 路由专家」EXL3（Mia 格式），SAGE 2.49bpw 为 bits 2/codebook mul1/scope None 变体，引擎无此 recipe（官方指路 recipe book 自写）。2.49bpw 质量低于在盘 4bpw-TF 双机档。<strong>重启触发条件<\/strong>：上游 TF 加 SAGE recipe，或 exllamav3 发布 sm_121 wheel 且声明 glm53 MoE EXL3 支持（届时=15 分钟纸面核查+装载验证，非建栈立项）。SAGE 104.5G 权重留盘不删。<strong>① DRAFTER=mtp、PARALLEL=1<\/strong>：首启 364s（含算子编译，权重 ~90s）；C1 greedy 关思考 512tok code 59.1/56.4/59.1、prose 45.9/43.6/44.0 tok/s（MTP 每轮 2.0-2.9 token）；T=0.7 开思考 1024tok prose 44.3/48.1、code 49.2/51.0；TTFT 0.18-0.22s；冷 prefill（prompt_tokens/TTFT）8K 1906/1787、16K 1997/1890、32K 1998/2008、64K 1947（34.4s）、128K 1908（70.2s）。<strong>② --no-drafts --parallel 4<\/strong>（重启 121s）：C1 37.4(code)/37.2(prose)；C2 每路 26.7-27.6、聚合 52.9/54.3；C4 每路 18.4-18.6、聚合 73.1/73.4；prefill 8K 2067、32K 2151、128K 2089（64.0s）；同批 8 条提示单发/4 并发/再单发逐字节一致；解码旁 33K 冷 prefill：36.96→20.00 tok/s、最长 token 间隔 0.111→0.219s。功能冒烟 7/7。MTP 对无草稿单流：code +56%、prose +20%；head 最低可用内存 ~12G（128K prefill 期间）。prefill 与 README 表（8K 1952/32K 1979/128K 1838）同口径大致相当。新配方 GLM-5.3-Flash-DGX-Sparks-1104@6c55c20d（TensorFold 1.1.9 Zig 引擎，须在 GB10 上 docker build）未做。<strong>2026-12-12 单机 TP1 实测（77.35 X10 · N1X 120G）<\/strong>：TensorFold 1.3.0 + EXL3 2.5bpw + DFlash2 4bit，KV fp8 页池、L2PF=1、ABSORB_MMA=1、PARALLEL=4、32K。sparkDash prose 协议（T=1·thinking on·top_k 20·400 tok）三次 <strong>42.9/44.3/45.3 tok/s<\/strong>、TTFT 230–239 ms；11.3K prefill <strong>1865 tok/s<\/strong>；prefill 满载 104 W。🔴<strong>决定性变量=引擎启动余量<\/strong>：启动时余量 1.7 GiB（宿主服务在跑）→ 25–30 tok/s、TTFT 345 ms、prefill 1235、76 W（静默降级约 35%，无警告）；先释放到 ≥2 GiB 再启动 → 41–45 tok/s、prefill 1865。DFlash2 接受率 64–77%（2.7–3.3 tok/round），两种状态都正常，非瓶颈；也非 N1X 功耗墙（140 W 为 SoC 总 TDP，<code>nvidia-smi -pl<\/code> 全 N/A）。",
     "items_html": []
    }
   ],
@@ -916,7 +921,8 @@ window.RZ_DATA.cards = {
    "<strong>① DRAFTER=mtp、PARALLEL=1<\/strong>：首启 364s（含算子编译，权重 ~90s）",
    "C1 greedy 关思考 512tok code 59.1/56.4/59.1、prose 45.9/43.6/44.0 tok/s（MTP 每轮 2.0-2.9 token）",
    "T=0.7 开思考 1024tok prose 44.3/48.1、code 49.2/51.0",
-   "TTFT 0.18-0.22s"
+   "TTFT 0.18-0.22s",
+   "2026-12-12 单机 TP1（N1X）：44.3 tok/s（42.9/44.3/45.3）、TTFT 236 ms、prefill 1865 tok/s；启动余量 <2 GiB 会静默降至 ~30 tok/s"
   ],
   "sections": [
    {

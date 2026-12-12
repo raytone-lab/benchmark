@@ -973,7 +973,7 @@ window.RZ_DATA.recipes = [
    "setup_html": "（单缆双轨 MTU 9000） · EXL3 4bpw + MTP",
    "detail_html": "greedy 关思考 512tok · code（三次 59.1/56.4/59.1；prose 44.5） · 窗 1M · 2026-11-28"
   },
-  "notes_html": [],
+  "notes_html": ["2026-12-12 · 单机 TP1（N1X）：44.3 tok/s、TTFT 236 ms、prefill 1865 tok/s；引擎启动余量 <2 GiB 会静默降至 ~30"],
   "date": "2026-11-28",
   "card": "glm-5.3-flash",
   "facts": [
@@ -996,6 +996,10 @@ window.RZ_DATA.recipes = [
    {
     "k": "内存占用",
     "v_html": "104.5G(SAGE)/164G(4bpw,双机)；起服后 head 可用余 ~13G"
+   },
+   {
+    "k": "单机 TP1 实测",
+    "v_html": "44.3 tok/s（42.9/44.3/45.3）· TTFT 236 ms · prefill 1865 tok/s · 2026-12-12"
    }
   ],
   "index": {
@@ -1019,6 +1023,22 @@ window.RZ_DATA.recipes = [
     "headline": {
      "value": 59.1,
      "text": "59.1",
+     "unit": "tok/s"
+    }
+   },
+   {
+    "id": "tp1-n1x",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "spark",
+    "engine": "tf",
+    "engine_label_html": "TensorFold 1.3.0 单机 TP1（N1X）",
+    "setup_html": "EXL3 2.5bpw + DFlash2 4bit · KV fp8 页池 · L2PF",
+    "detail_html": "prose T=1 · thinking on · top_k 20 · 400 tok（三次 42.9/44.3/45.3） · 32K · 2026-12-12",
+    "date": null,
+    "headline": {
+     "value": 44.3,
+     "text": "44.3",
      "unit": "tok/s"
     }
    }
