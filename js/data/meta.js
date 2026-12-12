@@ -11,6 +11,11 @@ window.RZ_DATA.meta = {
    "chip": "GB10",
    "unit": "Spark"
   },
+  "n1x": {
+   "label": "RTX Spark",
+   "chip": "N1X",
+   "unit": "Spark"
+  },
   "thor": {
    "label": "Jetson AGX Thor",
    "chip": "",

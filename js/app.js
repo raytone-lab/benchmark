@@ -165,11 +165,11 @@
       return '<span class="rz-model-logo' + (/\.(png|jpe?g)$/i.test(mark[1]) ? ' rz-model-logo--raster' : '') + (mark[1] === 'sophon.jpg' ? ' rz-model-logo--sophon' : '') + (mark[1] === 'ace-step.png' ? ' rz-model-logo--invert' : '') + '" title="' + esc(mark[2]) + '" aria-hidden="true"><img src="assets/model-logos/' + mark[1] + '" alt="" width="32" height="32" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async"></span>';
     }
 
-    function hwUnit(key) { return key === "thor" ? ((HW.thor && HW.thor.unit) || "AGX Thor") : ((HW.spark && HW.spark.unit) || "Spark"); }
-    function tagHW(s) { return s.hardware === "thor" ? "1× " + hwUnit("thor") : s.sparks + "× " + hwUnit("spark"); }
-    function hwName(s) {             // 「2 台 DGX Spark」「Jetson AGX Thor」
+    function hwUnit(key) { return key === "thor" ? ((HW.thor && HW.thor.unit) || "AGX Thor") : (((HW[key] && HW[key].unit)) || (HW.spark && HW.spark.unit) || "Spark"); }
+    function tagHW(s) { return s.hardware === "thor" ? "1× " + hwUnit("thor") : s.sparks + "× " + hwUnit(s.hardware); }
+    function hwName(s) {             // 「2 台 DGX Spark」「RTX Spark」「Jetson AGX Thor」
       if (s.hardware === "thor") return (HW.thor && HW.thor.label) || "Jetson AGX Thor";
-      var label = (HW.spark && HW.spark.label) || "DGX Spark";
+      var label = (HW[s.hardware] && HW[s.hardware].label) || (HW.spark && HW.spark.label) || "DGX Spark";
       return s.sparks > 1 ? s.sparks + " 台 " + label : label;
     }
     function hwKey(s) { return "m" + (s.hardware === "thor" ? 1 : s.sparks); }   // 机型不分列：按台数归组（单机/双机/三机）
