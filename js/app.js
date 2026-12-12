@@ -1061,7 +1061,9 @@
     function heroData() {             // 底部统计只计数一次；峰值由场景时间轴带动循环。
       if (REDUCE) return;
       var delay = 120;
-      $all(".rz-hero [data-rz-count]").forEach(function (n, i) { setTimeout(function () { countUp(n); }, delay + i * 35); });
+      var heroCounts = $all(".rz-hero [data-rz-count]");
+      if (heroCounts.length && D.meta && D.meta.stats && D.meta.stats.n != null) heroCounts[0].textContent = String(D.meta.stats.n);
+      heroCounts.forEach(function (n, i) { setTimeout(function () { countUp(n); }, delay + i * 35); });
     }
 
     function notesHover() {           // 一个共享底板跟随 1–4 条说明，重定向时从当前插值位置平滑接续。
