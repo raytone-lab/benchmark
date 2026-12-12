@@ -154,7 +154,7 @@ window.RZ_DATA.meta = {
  ],
  "stats": {
   "n": 54,
-  "recipes": 52,
+  "recipes": 53,
   "decode": 23,
   "latency": 31,
   "tasks": 10,

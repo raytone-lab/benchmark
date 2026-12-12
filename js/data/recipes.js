@@ -1007,7 +1007,7 @@ window.RZ_DATA.recipes = [
    "c4_html": "73.1(code)/73.4(prose)(无草稿聚合)(我方)",
    "c8_html": "",
    "prefill_html": "",
-   "ttft_html": ""
+   "ttft_html": "183–220ms"
   },
   "setups": [
    {
@@ -1025,9 +1025,71 @@ window.RZ_DATA.recipes = [
      "text": "59.1",
      "unit": "tok/s"
     }
+   }
+  ]
+ },
+ {
+  "id": "glm-5.3-flash-tp1",
+  "board": "decode",
+  "name": "GLM-5.3-Flash",
+  "variant": "TP1",
+  "sub": "320B-A18B EXL3-2.5bpw",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "tf",
+  "headline": {
+   "value": 44.3,
+   "text": "44.3",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 44.3,
+  "config": {
+   "engine_html": "TensorFold 1.3.0 单机 TP1（N1X）",
+   "setup_html": "EXL3 2.5bpw + DFlash2 4bit · KV fp8 页池 · L2PF",
+   "detail_html": "prose T=1 · thinking on · top_k 20 · 400 tok（三次 42.9/44.3/45.3） · 32K · 2026-12-12"
+  },
+  "notes_html": ["2026-12-12 · 单机 TP1（N1X）：44.3 tok/s、TTFT 236 ms、prefill 1865 tok/s；引擎启动余量 <2 GiB 会静默降至 ~30"],
+  "date": "2026-12-12",
+  "card": "glm-5.3-flash",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "320B-A18B EXL3-2.5bpw"
    },
    {
-    "id": "tp1-n1x",
+    "k": "量化",
+    "v_html": "EXL3 2.5bpw(96.8G,单机)"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "TensorFold 1.3.0 单机 TP1（N1X）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "32768窗"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "模型 98.99G；起服余量 ≥2.0G"
+   },
+   {
+    "k": "单机 TP1 实测",
+    "v_html": "44.3 tok/s（42.9/44.3/45.3）· TTFT 236 ms · prefill 1865 tok/s · 2026-12-12"
+   }
+  ],
+  "index": {
+   "c1_html": "44.3(我方TP1 prose)",
+   "c4_html": "",
+   "c8_html": "",
+   "prefill_html": "1865",
+   "ttft_html": "236ms"
+  },
+  "setups": [
+   {
+    "id": "main",
     "sparks": 1,
     "tp": 1,
     "hardware": "spark",
