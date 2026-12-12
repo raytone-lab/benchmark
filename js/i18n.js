@@ -143,6 +143,7 @@
 
   function translateUI(s) {
     if (!s || !CJK.test(s)) return s;
+    if (DICT.exact && DICT.exact[s] != null) return DICT.exact[s];
     if (UI[s] != null) return UI[s];
     for (var i = 0; i < PATTERNS.length; i++) {
       if (PATTERNS[i][0].test(s)) {
