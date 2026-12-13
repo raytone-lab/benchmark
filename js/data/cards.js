@@ -1547,7 +1547,7 @@ window.RZ_DATA.cards = {
   }
  ],
  "highlights_html": [
-  "480p(848×480) RM API 暖态 P50 <strong>5.2s</strong>（同条件 480² 2.5s / 1024² 12.7s，交替各 4 发）",
+  "480p(848×480) RM API 暖态 P50 <strong>5.16s</strong>（同条件 480² 2.5s / 1024² 12.7s，交替各 4 发）",
   "1024²（8 步 turbo）暖态 P50 12.7s；裸管线 12.15s；transformer torch.compile 后 <strong>9.3s</strong>",
   "1536×1024 19.1s；2048² 55.7s——2048² 时峰值 56.5 GiB，仍在 120G UMA 内",
   "KV cache 开关在 1024² 无可见差别；主要成本是文本编码（Qwen3-VL，17.5 GiB）与 8 步去噪",

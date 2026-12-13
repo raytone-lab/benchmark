@@ -3250,15 +3250,15 @@ window.RZ_DATA.recipes = [
  "tp": 1,
  "engine": "qwenimage",
  "headline": {
-  "value": 5.2,
-  "text": "5.2",
+  "value": 5.16,
+  "text": "5.16",
   "unit": "s"
  },
  "caption": "480p(848×480) 单张 · API 暖态",
- "sort_value": 5200.0,
+ "sort_value": 5160.0,
  "config": {
   "engine_html": "diffusers 0.43.0 + raytone/qwenimage（RM 引擎）",
-  "setup_html": " · bf16（30.26 GiB）· 权重自带 sample_sigmas 8 步 / true_cfg_scale 1.0 / KV cache 开 · 480p(848×480) P50 5.2s · 480² 2.5s · 1024² 12.7s · 1536×1024 19.1s · 2048² 55.7s · 2026-12-13",
+  "setup_html": " · bf16（30.26 GiB）· 权重自带 sample_sigmas 8 步 / true_cfg_scale 1.0 / KV cache 开 · 480p(848×480) P50 5.16s · 480² 2.5s · 1024² 12.7s · 1536×1024 19.1s · 2048² 55.7s · 2026-12-13",
   "detail_html": "许可：Qwen Research License（仅研究/评估，商用须另授权）"
  },
  "notes_html": [
@@ -3289,7 +3289,7 @@ window.RZ_DATA.recipes = [
   }
  ],
  "index": {
-  "c1_html": "5.2s(480p,848×480)；12.7s(1024²)；19.1s(1536×1024)；55.7s(2048²)；480² 2.5s；编译后裸跑 1024² 9.3s",
+  "c1_html": "5.16s(480p,848×480)；12.7s(1024²)；19.1s(1536×1024)；55.7s(2048²)；480² 2.5s；编译后裸跑 1024² 9.3s",
   "c4_html": "",
   "c8_html": "",
   "prefill_html": "",
@@ -3303,12 +3303,12 @@ window.RZ_DATA.recipes = [
    "hardware": "n1x",
    "engine": "qwenimage",
    "engine_label_html": "diffusers 0.43.0 + raytone/qwenimage",
-   "setup_html": " · bf16 · 8 步 turbo sigmas · KV cache on · 1024² 13.2s / 1536×1024 19.1s / 2048² 55.7s · 2026-12-13",
+   "setup_html": " · bf16 · 8 步 turbo sigmas · KV cache on · 480p(848×480) P50 5.16s · 1024² 12.7s / 1536×1024 19.1s / 2048² 55.7s · 2026-12-13",
    "detail_html": "",
    "date": null,
    "headline": {
-    "value": 13.2,
-    "text": "13.2",
+    "value": 5.16,
+    "text": "5.16",
     "unit": "s"
    }
   }
