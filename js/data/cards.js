@@ -1512,7 +1512,7 @@ window.RZ_DATA.cards = {
   },
   {
    "k": "量化",
-   "v_html": "bf16（33 文件，30.26 GiB）",
+   "v_html": "bf16（30.26 GiB）",
    "items_html": []
   },
   {
@@ -1542,12 +1542,13 @@ window.RZ_DATA.cards = {
   },
   {
    "k": "我方实测",
-   "v_html": "2026-12-13 1× RTX Spark N1X（77.35），bf16，权重自带 sample_sigmas（8 步）、true_cfg_scale 1.0、KV cache 开、固定 seed 20261213。RM 服务 API 暖态 1024²：14.64 / 12.84 / 13.21 / 13.18s（P50 13.2s）；1536×1024：19.69 / 18.55s；2048²：55.72s。裸管线（容器内直跑）1024² 暖态 12.15–12.23s，transformer torch.compile 后 9.27–9.35s（首图含编译约 40s）。加载 4s；峰值显存按 1024²/1536×1024/2048² 分别 36.9/40.1/56.5 GiB。KV cache 开/关在 1024² 上无差别（12.20 vs 12.15s）。",
+   "v_html": "2026-12-13 1× RTX Spark N1X（77.35），bf16，权重自带 sample_sigmas（8 步）、true_cfg_scale 1.0、KV cache 开、固定 seed 20261213。同条件分辨率对照（同 prompt/seed、8 步、暖态，交替各 4 发）：480p 848×480 P50 5.16s；480² 2.45s；1024² 12.67s。RM 服务 API 暖态：1024² 14.64 / 12.84 / 13.21 / 13.18s（P50 13.2s，见首轮口径）；1536×1024：19.69 / 18.55s；2048²：55.72s。裸管线（容器内直跑）1024² 暖态 12.15–12.23s，transformer torch.compile 后 9.27–9.35s（首图含编译约 40s）。加载 4s；峰值显存按 1024²/1536×1024/2048² 分别 36.9/40.1/56.5 GiB。KV cache 开/关在 1024² 上无差别（12.20 vs 12.15s）。",
    "items_html": []
   }
  ],
  "highlights_html": [
-  "1024²（8 步 turbo）RM API 暖态 P50 <strong>13.2s</strong>；裸管线 12.15s；transformer torch.compile 后 <strong>9.3s</strong>",
+  "480p(848×480) RM API 暖态 P50 <strong>5.2s</strong>（同条件 480² 2.5s / 1024² 12.7s，交替各 4 发）",
+  "1024²（8 步 turbo）暖态 P50 12.7s；裸管线 12.15s；transformer torch.compile 后 <strong>9.3s</strong>",
   "1536×1024 19.1s；2048² 55.7s——2048² 时峰值 56.5 GiB，仍在 120G UMA 内",
   "KV cache 开关在 1024² 无可见差别；主要成本是文本编码（Qwen3-VL，17.5 GiB）与 8 步去噪",
   "先 clone 掉 safetensors mmap 视图再 .to(cuda)：该平台上从文件映射页做 H2D 只有 ~5 MB/s，直接迁移会让加载耗时数分钟",
@@ -1560,7 +1561,7 @@ window.RZ_DATA.cards = {
   },
   {
    "title": "实测与优化",
-   "html": "分辨率-时延（暖态，单请求）：1024² 13.2s（API P50）/ 12.15s（裸管线）/ 9.3s（torch.compile）；1536×1024 19.1s；2048² 55.7s。优化项按收益排序：transformer torch.compile（约 −24%）、避免 mmap 视图直迁（把分钟级加载降回秒级）、保持 KV cache 默认开。未验证：fp8 文本编码器、其他采样表、LoRA（权重为 8 步蒸馏，官方未评估其他采样表）。"
+   "html": "分辨率-时延（暖态，单请求）。同条件矩阵（同 prompt/seed、8 步、交替各 4 发）：480p 848×480 <strong>5.16s</strong>；480² 2.45s；1024² 12.67s。其余档：1024² 13.2s（首轮 API P50）/ 12.15s（裸管线）/ 9.3s（torch.compile）；1536×1024 19.1s；2048² 55.7s。优化项按收益排序：transformer torch.compile（约 −24%）、避免 mmap 视图直迁（把分钟级加载降回秒级）、保持 KV cache 默认开。未验证：fp8 文本编码器、其他采样表、LoRA（权重为 8 步蒸馏，官方未评估其他采样表）。"
   },
   {
    "title": "口径与许可",

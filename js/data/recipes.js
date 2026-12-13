@@ -3250,19 +3250,19 @@ window.RZ_DATA.recipes = [
  "tp": 1,
  "engine": "qwenimage",
  "headline": {
-  "value": 13.2,
-  "text": "13.2",
+  "value": 5.2,
+  "text": "5.2",
   "unit": "s"
  },
- "caption": "1024² 单张 · API 暖态",
- "sort_value": 13200.0,
+ "caption": "480p(848×480) 单张 · API 暖态",
+ "sort_value": 5200.0,
  "config": {
   "engine_html": "diffusers 0.43.0 + raytone/qwenimage（RM 引擎）",
-  "setup_html": " · bf16（30.26 GiB）· 权重自带 sample_sigmas 8 步 / true_cfg_scale 1.0 / KV cache 开 · 1024² P50 13.2s · 1536×1024 19.1s · 2048² 55.7s · 2026-12-13",
+  "setup_html": " · bf16（30.26 GiB）· 权重自带 sample_sigmas 8 步 / true_cfg_scale 1.0 / KV cache 开 · 480p(848×480) P50 5.2s · 480² 2.5s · 1024² 12.7s · 1536×1024 19.1s · 2048² 55.7s · 2026-12-13",
   "detail_html": "许可：Qwen Research License（仅研究/评估，商用须另授权）"
  },
  "notes_html": [
-  "计时=RM 服务端单张生成（暖态，含文本编码与 VAE 解码）；裸管线 12.15s，transformer torch.compile 后 9.3s（首图含编译约 40s）。"
+  "计时=RM 服务端单张生成（暖态，含文本编码与 VAE 解码）；480p/480²/1024² 同条件（同 prompt/seed、8 步、KV cache 开）交替各 4 发：P50 5.16 / 2.45 / 12.67s；1024² 裸管线 12.15s，torch.compile 后 9.3s（首图含编译约 40s）。"
  ],
  "date": "2026-12-13",
  "card": "qwen-image-21-turbo",
@@ -3289,7 +3289,7 @@ window.RZ_DATA.recipes = [
   }
  ],
  "index": {
-  "c1_html": "13.2s(1024²,API暖态)；19.1s(1536×1024)；55.7s(2048²)；编译后裸跑 9.3s",
+  "c1_html": "5.2s(480p,848×480)；12.7s(1024²)；19.1s(1536×1024)；55.7s(2048²)；480² 2.5s；编译后裸跑 1024² 9.3s",
   "c4_html": "",
   "c8_html": "",
   "prefill_html": "",
