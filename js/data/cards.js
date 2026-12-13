@@ -1494,6 +1494,80 @@ window.RZ_DATA.cards = {
   "sections": [],
   "withheld": true
  },
+
+ "qwen-image-21-turbo": {
+ "slug": "qwen-image-21-turbo",
+ "title": "Qwen-Image 2.1 Turbo",
+ "measured": "2026-12-13",
+ "facts": [
+  {
+   "k": "类别",
+   "v_html": "图像",
+   "items_html": []
+  },
+  {
+   "k": "参数 / 架构",
+   "v_html": "≈16B（DiT ≈7.1B + Qwen3-VL 文本编码器 ≈8.7B + VAE ≈0.34B）",
+   "items_html": []
+  },
+  {
+   "k": "量化",
+   "v_html": "bf16（33 文件，30.26 GiB）",
+   "items_html": []
+  },
+  {
+   "k": "引擎",
+   "v_html": "diffusers 0.43.0 QwenImage21Pipeline + raytone/qwenimage 服务（RM qwenimage 引擎）",
+   "items_html": []
+  },
+  {
+   "k": "TP",
+   "v_html": "1",
+   "items_html": []
+  },
+  {
+   "k": "上下文",
+   "v_html": "—",
+   "items_html": []
+  },
+  {
+   "k": "内存占用",
+   "v_html": "峰值 36.9 GiB（1024²）/ 40.1 GiB（1536×1024）/ 56.5 GiB（2048²）",
+   "items_html": []
+  },
+  {
+   "k": "来源与许可",
+   "v_html": "ModelScope Qwen/Qwen-Image-2.1-Turbo（diffusers 格式）。<strong>Qwen Research License：仅研究/评估，商用须另行授权</strong>。",
+   "items_html": []
+  },
+  {
+   "k": "我方实测",
+   "v_html": "2026-12-13 1× RTX Spark N1X（77.35），bf16，权重自带 sample_sigmas（8 步）、true_cfg_scale 1.0、KV cache 开、固定 seed 20261213。RM 服务 API 暖态 1024²：14.64 / 12.84 / 13.21 / 13.18s（P50 13.2s）；1536×1024：19.69 / 18.55s；2048²：55.72s。裸管线（容器内直跑）1024² 暖态 12.15–12.23s，transformer torch.compile 后 9.27–9.35s（首图含编译约 40s）。加载 4s；峰值显存按 1024²/1536×1024/2048² 分别 36.9/40.1/56.5 GiB。KV cache 开/关在 1024² 上无差别（12.20 vs 12.15s）。",
+   "items_html": []
+  }
+ ],
+ "highlights_html": [
+  "1024²（8 步 turbo）RM API 暖态 P50 <strong>13.2s</strong>；裸管线 12.15s；transformer torch.compile 后 <strong>9.3s</strong>",
+  "1536×1024 19.1s；2048² 55.7s——2048² 时峰值 56.5 GiB，仍在 120G UMA 内",
+  "KV cache 开关在 1024² 无可见差别；主要成本是文本编码（Qwen3-VL，17.5 GiB）与 8 步去噪",
+  "先 clone 掉 safetensors mmap 视图再 .to(cuda)：该平台上从文件映射页做 H2D 只有 ~5 MB/s，直接迁移会让加载耗时数分钟",
+  "许可：Qwen Research License（研究/评估）；对外提供服务前须由 owner 决定商用授权"
+ ],
+ "sections": [
+  {
+   "title": "总览",
+   "html": "Qwen-Image-2.1-Turbo 是通义 Qwen-Image 的 8 步蒸馏版本（diffusers 格式，bf16，30.26 GiB）。本条目在 77.35 上用 RM 的 <code>qwenimage</code> 引擎（diffusers 0.43 管线 + 本地 raytone/qwenimage 服务）验证：<code>recipe apply</code> 后约 30s 就绪，<code>POST /v1/images/generations</code> 返回 b64 PNG。"
+  },
+  {
+   "title": "实测与优化",
+   "html": "分辨率-时延（暖态，单请求）：1024² 13.2s（API P50）/ 12.15s（裸管线）/ 9.3s（torch.compile）；1536×1024 19.1s；2048² 55.7s。优化项按收益排序：transformer torch.compile（约 −24%）、避免 mmap 视图直迁（把分钟级加载降回秒级）、保持 KV cache 默认开。未验证：fp8 文本编码器、其他采样表、LoRA（权重为 8 步蒸馏，官方未评估其他采样表）。"
+  },
+  {
+   "title": "口径与许可",
+   "html": "计时=服务端单张生成（含文本编码与 VAE 解码，不含 HTTP 与排队）；与 Mac MPS 的读数不可直接比（不同后端与内存体系）。权重的 ModelScope 快照按 model_index.json 的修订号固定；许可证为 Qwen Research License，仅限研究与评估，商用须另行授权。"
+  }
+ ]
+},
  "minimax-h3-image": {
   "slug": "minimax-h3-image",
   "title": "MiniMax-H3-Image",

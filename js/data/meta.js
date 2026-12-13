@@ -3,7 +3,7 @@ window.RZ_DATA = window.RZ_DATA || {};
 window.RZ_DATA.meta = {
  "schema": 1,
  "mode": "public",
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "meter_max": 210,
  "hardware": {
   "spark": {
@@ -159,10 +159,10 @@ window.RZ_DATA.meta = {
   }
  ],
  "stats": {
-  "n": 55,
-  "recipes": 54,
+  "n": 56,
+  "recipes": 55,
   "decode": 23,
-  "latency": 32,
+  "latency": 33,
   "tasks": 10,
   "fastest": {
    "id": "qwen4-35b-a3b",
