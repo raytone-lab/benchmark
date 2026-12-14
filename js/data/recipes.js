@@ -796,7 +796,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "DeepSeek-V4.1-Flash-1017",
   "variant": "",
-  "sub": "552B-A8B/16B-N196B EXL3-2.9bpw",
+  "sub": "552B-A8B/16B-N196B",
   "task": "llm",
   "hardware": "spark",
   "sparks": 2,
@@ -812,7 +812,7 @@ window.RZ_DATA.recipes = [
   "sort_value": 79.5,
   "config": {
    "engine_html": "TensorFold 双机 TP2",
-   "setup_html": " · EXL3-EAQv1 2.9bpw + DSpark",
+   "setup_html": " · EXL3-EAQv1 2.9bpw + DSpark（量化权重）",
    "detail_html": "贪心 · fresh 口径（短提示 60.4 / 45K 续写 55.7） · 窗 512K"
   },
   "notes_html": [],
@@ -821,11 +821,11 @@ window.RZ_DATA.recipes = [
   "facts": [
    {
     "k": "参数 / 架构",
-    "v_html": "552B-A8B/16B-N196B EXL3-2.9bpw"
+    "v_html": "552B-A8B/16B-N196B"
    },
    {
     "k": "量化",
-    "v_html": "EXL3-EAQv1 2.9bpw+Engram"
+    "v_html": "TP2：EXL3-EAQv1 2.9bpw+Engram；TP3：原生权重 MXFP8"
    },
    {
     "k": "推理引擎",
@@ -850,7 +850,7 @@ window.RZ_DATA.recipes = [
     "tp": 2,
     "engine": "tf",
     "engine_label_html": "TensorFold 双机 TP2",
-    "setup_html": " · EXL3-EAQv1 2.9bpw + DSpark",
+    "setup_html": " · EXL3-EAQv1 2.9bpw + DSpark（量化权重）",
     "headline": {
      "value": 79.5,
      "text": "79.5",
@@ -867,7 +867,7 @@ window.RZ_DATA.recipes = [
     "tp": 3,
     "engine": "sglang",
     "engine_label_html": "sglang 三机 TP3",
-    "setup_html": "（11-30，sglang dev-dsv41 + MiaAI 配方，MXFP8）",
+    "setup_html": " · 原生权重 MXFP8（MiaAI 配方 64b02dea / sglang dev-dsv41）",
     "headline": {
      "value": 61.1,
      "text": "61.1",

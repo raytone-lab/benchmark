@@ -495,7 +495,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "权重",
-    "v_html": "<code>Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw<\/code> 210.6GB+ Engram draft 分片 47/48 各 101.5GB/节点。",
+    "v_html": "<code>Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw<\/code> 210.6GB+ Engram draft 分片 47/48 各 101.5GB/节点（双机 TP2）。<strong>三机 TP3 配方（sglang dev-dsv41）为原生权重 MXFP8<\/strong>，非 EXL3。",
     "items_html": []
    },
    {
@@ -540,7 +540,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "参数 / 架构",
-    "v_html": "552B-A8B/16B-N196B EXL3-2.9bpw",
+    "v_html": "552B-A8B/16B-N196B",
     "items_html": []
    }
   ],
