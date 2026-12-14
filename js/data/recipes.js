@@ -796,7 +796,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "DeepSeek-V4.1-Flash-1017",
   "variant": "",
-  "sub": "552B-A8B/16B-N196B",
+  "sub": "552B-A8B/16B-N196B · 原生 MXFP8 / EXL3-2.9bpw",
   "task": "llm",
   "hardware": "spark",
   "sparks": 2,
