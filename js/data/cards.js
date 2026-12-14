@@ -483,9 +483,9 @@ window.RZ_DATA.cards = {
   ],
   "withheld": true
  },
- "deepseek-v4.1-flash-1017": {
-  "slug": "deepseek-v4.1-flash-1017",
-  "title": "DeepSeek-V4.1-Flash-1017 / ds41f",
+ "deepseek-v4.1-flash-1017-tp2": {
+  "slug": "deepseek-v4.1-flash-1017-tp2",
+  "title": "DeepSeek-V4.1-Flash-1017 / ds41f（TP2）",
   "measured": null,
   "facts": [
    {
@@ -495,7 +495,7 @@ window.RZ_DATA.cards = {
    },
    {
     "k": "权重",
-    "v_html": "<code>Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw<\/code> 210.6GB+ Engram draft 分片 47/48 各 101.5GB/节点（双机 TP2）。<strong>三机 TP3 配方（sglang dev-dsv41）为原生权重 MXFP8<\/strong>，非 EXL3。",
+    "v_html": "<code>Mia-AiLab/DeepSeek-V4.1-Flash-1017-EXL3-EAQ-v1-2.9-bpw<\/code> 210.6GB+ Engram draft 分片 47/48 各 101.5GB/节点（双机 TP2）。",
     "items_html": []
    },
    {
@@ -571,6 +571,103 @@ window.RZ_DATA.cards = {
    }
   ],
   "withheld": true
+ },
+
+ "deepseek-v4.1-flash-1017-tp3": {
+ "slug": "deepseek-v4.1-flash-1017-tp3",
+ "title": "DeepSeek-V4.1-Flash-1017 / ds41f（TP3）",
+ "measured": "2026-11-30",
+ "facts": [
+  {
+   "k": "类别",
+   "v_html": "文本",
+   "items_html": []
+  },
+  {
+   "k": "参数 / 架构",
+   "v_html": "552B-A8B/16B-N196B",
+   "items_html": []
+  },
+  {
+   "k": "权重",
+   "v_html": "官方原生权重 MXFP8（未另行量化）；装载 head 读 392GB、每 worker 169GB",
+   "items_html": []
+  },
+  {
+   "k": "引擎",
+   "v_html": "sglang dev-dsv41（MiaAI 配方 64b02dea）；64 heads / 8 o_groups 不被 3 整除，配方以 <code>DSV41_TP_PAD=1</code> 补到 96/12",
+   "items_html": []
+  },
+  {
+   "k": "拓扑 / TP",
+   "v_html": "3×GB10 TP3，QSFP 三机环（b→c→d→b）；NCCL 每机不同精确 HCA 列表；探针 allreduce busbw 12.0–12.4 GB/s",
+   "items_html": []
+  },
+  {
+   "k": "上下文",
+   "v_html": "ctx 262144；KV 池 <code>max_total_num_tokens=1,661,184</code>；CUDA 图 bs1-4；并发上限 4",
+   "items_html": []
+  },
+  {
+   "k": "启动",
+   "v_html": "冷启 87 分钟（rank0 单线程读 392GB 约 77 分钟）；12-04 上 fast-load 后 80 min → 9 分 06 秒（KV 池降至 854,016）；ready 后 head 余 4.67GB",
+   "items_html": []
+  },
+  {
+   "k": "我方实测",
+   "v_html": "2026-11-30 三机 b/c/d，负载从 c 打（steady decode 口径）：prose c1 44.8（TTFT 220/226ms）、prose c4 聚合 87.3（21.8/流）、code c1 61.0、code c4 聚合 119.9。prefill 冷 nonce：28.4K 1839–1858 / 113K 1378–1684 / 170K 1517–1588 tok/s；196K 档后 head health 200 存活。",
+   "items_html": []
+  },
+  {
+   "k": "对位",
+   "v_html": "MiaAI 同配方 README：prose c1 51.0（新栈）/37.9（旧栈）、c4 85.4/78.6、prefill ~2000——我方全落参考带内，c4 略超。TP3 的价值是 262K–1M 上下文容量，不是单流速度（TP2 EXL3 单流 79.5）。",
+   "items_html": []
+  }
+ ],
+ "highlights_html": [
+  "code 单流 <strong>61.0</strong> / prose c1 <strong>44.8</strong>；code c4 聚合 <strong>119.9</strong>、prose c4 87.3",
+  "prefill 1.4–1.9k tok/s（28.4K–170K 冷 nonce）；ctx 262144、并发 4、KV 池 1.66M",
+  "原生 MXFP8 权重，未另行量化",
+  "价值在上下文容量（262K–1M），单流速度低于 TP2（79.5）",
+  "fast-load 落地后冷启 87 min → 9 min（12-04）"
+ ],
+ "sections": [
+  {
+   "h_html": "总览",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "html": "三机 TP3 跑官方<strong>原生 MXFP8 权重</strong>（sglang dev-dsv41 + MiaAI 配方 64b02dea），与 TP2 的 EXL3-2.9bpw 量化权重是两条不同配方。64 heads / 8 o_groups 不被 3 整除，配方以 <code>DSV41_TP_PAD=1</code> 虚拟头补到 96/12。",
+       "items": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "h_html": "装载与实测",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "ul",
+     "items": [
+      {
+       "html": "11-30 冷启 87 分钟：rank0 单线程读 392GB 约 77 分钟，worker 各读 169GB 后空等；draft 131s + KV/图捕获约 85s。12-04 开 fast-load 后降到 9 分 06 秒（KV 池 1,661,184 → 854,016）。",
+       "items": []
+      },
+      {
+       "html": "计时=steady decode（completion_tokens-1 / 末块-首 token），负载从 worker c 打到 head；跨 harness 数字不可直接比。",
+       "items": []
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "withheld": true
  },
  "embeddinggemma-2": {
   "slug": "embeddinggemma-2",

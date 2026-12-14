@@ -792,11 +792,11 @@ window.RZ_DATA.recipes = [
   ]
  },
  {
-  "id": "deepseek-v4.1-flash-1017",
+  "id": "deepseek-v4.1-flash-1017-tp2",
   "board": "decode",
   "name": "DeepSeek-V4.1-Flash-1017",
-  "variant": "",
-  "sub": "552B-A8B/16B-N196B · 原生 MXFP8 / EXL3-2.9bpw",
+  "variant": "TP2 · EXL3-2.9bpw",
+  "sub": "552B-A8B/16B-N196B · EXL3-EAQv1 2.9bpw",
   "task": "llm",
   "hardware": "spark",
   "sparks": 2,
@@ -817,7 +817,7 @@ window.RZ_DATA.recipes = [
   },
   "notes_html": [],
   "date": "2026-11-30",
-  "card": "deepseek-v4.1-flash-1017",
+  "card": "deepseek-v4.1-flash-1017-tp2",
   "facts": [
    {
     "k": "参数 / 架构",
@@ -825,7 +825,7 @@ window.RZ_DATA.recipes = [
    },
    {
     "k": "量化",
-    "v_html": "TP2：EXL3-EAQv1 2.9bpw+Engram；TP3：原生权重 MXFP8"
+    "v_html": "EXL3-EAQv1 2.9bpw + Engram（Mia-AiLab）"
    },
    {
     "k": "推理引擎",
@@ -860,14 +860,69 @@ window.RZ_DATA.recipes = [
     "detail_html": "贪心 · fresh 口径（短提示 60.4 / 45K 续写 55.7） · 窗 512K",
     "date": null,
     "hardware": "spark"
+   }
+  ]
+ },
+ {
+  "id": "deepseek-v4.1-flash-1017-tp3",
+  "board": "decode",
+  "name": "DeepSeek-V4.1-Flash-1017",
+  "variant": "TP3 · 原生 MXFP8",
+  "sub": "552B-A8B/16B-N196B · 原生 MXFP8",
+  "task": "llm",
+  "hardware": "spark",
+  "sparks": 3,
+  "tp": 3,
+  "engine": "sglang",
+  "headline": {
+   "value": 61.1,
+   "text": "61.1",
+   "unit": "tok/s",
+   "caption": "code 单流（prose 44.8）"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 61.1,
+  "config": {
+   "engine_html": "sglang 三机 TP3",
+   "setup_html": " · 原生权重 MXFP8（MiaAI 配方 64b02dea / dev-dsv41）",
+   "detail_html": "code c1 61.0 / prose c1 44.8 · code c4 聚合 119.9 / prose c4 87.3 · prefill 1.4–1.9k tok/s · ctx 262144 · 并发上限 4"
+  },
+  "notes_html": [],
+  "date": "2026-11-30",
+  "card": "deepseek-v4.1-flash-1017-tp3",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "552B-A8B/16B-N196B"
    },
+   {
+    "k": "量化",
+    "v_html": "原生权重 MXFP8（官方发布件，未量化）"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "sglang dev-dsv41（MiaAI 配方 64b02dea）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "262144 窗 / KV 1,661,184 tok"
+   }
+  ],
+  "index": {
+   "c1_html": "61.0(code) / 44.8(prose)",
+   "c4_html": "119.9(code) / 87.3(prose)",
+   "c8_html": "",
+   "prefill_html": "1.4–1.9k tok/s",
+   "ttft_html": "220–226ms(prose c1)"
+  },
+  "setups": [
    {
     "id": "tp3",
     "sparks": 3,
     "tp": 3,
     "engine": "sglang",
     "engine_label_html": "sglang 三机 TP3",
-    "setup_html": " · 原生权重 MXFP8（MiaAI 配方 64b02dea / sglang dev-dsv41）",
+    "setup_html": " · 原生权重 MXFP8（MiaAI 配方 64b02dea / dev-dsv41）",
     "headline": {
      "value": 61.1,
      "text": "61.1",
