@@ -3977,7 +3977,7 @@ window.RZ_DATA.recipes = [
   "board": "decode",
   "name": "NemoChonk-Nano-95B-A7B",
   "variant": "单机 · vLLM E32",
-  "sub": "95B-A7B MoE · MXFP4 + E32 INT4-g32",
+  "sub": "95B-A7B MoE · MXFP4",
   "task": "llm",
   "hardware": "n1x",
   "sparks": 1,
