@@ -669,6 +669,120 @@ window.RZ_DATA.cards = {
  ],
  "withheld": true
  },
+ "deepseek-v4.1-flash-1017-youngai": {
+  "slug": "deepseek-v4.1-flash-1017-youngai",
+  "title": "DeepSeek-V4.1-Flash-1017 / ds41f（单机 · YoungAi vq8sh14）",
+  "measured": "2026-12-16",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "文本",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "552B-A8B/16B-N196B",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "YoungAi vq8sh14 GGUF 113.6GB（40 分片拼装，sha256 校验）+ Engram 2×55.3GB + zchain / vision",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "YoungAi ds4-server（CUDA 后端，OpenAI 兼容 /v1/chat/completions）",
+    "items_html": []
+   },
+   {
+    "k": "拓扑 / TP",
+    "v_html": "1× RTX Spark N1X（120 GiB UMA）· TP1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "524,288（GGUF 元数据补丁 deepseek4.context_length：1,048,576 → 524,288；服务 /v1/models 自报 524288）；实测最长 prefill 31,033 tok",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "全驻留：设备副本 105.76 GiB + 主机映射 0 GiB（DS4_AVAIL_FLOOR_GB=4 + pinned staging 补丁）；MemAvailable 起服 4415 MB",
+    "items_html": []
+   },
+   {
+    "k": "加载",
+    "v_html": "293 s（512K 全驻留）；pinned staging 补丁 + floor=4 全量拷贝 105.76 GiB",
+    "items_html": []
+   },
+   {
+    "k": "我方实测",
+    "v_html": "2026-12-16 单机 N1X，greedy，全驻留 + DSpark 默认开：单流 decode 最优 <strong>60.4 tok/s</strong>（数学 200 tok，草稿接受 164/176）；q-math1 47.2（210/272）；q-code1 49.6（220/266）；q-code2 49.5（181/222）；q-reason 35.0（33/57）；短答 19.8（14/24）；暖 TTFT 0.25–0.39 s；加载 293 s。C4/C8 未测。",
+    "items_html": []
+   },
+   {
+    "k": "质量（5 题 greedy 全对）",
+    "v_html": "水池 7.5 小时（过程正确）、Fibonacci 迭代、is_palindrome + 3 用例、2026 年每用户消费 SQL（SARGABLE 写法）、TCP 三次握手。",
+    "items_html": []
+   },
+   {
+    "k": "对位",
+    "v_html": "上游 README 同机自报：decode 48.2 tok/s、prefill 1040–1070 tok/s（full resident、temp=0）。本次全驻留后最优 60.4（≈1.25×）、code/math 47.2–60.4 —— 已复现并超过；旧值 28.5 的根因是 12GB 内存地板致 4.76 GiB 权重走主机映射（DSpark 验证 190ms→62ms）。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "单流 decode 最优 <strong>60.4 tok/s</strong>（数学 200 tok）；code/math 47.2–60.4、q-reason 35.0、短答 19.8",
+   "暖 TTFT 0.25–0.39 s；prefill 31K → 665 tok/s（旧映射配置实测）",
+   "512K 上下文（524,288，GGUF 元数据补丁；原 1M）",
+   "全驻留：设备副本 105.76 GiB + 主机映射 0 GiB；加载 293 s；地板=4GB（DS4_AVAIL_FLOOR_GB=4）",
+   "上游 README 同机报 48.2 tok/s —— 已复现并超过（最优 60.4）"
+  ],
+  "sections": [
+   {
+    "h_html": "总览",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "html": "单机 RTX Spark N1X 用 YoungAi 的 <strong>vq8sh14 GGUF</strong>（113.6 GB）+ Engram 表（110.6 GB）跑 DeepSeek-V4.1-Flash-1017，引擎 = YoungAi <code>ds4-server</code>（CUDA，OpenAI 兼容 API，上下文 512K）。",
+        "items": []
+       },
+       {
+        "html": "与 TP2（EXL3-2.9bpw 双机）/ TP3（原生 MXFP8 三机）是三条不同配方：本条目是<strong>单机低比特</strong>线。",
+        "items": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "h_html": "实测",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "ul",
+      "items": [
+       {
+        "html": "计时=服务端 <code>/metrics</code> 自报 decode_tok_s；greedy；与其他引擎的 C1 不直接等价。",
+        "items": []
+       },
+       {
+        "html": "全驻留（DS4_AVAIL_FLOOR_GB=4 + pinned staging 补丁）：加载 293 s，设备副本 105.76 GiB / 主机映射 0 GiB；旧 12GB 地板版加载 13687 s 且 4.76 GiB 走主机映射，DSpark 验证 190 ms/轮 → 62 ms/轮。",
+        "items": []
+       },
+       {
+        "html": "草稿接受率随提示波动 55%–93%；短答 19.8 tok/s、q-reason 35.0、code/math 47.2–60.4、最优单发 60.4；512K ctx 与 1M 速度相同。",
+        "items": []
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "withheld": true
+ },
  "embeddinggemma-2": {
   "slug": "embeddinggemma-2",
   "title": "EmbeddingGemma-2",
@@ -4030,6 +4144,206 @@ window.RZ_DATA.cards = {
      {
       "t": "p",
       "html": "Q4_K_XL 质量未与 BF16 或医学基准对照；图像验证是合成色块，不是临床影像。MedGemma 定位研究/辅助，不用于诊断。32K 是 4 槽总量，单请求 >8K 需改 parallel=1 或提高总 ctx。"
+     }
+    ]
+   }
+  ],
+  "withheld": false
+ },
+ "nemochonk-nano-95b-a7b": {
+  "slug": "nemochonk-nano-95b-a7b",
+  "title": "Mistral 5 Nano · NemoChonk 95B-A7B（单机 N1X）",
+  "measured": "2026-12-19",
+  "facts": [
+   {
+    "k": "类别",
+    "v_html": "llm / vision",
+    "items_html": []
+   },
+   {
+    "k": "参数 / 架构",
+    "v_html": "95.2B 总参 / 6.7B 激活（MoE：72 sublayer = 32 GDP linear-attn + 8 sparse-MQA + 28 MoE(512 routed, top-10 + shared)）",
+    "items_html": []
+   },
+   {
+    "k": "量化",
+    "v_html": "原生 MXFP4 59G（4 shards，63.3GB）+ E32 在线 INT4-g32（GDP/FFN/shared/MTP/lm_head）+ SparseMQA/latent MXFP8",
+    "items_html": []
+   },
+   {
+    "k": "引擎",
+    "v_html": "vLLM（vllm-omni nightly f6e0087 + mistral fork 16916ca8 + tonyd2wild patches）",
+    "items_html": []
+   },
+   {
+    "k": "TP",
+    "v_html": "1",
+    "items_html": []
+   },
+   {
+    "k": "上下文",
+    "v_html": "1,048,576（1M；/v1/models 自报 max_model_len）",
+    "items_html": []
+   },
+   {
+    "k": "内存占用",
+    "v_html": "GMU 0.75（预算 90.16 GiB）；起服后 MemAvailable ≈18 GiB",
+    "items_html": []
+   },
+   {
+    "k": "来源与关系",
+    "v_html": "mistralai/NemoChonk-Nano-95B-A7B-Preview（10 文件 59.0 GiB，sha256 对配方 weights.sha256 全一致）；tonyd2wild/Mistral5-NemoChonk-Nano-DGX-Spark 配方，VARIANT=E32 最高 C1。",
+    "items_html": []
+   }
+  ],
+  "highlights_html": [
+   "单流贪心 80.5 tok/s（英文代码 512 tok 稳态解码；默认采样中文 41–49）",
+   "并发聚合 c4 153 / c8 192 / c16 256 tok/s（与作者曲线一致）",
+   "compass v20.22 score100 96.68（11 模型第 1；主池 96.31）",
+   "1M 上下文 · MTP3（acceptance ~45%）· max_num_seqs 24",
+   "77.35 RTX Spark N1X / 120G"
+  ],
+  "sections": [
+   {
+    "h_html": "实测",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "用例",
+       "输出",
+       "吞吐",
+       "口径"
+      ],
+      "rows": [
+       [
+        "单流 贪心（512 tok 英文代码）",
+        "512 tok",
+        "80.5 tok/s",
+        "temperature 0；稳态解码不含 TTFT（墙钟 76.4）；3 次 83.1/78.4/80.0"
+       ],
+       [
+        "单流 贪心（1024 tok 英文代码）",
+        "1024 tok",
+        "76.3 tok/s",
+        "temperature 0；墙钟 74.3"
+       ],
+       [
+        "单流 贪心（512 tok 英文散文）",
+        "512 tok",
+        "65.3 tok/s",
+        "temperature 0；60.7/69.9"
+       ],
+       [
+        "单流 默认采样（512 tok 中文散文）",
+        "512 tok",
+        "43.2 tok/s",
+        "无 temperature；41.3/45.2（早先 64.3 为默认口径另一 prompt，复测 41–49）"
+       ],
+       [
+        "并发 4",
+        "2048 tok",
+        "153.0 agg",
+        "512 tok/req，墙钟 13.4s"
+       ],
+       [
+        "并发 8",
+        "4096 tok",
+        "192.3 agg",
+        "墙钟 21.3s"
+       ],
+       [
+        "并发 16",
+        "8192 tok",
+        "256.4 agg",
+        "墙钟 31.9s；MTP acceptance ~42–45%"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "html": "冒烟：chat 正常（reasoning 字段 <code>message.reasoning</code>）；tools 返回 tool_calls + finish_reason=tool_calls；streaming + include_usage 正常；thinking 无 off 档，<code>reasoning_effort</code> 可选 low/high/max（默认 high）。"
+     }
+    ]
+   },
+   {
+    "h_html": "配置",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "code",
+      "text": "NEMO_HOME=~/nemochonk MODEL_DIR=~/models/NemoChonk-Nano-95B-A7B-Preview PORT=18010 MAXSEQS=24 ./scripts/start.sh\nVARIANT=E32 · vLLM: --tokenizer-mode mistral --config-format mistral --load-format mistral --reasoning-parser mistral --tool-call-parser mistral --enable-auto-tool-choice --max-model-len 1048576 --max-num-seqs 24 --max-num-batched-tokens 8192 --gpu-memory-utilization 0.75 --speculative-config '{\"method\":\"mtp\",\"num_speculative_tokens\":3}'"
+     }
+    ]
+   },
+   {
+    "h_html": "质量 · compass v20.22",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "table",
+      "head": [
+       "层",
+       "得分",
+       "明细"
+      ],
+      "rows": [
+       [
+        "主池 score100_55",
+        "96.31",
+        "main 37/38；thin 0 / transport 0"
+       ],
+       [
+        "agent",
+        "0.810",
+        "T8 6/7 题（17/21 格）"
+       ],
+       [
+        "code",
+        "1.000",
+        "T1–T4 21/21"
+       ],
+       [
+        "long",
+        "1.000",
+        "T9 5/5"
+       ],
+       [
+        "reason",
+        "1.000",
+        "T7 5/5"
+       ],
+       [
+        "rt",
+        "0.978",
+        "44/45"
+       ],
+       [
+        "覆盖层 S_lh",
+        "1.000",
+        "T-L1/T-L2 各 1 个有效 rep"
+       ],
+       [
+        "合成 score100_v2022",
+        "96.68",
+        "11 模型第 1（90/10）"
+       ]
+      ]
+     },
+     {
+      "t": "p",
+      "html": "口径：8 并发、超时 900/600/900、恒思考单臂（无 off）、reasoning 字段；RT 4 个 transport 格（NFS/14 ×3、NFS/13 rep3）以 2 workers + 900s read timeout 补测 12/12 通过；引擎空 assistant 消息修复后重跑。"
+     }
+    ]
+   },
+   {
+    "h_html": "口径与边界",
+    "level": 2,
+    "blocks": [
+     {
+      "t": "p",
+      "html": "作者自报 E32 C1 71.5 tok/s（temp 0）；我方贪心（temp 0）英文代码 512-token 单流稳态解码 <b>80.5 tok/s</b>（墙钟 76.4），已超作者口径；默认采样 + 中文散文只有 41–49（MTP 平均接受 1.3–1.6 vs 贪心代码 2.5–2.7），说明 C1 强依赖采样与内容。并发曲线与作者公开数据一致（作者 c8 168 / c16 220）。KV cache 使用率 c16 仅 7.9%，不是容量瓶颈。质量：compass v20.22 score100 96.68（11 模型第 1）。"
      }
     ]
    }

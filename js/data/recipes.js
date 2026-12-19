@@ -552,15 +552,15 @@ window.RZ_DATA.recipes = [
    },
    {
     "k": "内存占用",
-    "v_html": "48.2G@262K 单会话(实测)；A轨 TF MLX4+草稿峰≈29-35G；vLLM=22G权重(gmu.5)"
+    "v_html": "48.2G@262K 单会话(实测,TF)；A轨 TF MLX4+草稿峰≈29-35G；vLLM=22G权重(gmu.5)；68 实测 vLLM coder 262K(gmu0.6)：权重22.35G+KV 44.44G(1.23M tok)+graph2.71G → 宿主 used 106.8 GiB/120.2 GiB, avail 13.5 GiB"
    }
   ],
   "index": {
    "c1_html": "92.31(复测)/84.65(基线)",
    "c4_html": "—",
    "c8_html": "",
-   "prefill_html": "",
-   "ttft_html": ""
+   "prefill_html": "2323",
+   "ttft_html": "0.25–0.33s(128tok,vLLM)；3.29s(8K 冷)"
   },
   "setups": [
    {
@@ -932,6 +932,87 @@ window.RZ_DATA.recipes = [
     "detail_html": "prose c1 44.8 / prose c4 聚合 87.3 / code c4 聚合 119.9 · prefill 1.4–1.9k tok/s · ctx 262144 · 并发上限 4",
     "date": "2026-11-30",
     "hardware": "spark"
+   }
+  ]
+ },
+ {
+  "id": "deepseek-v4.1-flash-1017-youngai",
+  "board": "decode",
+  "name": "DeepSeek-V4.1-Flash-1017",
+  "variant": "单机 · YoungAi vq8sh14",
+  "sub": "552B-A8B/16B-N196B · YoungAi vq8sh14 GGUF",
+  "task": "llm",
+  "hardware": "n1x",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "ds4",
+  "headline": {
+   "value": 60.4,
+   "text": "60.4",
+   "unit": "tok/s",
+   "caption": "数学 200 tok 单流"
+  },
+  "caption": "单流解码 · 最优口径",
+  "sort_value": 60.4,
+  "config": {
+   "engine_html": "YoungAi ds4-server 单机（N1X）",
+   "setup_html": " · YoungAi vq8sh14 GGUF 113.6G + Engram 110.6G",
+   "detail_html": "greedy · 全驻留 105.76G/0 映射（DS4_AVAIL_FLOOR_GB=4 + pinned 补丁）· 数学 200 tok 60.4（草稿接受 164/176） · q-math1 47.2 / q-code1 49.6 / q-code2 49.5 / q-reason 35.0 / short 19.8 · ctx 512K（GGUF 元数据补丁）· 加载 293s · 2026-12-16"
+  },
+  "notes_html": [
+   "2026-12-16 · 单机 RTX Spark N1X · 全驻留 105.76G / 0 映射（DS4_AVAIL_FLOOR_GB=4）· 数学 200 tok 60.4 tok/s（接受 164/176）· code/math 47.2–60.4 · q-reason 35.0 · short 19.8 · ctx 512K（原 1M）· 加载 293s"
+  ],
+  "date": "2026-12-16",
+  "card": "deepseek-v4.1-flash-1017-youngai",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "552B-A8B/16B-N196B"
+   },
+   {
+    "k": "量化",
+    "v_html": "YoungAi vq8sh14 GGUF 113.6G + Engram 110.6G + zchain/vision"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "YoungAi ds4-server（CUDA）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "524288（GGUF 元数据补丁 deepseek4.context_length；原 1048576）"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "全驻留：设备副本 105.76G + 主机映射 0；MemAvailable 起服 ~4.4G"
+   },
+   {
+    "k": "单机实测",
+    "v_html": "60.4 tok/s（最优，数学 200 tok）· code/math 47.2–60.4 · q-reason 35.0 · short 19.8 · prefill 665 tok/s · 2026-12-16"
+   }
+  ],
+  "index": {
+   "c1_html": "60.4(最优) / 19.8–49.6(典型)",
+   "c4_html": "",
+   "c8_html": "",
+   "prefill_html": "665(31K)",
+   "ttft_html": "0.25–0.39s(暖)"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "n1x",
+    "engine": "ds4",
+    "engine_label_html": "YoungAi ds4-server 单机（N1X）",
+    "setup_html": " · YoungAi vq8sh14 GGUF 113.6G + Engram 110.6G",
+    "detail_html": "greedy · 全驻留 105.76G/0 映射（DS4_AVAIL_FLOOR_GB=4 + pinned 补丁）· 数学 200 tok 60.4（草稿接受 164/176） · q-math1 47.2 / q-code1 49.6 / q-code2 49.5 / q-reason 35.0 / short 19.8 · ctx 512K（GGUF 元数据补丁）· 加载 293s · 2026-12-16",
+    "date": null,
+    "headline": {
+     "value": 60.4,
+     "text": "60.4",
+     "unit": "tok/s"
+    }
    }
   ]
  },
@@ -3886,6 +3967,91 @@ window.RZ_DATA.recipes = [
     "headline": {
      "value": 60.1,
      "text": "60.1",
+     "unit": "tok/s"
+    }
+   }
+  ]
+ },
+ {
+  "id": "nemochonk-nano-95b-a7b",
+  "board": "decode",
+  "name": "NemoChonk-Nano-95B-A7B",
+  "variant": "单机 · vLLM E32",
+  "sub": "95B-A7B MoE · MXFP4 + E32 INT4-g32",
+  "task": "llm",
+  "hardware": "n1x",
+  "sparks": 1,
+  "tp": 1,
+  "engine": "vllm",
+  "headline": {
+   "value": 80.5,
+   "text": "80.5",
+   "unit": "tok/s"
+  },
+  "caption": "单流解码 · 最优口径（贪心）",
+  "sort_value": 80.5,
+  "config": {
+   "engine_html": "vLLM（vllm-omni nightly f6e0087 + mistral fork）",
+   "setup_html": " · 原生 MXFP4 59G + E32 在线 INT4-g32 · 1M ctx · MTP3",
+   "detail_html": "77.35 RTX Spark N1X · 贪心单流 80.5 tok/s（512 tok 英文代码 prompt，稳态解码不含 TTFT；墙钟 76.4）· 默认采样中文散文 41–49 / 英文散文 53–65 · 并发聚合 c4 153 / c8 192 / c16 256 · 1M ctx · MTP3 · compass v20.22 score100 96.68（11 模型第 1）· 2026-12-19"
+  },
+  "notes_html": [
+   "2026-12-19 · 单机 RTX Spark N1X 77.35 · vLLM E32 MTP3 · 1M ctx · max_num_seqs 24 · 单流贪心 80.5 tok/s（英文代码 512 tok 稳态解码）· 默认采样中文散文 41–49 / 英文散文 53–65 · 并发聚合 c8 192 / c16 256 · think 无 off 档（reasoning_effort low/high/max）",
+   "2026-12-19 · compass v20.22：score100 96.68（11 模型第 1）；主池 96.31（agent 0.810 / code 1.000 / long 1.000 / reason 1.000 / rt 0.978）；覆盖层 S_lh 1.000；compass 并发 c1 63.5→c24 285.6 tok/s"
+  ],
+  "date": "2026-12-19",
+  "card": "nemochonk-nano-95b-a7b",
+  "facts": [
+   {
+    "k": "参数 / 架构",
+    "v_html": "95.2B-A6.7B MoE（512 routed top-10 + shared；GDP + sparse-MQA）"
+   },
+   {
+    "k": "量化",
+    "v_html": "原生 MXFP4 59G（4 shards）+ E32 在线 INT4-g32（GDP/FFN/shared/MTP/lm_head）+ SparseMQA/latent MXFP8"
+   },
+   {
+    "k": "推理引擎",
+    "v_html": "vLLM（vllm-omni nightly f6e0087 + mistral fork 16916ca8 + patches）"
+   },
+   {
+    "k": "上下文",
+    "v_html": "1,048,576（1M）"
+   },
+   {
+    "k": "内存占用",
+    "v_html": "GMU 0.75（90.16 GiB 预算）；起服后 MemAvailable ≈18 GiB"
+   },
+   {
+    "k": "单机实测",
+    "v_html": "单流贪心 80.5 tok/s（英文代码 prompt，512 tok 稳态解码；1024 tok 76.3；墙钟 76.4）；默认采样中文散文 41–49 / 英文散文 53–65；并发聚合 c4 153 / c8 192 / c16 256 tok/s；MTP 贪心接受 2.5–2.7、采样中文 1.3–1.6；2026-12-19"
+   },
+   {
+    "k": "质量 · compass v20.22",
+    "v_html": "score100 96.68（11 模型第 1）；主池 96.31（agent 0.810 / code 1.000 / long 1.000 / reason 1.000 / rt 0.978）；覆盖层 S_lh 1.000 · 2026-12-19"
+   }
+  ],
+  "index": {
+   "c1_html": "80.5（我方贪心 英文代码 512 tok；默认采样中文 64.3 口径）",
+   "c4_html": "153.0 agg（我方）",
+   "c8_html": "192.3 agg（我方）· c16 256.4",
+   "prefill_html": "3,208/3,341（作者自报 8.2K/32.7K）",
+   "ttft_html": "0.36s（作者自报）"
+  },
+  "setups": [
+   {
+    "id": "main",
+    "sparks": 1,
+    "tp": 1,
+    "hardware": "n1x",
+    "engine": "vllm",
+    "engine_label_html": "vLLM（vllm-omni nightly f6e0087 + mistral fork）",
+    "setup_html": " · 原生 MXFP4 59G + E32 在线 INT4-g32 · 1M ctx · MTP3",
+    "detail_html": "VARIANT=E32 · MTP=3 · max_num_seqs=24 · max_model_len=1048576 · gm=0.75 · 贪心单流 80.5 tok/s（512 tok 英文代码；稳态解码）· 2026-12-19",
+    "date": null,
+    "headline": {
+     "value": 80.5,
+     "text": "80.5",
      "unit": "tok/s"
     }
    }
