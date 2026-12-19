@@ -276,7 +276,7 @@ window.RZ_I18N_EN = {
   "首次启动 DiT Triton 编译约 13 分钟；Triton 3.8（建议 3.9+）、causal_conv1d 未装": "First start spends about 13 min compiling the DiT; Triton 3.8 (3.9+ recommended), causal_conv1d not installed",
   "与 ACE-Step 1.5 的关系": "Relation to ACE-Step 1.5",
   "实测条件": "Test conditions",
-  "56 组运行配置，覆盖 RTX Spark、DGX Spark 与 Jetson AGX Thor。": "56 runtime configurations across RTX Spark, DGX Spark, and Jetson AGX Thor.",
+  "58 组运行配置，覆盖 RTX Spark、DGX Spark 与 Jetson AGX Thor。": "58 runtime configurations across RTX Spark, DGX Spark, and Jetson AGX Thor.",
   "单流生成耗时": "Single-stream generation time",
   "按单流生成耗时排序 ↑": "Sorted by single-stream generation time ↑",
   "约 5.2B（LM 2B + DiT ~2.9B + 解码器 ~0.36B）": "About 5.2B (LM 2B + DiT ~2.9B + decoder ~0.36B)",
