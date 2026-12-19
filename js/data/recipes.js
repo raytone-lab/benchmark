@@ -4056,5 +4056,86 @@ window.RZ_DATA.recipes = [
     }
    }
   ]
- }
+ },
+{
+ "id": "deepseek-v4.1-flash-1214-mia155",
+ "board": "decode",
+ "name": "DeepSeek-V4.1-Flash-1214",
+ "variant": "单机 · Mia EXL3 1.55bpw",
+ "sub": "552B MoE · EXL3 1.55bpw + Engram",
+ "task": "llm",
+ "hardware": "n1x",
+ "sparks": 1,
+ "tp": 1,
+ "engine": "tf",
+ "headline": {
+  "value": 46.4,
+  "text": "46.4",
+  "unit": "tok/s"
+ },
+ "caption": "单流解码 · 最优口径（贪心）",
+ "sort_value": 46.4,
+ "config": {
+  "engine_html": "TensorFold dsv41-serve（ashhart/TensorFold @83b5b7f1）",
+  "setup_html": " · EXL3 mul1 1.55bpw 108.6G + Engram 189G · 1M ctx · DSpark",
+  "detail_html": "77.35 RTX Spark N1X · 1M ctx · 4 slots · DSpark · 起服 515 s · 贪心单流 短 prompt 38.0/46.4、2K prompt 35.9/37.9 tok/s；采样 41.7/43.3、38.5/38.7 · C2 71.6 / C4 118.3 agg · prefill 2.3K 冷 1262 tok/s · MemAvailable ≈4.3 GiB · 2026-12-19"
+ },
+ "notes_html": [
+  "2026-12-19 · 单机 RTX Spark N1X 77.35 · Mia-AiLab DeepSeek-V4.1-Flash-1214-One-DGX-Spark（EXL3 1.7.1 mul1 1.55bpw，108.6G）+ Engram 47/48（packed 189G）· TensorFold dsv41-serve（ashhart/TensorFold @83b5b7f1）· 1M 上下文（/v1/models 1048576）· 4 slots · DSpark · 起服 515s",
+  "2026-12-19 · 内存：boot start MemAvailable 113.41 GiB → boot end 4.70 GiB（device 108.56 GiB）；after-load 4.4 GiB；serving ≈4.3 GiB；memguard floor 1.5 GiB · C1 贪心 短 38.0/46.4、2K 35.9/37.9；采样 41.7/43.3、38.5/38.7 · C2 71.6 / C4 118.3 agg · prefill 2.3K 冷 1.84s（≈1262 tok/s）· 质量 5/5"
+ ],
+ "date": "2026-12-19",
+ "card": "deepseek-v4.1-flash-1214-mia155",
+ "facts": [
+  {
+   "k": "参数 / 架构",
+   "v_html": "DeepSeek-V4.1-Flash-1214 MoE（552B 骨干 + Engram 表）"
+  },
+  {
+   "k": "量化",
+   "v_html": "EXL3 1.7.1 mul1 1.55bpw 108.6G（116 文件）+ 外部 Engram 47/48 packed 189G（TP=1）"
+  },
+  {
+   "k": "推理引擎",
+   "v_html": "TensorFold dsv41-serve（ashhart/TensorFold @83b5b7f1，TP=1）"
+  },
+  {
+   "k": "上下文",
+   "v_html": "1,048,576（1M；/v1/models 自报 context_length=max_model_len=1048576）"
+  },
+  {
+   "k": "内存占用",
+   "v_html": "boot end MemAvailable 4.70G（device 108.56G）；after-load 4.4G；serving ≈4.3G；worst serving point 3.70G；memguard floor 1.5G"
+  },
+  {
+   "k": "单机实测",
+   "v_html": "C1 贪心 短 38.0/46.4、2K 35.9/37.9 tok/s；采样 41.7/43.3、38.5/38.7 · C2 71.6 / C4 118.3 agg · prefill 2.3K 冷 1.84s（≈1262 tok/s） · 起服 515s · 2026-12-19"
+  }
+ ],
+ "index": {
+  "c1_html": "46.4（最优；短 贪心 38.0/46.4，2K 35.9/37.9；采样 38.5–43.3）",
+  "c4_html": "118.3 agg（C2 71.6）",
+  "c8_html": "",
+  "prefill_html": "1,262（2.3K 冷态）",
+  "ttft_html": "0.19–0.38s(短)；1.85s(2.3K 冷)"
+ },
+ "setups": [
+  {
+   "id": "main",
+   "sparks": 1,
+   "tp": 1,
+   "hardware": "n1x",
+   "engine": "tf",
+   "engine_label_html": "TensorFold dsv41-serve（ashhart/TensorFold @83b5b7f1）",
+   "setup_html": " · EXL3 mul1 1.55bpw 108.6G + Engram 189G(packed) · 1M ctx · 4 slots · DSpark",
+   "detail_html": "greedy/采样 · 起服 515s · 贪心单流 46.4（短 prompt 最优）/ 2K 37.9 · C4 118.3 agg · prefill 2.3K 冷 1262 tok/s · MemAvailable ≈4.3G · 2026-12-19",
+   "date": null,
+   "headline": {
+    "value": 46.4,
+    "text": "46.4",
+    "unit": "tok/s"
+   }
+  }
+ ]
+}
 ];

@@ -4349,5 +4349,161 @@ window.RZ_DATA.cards = {
    }
   ],
   "withheld": false
- }
+ },
+ "deepseek-v4.1-flash-1214-mia155": {
+ "slug": "deepseek-v4.1-flash-1214-mia155",
+ "title": "DeepSeek-V4.1-Flash-1214 / Mia EXL3 1.55bpw（单机 N1X）",
+ "measured": "2026-12-19",
+ "facts": [
+  {
+   "k": "类别",
+   "v_html": "llm",
+   "items_html": []
+  },
+  {
+   "k": "参数 / 架构",
+   "v_html": "DeepSeek-V4.1-Flash-1214 MoE（552B 骨干 + Engram 表）",
+   "items_html": []
+  },
+  {
+   "k": "量化",
+   "v_html": "EXL3 1.7.1 mul1 1.55bpw（108.6 GiB，116 文件：routed-* 35×2.47G + dense-00..40 4.47G + mtp 2.86G + native 1.53G + vision 0.90G）+ 外部 Engram 47/48（203,073,077,576 B → packed 189G）",
+   "items_html": []
+  },
+  {
+   "k": "引擎",
+   "v_html": "TensorFold dsv41-serve（ashhart/TensorFold @83b5b7f1；镜像 tensorfold-dsv41:dsv41-mul1-tp2-3304323c2bfe 40GB）",
+   "items_html": []
+  },
+  {
+   "k": "TP",
+   "v_html": "1（1× RTX Spark N1X 120 GiB UMA）",
+   "items_html": []
+  },
+  {
+   "k": "上下文",
+   "v_html": "1,048,576（1M；/v1/models context_length=max_model_len=1048576）",
+   "items_html": []
+  },
+  {
+   "k": "内存占用",
+   "v_html": "boot end MemAvailable 4.70 GiB（device 108.56 GiB）；after-load 4.4 GiB；serving ≈4.3 GiB；worst serving point 3.70 GiB；docker 110.9/120.2 GiB；memguard floor 1.5 GiB",
+   "items_html": []
+  },
+  {
+   "k": "启动",
+   "v_html": "start.sh 515 s 就绪（loaded in 513.6s）；prepare-tp1.sh：engram pack 189G（~10min）+ assets（AOT cubin 编译 ~1.3min）",
+   "items_html": []
+  },
+  {
+   "k": "来源与关系",
+   "v_html": "Mia-AiLab/DeepSeek-V4.1-Flash-1214-One-DGX-Spark（rev 79cfc0c795b7…，108.6 GiB）+ deepseek-ai/DeepSeek-V4.1-Flash-1214 Engram 47/48；社区 1×DGX Spark 自报 C1 34.0 / C2 49.0 / C4 59.8",
+   "items_html": []
+  }
+ ],
+ "highlights_html": [
+  "单流解码 46.4 tok/s（最优；短 prompt 贪心 38.0/46.4，2K 35.9/37.9；采样 38.5–43.3）",
+  "C2 71.6 / C4 118.3 tok/s 聚合（4×186 tok 6.29 s）",
+  "1M 上下文起服成功（1,048,576；KV pool 1,048,576 tokens = 1.75 GiB，4 slots · DSpark）",
+  "MemAvailable 起服后 ≈4.3 GiB（boot end 4.70）· 启动 515 s",
+  "prefill 2.3K 冷态 ≈1262 tok/s（TTFT 1.845 s）· 质量 5/5",
+  "77.35 RTX Spark N1X / 120G"
+ ],
+ "sections": [
+  {
+   "h_html": "实测",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "用例",
+      "输出",
+      "吞吐",
+      "口径"
+     ],
+     "rows": [
+      [
+       "单流 贪心 短 prompt（19 tok）",
+       "186 tok",
+       "38.0 / 46.4 tok/s",
+       "temp 0；两次（5.25s / 4.18s）"
+      ],
+      [
+       "单流 采样 短 prompt",
+       "198 / 172 tok",
+       "41.7 / 43.3 tok/s",
+       "temp 1.0；两次"
+      ],
+      [
+       "单流 贪心 2K prompt（2323 tok）",
+       "176 tok",
+       "35.9 / 37.9 tok/s",
+       "temp 0；两次"
+      ],
+      [
+       "单流 采样 2K prompt",
+       "184 / 209 tok",
+       "38.5 / 38.7 tok/s",
+       "temp 1.0；两次"
+      ],
+      [
+       "prefill 2.3K",
+       "2323 tok",
+       "1262 tok/s",
+       "冷态 1.841 s（TTFT 1.845）；同 prompt 热 0.244 s（prefix cache）"
+      ],
+      [
+       "并发 2",
+       "2×186 tok",
+       "71.6 agg",
+       "墙钟 5.19 s；单请求 37.4 / 38.9 tok/s"
+      ],
+      [
+       "并发 4",
+       "4×186 tok",
+       "118.3 agg",
+       "墙钟 6.29 s；单请求 31.0–33.7 tok/s"
+      ],
+      [
+       "质量抽样 5 题",
+       "—",
+       "5/5",
+       "17×23=391 · sum(range(1,11))=55 · is_palindrome ✓ · 120km/1.5h=80 · 序列→42"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "冒烟：17*23 → 391；<code>/v1/chat/completions</code> 响应带 <code>tensorfold</code> 计时块（tokens_per_second / time_to_first_token / prefill_seconds）；<code>enable_thinking=false</code>；Anthropic <code>/v1/messages</code> 兼容；/v1/models 自报 context_length=max_model_len=1048576。"
+    }
+   ]
+  },
+  {
+   "h_html": "前置与配置",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "p",
+     "html": "headless：multi-user.target + <code>/proc/cmdline</code> kho=off；spark-attic 0.1.9（mode heap，atticd ready 4,094 MiB；start.sh ATTIC_MIB=2044）；<code>vm.watermark_boost_factor=0</code> + compact_memory；prepare-tp1.sh（AUTO_DOWNLOAD=0，TP=1；git insteadOf 指 ~/localrepos，image hash 3304323c2bfe 不变）→ PREP_EXIT=0；start.sh → :8888。"
+    },
+    {
+     "t": "code",
+     "text": "./start.sh  (~/mia-one-spark; port 8888, model DeepSeek-V4.1-Flash-1214)\n# 关键参数: CONTEXT=1048576 POOL_TOKENS=1048576 SLOTS=4 DRAFTS=1(DSpark) TP=1\n# 准备: AUTO_DOWNLOAD=0 ./scripts/prepare-tp1.sh\n# 镜像: tensorfold-dsv41:dsv41-mul1-tp2-3304323c2bfe (40GB)"
+    }
+   ]
+  },
+  {
+   "h_html": "口径与对照",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "p",
+     "html": "社区（1× DGX Spark，1.55bpw + DSpark + Vision）自报 C1 34.0（TTFT 322ms）/ C2 49.0 / C3 56.7 / C4 59.8 聚合、prefill 4K~256K 2058→1750 tok/s、DRAFTS=0 C1≈29。我方 C1 38–46 > 34；C2 71.6 / C4 118.3 明显高于 49/59.8（口径偏乐观：256 tok 短答）；prefill 2.3K 冷态 1262 低于社区 4K 2058。对照 YoungAi 单机 60.4 tok/s / 512K：Mia C1 约 6 成，但 1M ctx + C4 聚合更高。"
+    }
+   ]
+  }
+ ],
+ "withheld": false
+}
 };
