@@ -331,7 +331,7 @@
     function scaleNote(s) { return hasMeter(s) ? " · 速度条刻度 0–" + MAX + " tok/s" : ""; }
     function figHTML(r, s, o) {      // o.count＝数字从旧值滚到新值；o.full＝说明文字不截断
       var cap = captionOf(r, s);
-      if (o.simple && cap === '单流解码 · 最优口径') cap = '';
+      if (o.simple) cap = '';   // 卡片副标题不再显示口径说明（只在详情里区别）
       var ttft = r.index && r.index.ttft_html ? String(r.index.ttft_html).trim() : '';
       if (ttft === '—') ttft = '';
       var capTitle = esc((cap ? cap + ' · ' : '') + (ttft ? 'TTFT:' + ttft : ''));
