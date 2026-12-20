@@ -4137,5 +4137,179 @@ window.RZ_DATA.recipes = [
    }
   }
  ]
+},
+{
+ "id": "muse-glimmer-15-30b",
+ "board": "decode",
+ "name": "Muse-Glimmer 1.5-30B",
+ "variant": "单机 · SGLang NVFP4 + DFlash-2",
+ "sub": "~30B dense + ViT · NVFP4",
+ "task": "llm",
+ "hardware": "n1x",
+ "sparks": 1,
+ "tp": 1,
+ "engine": "sglang",
+ "headline": {
+  "value": 92.7,
+  "text": "92.7",
+  "unit": "tok/s"
+ },
+ "caption": "单流解码 · 最优口径（2K prompt 贪心）",
+ "sort_value": 92.7,
+ "config": {
+  "engine_html": "SGLang（lmsysorg/sglang:dev-muse-glimmer-15）",
+  "setup_html": " · NVFP4 17G + DFlash-2 draft 1.8G · 1M ctx · DFLASH draft16",
+  "detail_html": "Muse-Glimmer 1.5-30B · 短 贪心 57.3/59.3 tok/s（默认采样 62.2/63.8）· 2K prompt 贪心 92.5/92.7（TTFT 冷 1.484s / 暖 0.220s）· C2 113.9 / C4 210.2 agg · 起服 83.7s（GB10 prefault 补丁 + 缓存挂载）· 1M ctx · mem-fraction 0.5 · 2026-12-20"
+ },
+ "notes_html": [
+  "2026-12-20 · 单机 RTX Spark N1X 77.35 · SGLang dev-muse-glimmer-15 · NVFP4 17G + DFlash-2 assistant 1.8G · 1M ctx · DFLASH draft16 · 短 prompt 贪心 57.3/59.3 / 2K prompt 贪心 92.5/92.7 tok/s · 默认采样 62.2–63.8 · C2 113.9 / C4 210.2 agg · 起服 83.7s（prefault 补丁：未优化 34min） · KV max_total_num_tokens 565,954（full 565,954 + SWA 452,763）",
+  "2026-12-20 · reasoning_parser muse 分离 reasoning_content/content；model id muse-glimmer-1.5-30b · :8888 · 质量抽样 3/3（17×23=391；is_palindrome；150 km）；图像/视频输入与 tools 未测"
+ ],
+ "date": "2026-12-20",
+ "card": "muse-glimmer-15-30b",
+ "facts": [
+  {
+   "k": "参数 / 架构",
+   "v_html": "~29.6B dense（52 层，hidden 6656，32Q/2KV GQA，滑窗 2048，[L,L,L,G]）+ ~1.8B ViT-G/14 perception encoder；文本+图像+视频入"
+  },
+  {
+   "k": "量化",
+   "v_html": "ModelOpt QAD NVFP4 17G（5 shards；4-bit packed embedding + NVFP4/W4A16，vision MXFP8）+ DFlash-2 assistant 1.8G（NVFP4）"
+  },
+  {
+   "k": "推理引擎",
+   "v_html": "SGLang（lmsysorg/sglang:dev-muse-glimmer-15）"
+  },
+  {
+   "k": "上下文",
+   "v_html": "1,048,576（1M）"
+  },
+  {
+   "k": "内存占用",
+   "v_html": "mem-fraction-static 0.5；起服后 MemAvailable ≈31.9 GiB（33.45 GB）；KV max_total_num_tokens 565,954（full 565,954 + SWA 452,763；bf16）"
+  },
+  {
+   "k": "启动",
+   "v_html": "docker run → /health 200 = 83.7 s（GB10 mmap prefault 补丁 + 持久化 SGLang 缓存；主权重 2.20 s + draft 0.18 s + CUDA graph capture ≈29 s）；未优化前 34 min"
+  },
+  {
+   "k": "单机实测",
+   "v_html": "C1 短 prompt 贪心 57.3/59.3 tok/s，默认采样 62.2/63.8；2K prompt 贪心 92.5/92.7（TTFT 冷 1.484 s / 暖 0.220 s，prefill ≈1323 tok/s）；C2 113.9 / C4 210.2 agg；质量 3/3 · 2026-12-20"
+  }
+ ],
+ "index": {
+  "c1_html": "92.7（2K 贪心最优；短 贪心 57.3/59.3，采样 62.2–63.8）",
+  "c4_html": "210.2 agg（C2 113.9）",
+  "c8_html": "",
+  "prefill_html": "≈1,323（2K 冷态 1.48s）",
+  "ttft_html": "0.22–0.26s(短)；1.48s(2K 冷)/0.22s(暖)"
+ },
+ "setups": [
+  {
+   "id": "main",
+   "sparks": 1,
+   "tp": 1,
+   "hardware": "n1x",
+   "engine": "sglang",
+   "engine_label_html": "SGLang（lmsysorg/sglang:dev-muse-glimmer-15）",
+   "setup_html": " · NVFP4 17G + DFlash-2 draft 1.8G · 1M ctx · DFLASH draft16",
+   "detail_html": "Muse-Glimmer 1.5-30B · 短 贪心 57.3/59.3 tok/s（默认采样 62.2/63.8）· 2K prompt 贪心 92.5/92.7（TTFT 冷 1.484s / 暖 0.220s）· C2 113.9 / C4 210.2 agg · 起服 83.7s（GB10 prefault 补丁 + 缓存挂载）· 1M ctx · mem-fraction 0.5 · 2026-12-20",
+   "date": null,
+   "headline": {
+    "value": 92.7,
+    "text": "92.7",
+    "unit": "tok/s"
+   }
+  }
+ ]
+},
+{
+ "id": "qwen4-35b-a3b-thor-pico",
+ "board": "decode",
+ "name": "Qwen4-35B-A3B",
+ "variant": "单机 · Thor pico-thor-qwen4",
+ "sub": "35B-A3B MoE · NVFP4 + DFlash2-Agent",
+ "task": "llm",
+ "hardware": "thor",
+ "sparks": 1,
+ "tp": 1,
+ "engine": "pico",
+ "headline": {
+  "value": 399.0,
+  "text": "399.0",
+  "unit": "tok/s"
+ },
+ "caption": "单流解码 · 最优口径（贪心）",
+ "sort_value": 399.0,
+ "config": {
+  "engine_html": "pico-thor-qwen4 v0.10.0（C++ 单二进制）",
+  "setup_html": " · NVFP4 44G + DFlash2-Agent 754MB · 4×262K · fp8 KV · 1×Thor",
+  "detail_html": "77.32 Jetson AGX Thor（sm_110a, 122 GiB）· bench3 贪心单流 399.0 tok/s（code 418.9；采样 136.6）· C4 755.2 agg（code 695.4；采样 209.5）· prefill8K 5494 · TTFT128 64.3ms · TTFT8192 1493.5ms · chat 口径 code_1x 196.1 · 启动 ~10–20s · MemAvailable ≈29.9 GiB · 2026-12-19"
+ },
+ "notes_html": [
+  "2026-12-19 · 77.32 Jetson AGX Thor · pico-thor-qwen4 v0.10.0（tu95/pico-thor-qwen4）· Qwen4-35B-A3B NVFP4 44G + DFlash2-Agent 754MB · 4 slots×262K ctx · fp8 KV · 贪心单流 399.0 tok/s（bench3 口径；code 418.9；采样 136.6）· C4 755.2 agg（采样 209.5）· C8 未测（4 slots）· prefill8K 5494 · TTFT128 64.3 ms · TTFT8192 1493.5 ms · chat 口径 code_1x 196.1",
+  "2026-12-19 · 同机 77.32 对照 sglang+DFlash2 适配版：pico 单流 +133%（399.0 vs 171.5）、C4 +59%、TTFT128 快一倍；跨机 147 Spark sglang 197.9/543.7；硬件 1× Thor sm_110a 122 GiB · 启动 ~7–19 s · MemAvailable ≈29.9 GiB · compass v20.22 未测"
+ ],
+ "date": "2026-12-19",
+ "card": "qwen4-35b-a3b-thor-pico",
+ "facts": [
+  {
+   "k": "参数 / 架构",
+   "v_html": "Qwen4-35B-A3B（35B 总参 / 3B 激活 MoE；多模态 text+image；capabilities vision/tools/reasoning）"
+  },
+  {
+   "k": "量化",
+   "v_html": "NVFP4 44G（11 safetensors，46,877,915,780 B；dense=fp8，vision bf16）+ DFlash2-Agent 草稿 754 MB（dari-ai，5 文件）"
+  },
+  {
+   "k": "推理引擎",
+   "v_html": "pico-thor-qwen4 v0.10.0（tu95/pico-thor-qwen4；C++20 单二进制，无 Python 依赖；自带 CUDA 13.5.1 兼容运行时）"
+  },
+  {
+   "k": "上下文",
+   "v_html": "262,144（max_model_len）；4 slots × 262K（PICO_MAX_SLOTS=4 甜点档）；KV fp8 E4M3"
+  },
+  {
+   "k": "内存占用",
+   "v_html": "122.80 GiB 统一内存；起服后 MemAvailable ≈29.9 GiB（29–32）；HUGEPAGES 21760×2MiB=42.50 GiB；权重 21.34 GiB GPU VRAM；slots 12.50 GiB；PLE cache 2048 MiB"
+  },
+  {
+   "k": "启动",
+   "v_html": "systemd qwen4.service → ready ≈7 s（热）/ ~19 s（冷些）；通常 10–20 s 到 /health 200"
+  },
+  {
+   "k": "单机实测",
+   "v_html": "bench3 贪心：单流 399.0（code 418.9）/ C4 755.2 / prefill8K 5494 / TTFT128 64.3ms / TTFT8192 1493.5ms；采样（T=1.0）：136.6 / 209.5 / 5383 / 63.8ms / 1522.5ms；chat 口径 code_1x 196.1 · 2026-12-19"
+  },
+  {
+   "k": "验收",
+   "v_html": "--test-kernels 79/79 PASS；--test-parity 100% BIT-EXACT；needle 24k/96k 命中；compass v20.22 未测"
+  }
+ ],
+ "index": {
+  "c1_html": "399.0（贪心 bench3；code 418.9；采样 136.6）",
+  "c4_html": "755.2 agg（code 695.4；采样 209.5）",
+  "c8_html": "",
+  "prefill_html": "5,494（8K；采样 5383）",
+  "ttft_html": "64.3ms（128 tok）；1,493.5ms（8K）"
+ },
+ "setups": [
+  {
+   "id": "main",
+   "sparks": 1,
+   "tp": 1,
+   "hardware": "thor",
+   "engine": "pico",
+   "engine_label_html": "pico-thor-qwen4 v0.10.0（C++ 单二进制）",
+   "setup_html": " · NVFP4 44G + DFlash2-Agent 754MB · 4×262K · fp8 KV · 1×Thor",
+   "detail_html": "77.32 Jetson AGX Thor（sm_110a, 122 GiB）· bench3 贪心单流 399.0 tok/s（code 418.9；采样 136.6）· C4 755.2 agg（code 695.4；采样 209.5）· prefill8K 5494 · TTFT128 64.3ms · TTFT8192 1493.5ms · chat 口径 code_1x 196.1 · 启动 ~10–20s · MemAvailable ≈29.9 GiB · 2026-12-19",
+   "date": null,
+   "headline": {
+    "value": 399.0,
+    "text": "399.0",
+    "unit": "tok/s"
+   }
+  }
+ ]
 }
 ];

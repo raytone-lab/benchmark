@@ -4505,5 +4505,279 @@ window.RZ_DATA.cards = {
   }
  ],
  "withheld": false
+},
+"muse-glimmer-15-30b": {
+ "slug": "muse-glimmer-15-30b",
+ "title": "Muse-Glimmer 1.5-30B / NVFP4 + DFlash-2（单机 N1X）",
+ "measured": "2026-12-20",
+ "facts": [
+  {
+   "k": "类别",
+   "v_html": "llm / vision（文本+图像+视频入，文本出）",
+   "items_html": []
+  },
+  {
+   "k": "参数 / 架构",
+   "v_html": "~29.6B dense（52 层、hidden 6656、32Q/2KV GQA、head_dim 128、滑窗 2048 [L,L,L,G]、FFN 19968、vocab 202048）+ ~1.8B ViT-G/14 perception encoder；1M+ ctx",
+   "items_html": []
+  },
+  {
+   "k": "量化",
+   "v_html": "ModelOpt QAD NVFP4 17G（5 shards；4-bit packed embedding、MLP/attn NVFP4/W4A16、vision MXFP8）+ DFlash-2 assistant 1.8G（NVFP4）",
+   "items_html": []
+  },
+  {
+   "k": "引擎",
+   "v_html": "SGLang（lmsysorg/sglang:dev-muse-glimmer-15）（arm64 manifest sha256:cb274be0…；60.8GB）",
+   "items_html": []
+  },
+  {
+   "k": "TP",
+   "v_html": "1（1× RTX Spark N1X 120 GiB UMA）",
+   "items_html": []
+  },
+  {
+   "k": "上下文",
+   "v_html": "1,048,576（1M；/v1/models 自报 max_model_len）",
+   "items_html": []
+  },
+  {
+   "k": "内存占用",
+   "v_html": "mem-fraction-static 0.5；起服后 MemAvailable ≈31.9 GiB（33.45 GB）；KV max_total_num_tokens 565,954（full 565,954 bf16 + SWA 452,763 bf16）；available_gpu_mem 32.27 GB",
+   "items_html": []
+  },
+  {
+   "k": "启动",
+   "v_html": "docker run → ready 83.7 s（GB10 prefault 补丁 + 持久化 SGLang 缓存；主权重 2.20 s + draft 0.18 s + CUDA graph capture ≈29 s）；未优化 34 min",
+   "items_html": []
+  },
+  {
+   "k": "来源与关系",
+   "v_html": "ModelScope meta-models/Muse-Glimmer-1.5-30B（HF meta-models/Muse-Glimmer-1.5-30B-NVFP4 + -assistant）；SGLang dev-muse-glimmer-15 镜像；GETTING_STARTED 推荐 DFLASH 配方",
+   "items_html": []
+  }
+ ],
+ "highlights_html": [
+  "2K prompt 贪心 92.7 tok/s（短 prompt 贪心 57.3/59.3；默认采样 62.2–63.8）",
+  "C4 210.2 / C2 113.9 tok/s 聚合（短 prompt 各 192 tok）",
+  "起服 83.7 s（prefault 补丁：34 min → 83.7 s；主权重 2.20 s）",
+  "1M 上下文（max_total_num_tokens 565,954 · full + SWA）· DFLASH draft16",
+  "MemAvailable 起服后 ≈31.9 GiB · 质量抽样 3/3",
+  "77.35 RTX Spark N1X / 120G"
+ ],
+ "sections": [
+  {
+   "h_html": "实测",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "用例",
+      "输出",
+      "吞吐",
+      "口径"
+     ],
+     "rows": [
+      [
+       "短 prompt 贪心（161 tok）",
+       "256 tok",
+       "57.3 / 59.3 tok/s",
+       "temperature 0；TTFT 0.215–0.262 s；墙钟 4.71/4.51 s"
+      ],
+      [
+       "短 prompt 默认采样",
+       "256 tok",
+       "62.2 / 63.8 tok/s",
+       "temp 1.0 / top_p 0.95 / top_k 64；TTFT 0.22–1.28 s"
+      ],
+      [
+       "2K prompt 贪心（1963 tok）",
+       "128 tok",
+       "92.5 / 92.7 tok/s",
+       "temperature 0；TTFT 冷 1.484 s / 暖 0.220 s（前缀缓存）；prefill ≈1323 tok/s"
+      ],
+      [
+       "并发 2",
+       "384 tok",
+       "113.9 agg",
+       "短 prompt 各 192 tok；wall 3.37 s"
+      ],
+      [
+       "并发 4",
+       "768 tok",
+       "210.2 agg",
+       "短 prompt 各 192 tok；wall 3.65 s；每请求 56–59 tok/s"
+      ],
+      [
+       "质量抽样（reasoning_effort=low）",
+       "—",
+       "3/3 ✓",
+       "17×23=391；is_palindrome；60 km/h×2.5 h=150 km"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "API：OpenAI <code>/v1/chat/completions</code> 流式+include_usage 正常；<code>--reasoning-parser muse</code> 分离 <code>reasoning_content</code>/<code>content</code>；默认采样 temp 1.0 / top_p 0.95 / top_k 64；<code>reasoning_effort</code> low/medium/high/xhigh（默认 xhigh）；model id <code>muse-glimmer-1.5-30b</code>；端口 8888。"
+    }
+   ]
+  },
+  {
+   "h_html": "配置",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "code",
+     "text": "docker run -d --name muse-glimmer --gpus all --ipc=host --shm-size 32g --network host \\\n  -v /home/raytone/models:/models:ro \\\n  -v /home/raytone/muse_patch/weight_utils.py:/sgl-workspace/sglang/python/sglang/srt/model_loader/weight_utils.py:ro \\\n  -v /home/raytone/muse_cache:/root/.cache/sglang \\\n  docker.m.daocloud.io/lmsysorg/sglang:dev-muse-glimmer-15 \\\n  python3 -m sglang.launch_server --model-path /models/Muse-Glimmer-1.5-30B-NVFP4 \\\n    --served-model-name muse-glimmer-1.5-30b --host 0.0.0.0 --port 8888 \\\n    --kv-cache-dtype bf16 --reasoning-parser muse --tool-call-parser muse \\\n    --speculative-algorithm DFLASH --speculative-draft-model-path /models/Muse-Glimmer-1.5-30B-NVFP4-assistant \\\n    --speculative-draft-model-quantization modelopt_fp4 --speculative-draft-kv-cache-dtype bf16 \\\n    --speculative-num-draft-tokens 16 --mem-fraction-static 0.5"
+    }
+   ]
+  },
+  {
+   "h_html": "口径与边界",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "p",
+     "html": "数字为 OpenAI API 端到端单请求口径（流式；解码=(comp−1)/(wall−ttft)）。未测：图像/视频输入、tools 实测、1M 长上下文压力、nvfp4 KV 档、compass v20.22。旧镜像 <code>dev-muse-glimmer</code>（2026-08-10）加载报 embed_tokens 维度错（不支持 4-bit embedding），必须用 <code>dev-muse-glimmer-15</code>。"
+    }
+   ]
+  }
+ ],
+ "withheld": false
+},
+"qwen4-35b-a3b-thor-pico": {
+ "slug": "qwen4-35b-a3b-thor-pico",
+ "title": "Qwen4-35B-A3B · Thor · pico-thor-qwen4 + DFlash2-Agent（单机 77.32）",
+ "measured": "2026-12-19",
+ "facts": [
+  {
+   "k": "类别",
+   "v_html": "llm / vision（多模态 text+image；capabilities vision/tools/reasoning）",
+   "items_html": []
+  },
+  {
+   "k": "参数 / 架构",
+   "v_html": "Qwen4-35B-A3B（35B 总参 / 3B 激活 MoE；dense fp8；Vision Encoder BF16 27 层 ViT + Merger 851.8 MiB）",
+   "items_html": []
+  },
+  {
+   "k": "量化",
+   "v_html": "NVFP4 44G（11 safetensors，46,877,915,780 B）+ DFlash2-Agent 草稿 754 MB（790,326,352 B；dari-ai/Qwen4-35B-A3B-DFlash2-Agent）",
+   "items_html": []
+  },
+  {
+   "k": "引擎",
+   "v_html": "pico-thor-qwen4 v0.10.0（tu95/pico-thor-qwen4；C++20/CUDA 单二进制，内嵌 HTTP/Web UI；自带 CUDA 13.5.1 兼容运行时 + cuBLAS 13.11）",
+   "items_html": []
+  },
+  {
+   "k": "硬件",
+   "v_html": "1× NVIDIA Thor（Jetson AGX Thor，sm_110a，122.80 GiB 统一内存，driver 595.78/CUDA 13.2）",
+   "items_html": []
+  },
+  {
+   "k": "上下文",
+   "v_html": "262,144（max_model_len）；4 slots × 262K 甜点档；KV fp8 E4M3",
+   "items_html": []
+  },
+  {
+   "k": "内存占用",
+   "v_html": "起服后稳态 MemAvailable ≈29.9 GiB（29–32）；HUGEPAGES 21760×2MiB=42.50 GiB；权重 21.34 GiB GPU VRAM；slots 12.50 GiB；PLE 2-way cache 2048 MiB",
+   "items_html": []
+  },
+  {
+   "k": "启动",
+   "v_html": "systemd qwen4.service → ready ≈7 s（热）/ ~19 s（冷些）；通常 10–20 s 到 /health 200",
+   "items_html": []
+  },
+  {
+   "k": "部署",
+   "v_html": "77.32 /home/raytone/pico-thor-qwen4，systemd qwen4.service，http://192.168.77.32:8000/v1，model id qwen4-35b-a3b",
+   "items_html": []
+  }
+ ],
+ "highlights_html": [
+  "贪心单流 399.0 tok/s（bench3 口径；code 418.9；采样 136.6）",
+  "C4 聚合 755.2 tok/s（code 695.4；采样 209.5）；C8 未测（4 slots）",
+  "prefill8K 5494 tok/s · TTFT128 64.3 ms · TTFT8192 1493.5 ms",
+  "chat 口径 code_1x 196.1 / code_4x 317.3 agg / prefill_96k 5417.2",
+  "起服 ~7–19 s · MemAvailable ≈29.9 GiB · 4 slots × 262K fp8 KV",
+  "1× Jetson AGX Thor（sm_110a）/ 122 GiB · pico-thor-qwen4 v0.10.0"
+ ],
+ "sections": [
+  {
+   "h_html": "实测",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "用例",
+      "输出",
+      "吞吐",
+      "口径"
+     ],
+     "rows": [
+      [
+       "bench3 贪心 单流",
+       "256 tok",
+       "399.0 tok/s",
+       "TEMP=0, top_p .95, top_k 20；8 topics×256；range 392.7–407.5；code 418.9"
+      ],
+      [
+       "bench3 贪心 C4",
+       "1024 tok",
+       "755.2 agg",
+       "code 口径 695.4；C8 未测（max_slots=4）"
+      ],
+      [
+       "bench3 贪心 prefill/TTFT",
+       "8K / 128 tok",
+       "prefill8K 5494 tok/s",
+       "TTFT128 64.3 ms（code 70.2）；TTFT8192 1493.5 ms（code 1503.4）"
+      ],
+      [
+       "bench3 采样 单流",
+       "256 tok",
+       "136.6 tok/s",
+       "TEMP=1.0, top_p .95, top_k 20；range 87.3–366.6；C4 209.5；prefill8K 5383；TTFT128 63.8 ms；TTFT8192 1522.5 ms"
+      ],
+      [
+       "thor_bench chat code_1x",
+       "—",
+       "196.1 tok/s",
+       "TTFT 0.12 s；prose_1x 112.0；struct_1x 216.9；code_4x 317.3 agg；prefill_24k 5740.5；prefill_96k 5417.2（代码不同口径，勿与 bench3 混比）"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "验收：<code>--test-kernels</code> 79/79 PASS；<code>--test-parity</code> 100% BIT-EXACT（DFlash2 ON vs OFF）；needle 24k=<code>ALPHA-9042-THOR</code>、96k=<code>OMEGA-7731-BLACKWELL</code> 命中；compass v20.22 未测。启动：systemd qwen4.service → ready ≈7 s（热）/ ~19 s（冷些）；MemAvailable 稳态 ≈29.9 GiB。"
+    }
+   ]
+  },
+  {
+   "h_html": "配置",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "code",
+     "text": "77.32 1× NVIDIA Thor (sm_110a, 122.80 GiB) · pico-thor-qwen4 v0.10.0 (tu95/pico-thor-qwen4)\n系统: systemd qwen4.service (root) · http://192.168.77.32:8000/v1 · model id qwen4-35b-a3b\n档位: PICO_MAX_SLOTS=4 · PICO_MAX_CONTEXT=262144 · HUGEPAGES=21760 · PLE_CACHE=2048\ndense=fp8 · kv=fp8 E4M3 · vision=bf16 (27L ViT+Merger 851.8 MiB) · DFlash2-Agent 754MB\n权重: RadixArk/Qwen4-35B-A3B-NVFP4 44G (11 shards, 46,877,915,780 B) · 草稿 dari-ai/Qwen4-35B-A3B-DFlash2-Agent 754MB\n引擎自带 ./cuda13/：CUDA 13.5.1 用户态兼容 libcuda 620.81 + cuBLAS 13.11.0.59 + libcudart 13.5.76"
+    }
+   ]
+  },
+  {
+   "h_html": "口径与边界",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "p",
+     "html": "bench3 prompt 为重复句式，greedy 下 DFlash2 接受率高（399.0 与 chat 口径 code_1x 196.1 差异大，不可混比）；采样档 T>0 时服务端默认 anti-loop guardrail（presence_penalty/dry）生效。同机 77.32 对照 sglang+DFlash2 适配版：pico 单流 +133%（399.0 vs 171.5）、C4 +59%、TTFT128 快一倍；跨机 147 Spark sglang 197.9/543.7。77.35（sm_121a）起 pico 不可行（tcgen05.mma 不支持 sm_121a）。"
+    }
+   ]
+  }
+ ],
+ "withheld": false
 }
 };

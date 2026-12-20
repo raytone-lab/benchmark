@@ -3,7 +3,7 @@ window.RZ_DATA = window.RZ_DATA || {};
 window.RZ_DATA.meta = {
  "schema": 1,
  "mode": "public",
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "meter_max": 210,
  "hardware": {
   "spark": {
@@ -36,7 +36,8 @@ window.RZ_DATA.meta = {
   "funasr": "FunASR",
   "onnx": "ONNX Runtime",
   "ds4": "ds4-server（YoungAi）",
-  "native": "专用引擎 / 原生栈"
+  "native": "专用引擎 / 原生栈",
+  "pico": "pico-thor-qwen4"
  },
  "tasks": {
   "llm": "文本生成",
@@ -79,12 +80,12 @@ window.RZ_DATA.meta = {
  },
  "copy": {
   "title": "推理配方 · 实测榜 · 睿动AI",
-  "description": "RTX Spark、DGX Spark 与 Jetson AGX Thor 上的本地推理实测榜：59 组「模型 × 引擎 × 量化」配置的单流速度、时延与最佳配置，附口径注记。",
+  "description": "RTX Spark、DGX Spark 与 Jetson AGX Thor 上的本地推理实测榜：61 组「模型 × 引擎 × 量化」配置的单流速度、时延与最佳配置，附口径注记。",
   "eyebrow": "本地推理 · 实测配方",
   "h1_before": "本地跑大模型：",
   "h1_em": "配方和实测速度",
   "h1_after": "",
-  "lede": "睿动AI 在自有的 RTX Spark（N1X）、DGX Spark（GB10）与 Jetson AGX Thor 上，逐项跑过 59 组「模型 × 引擎 × 量化」。榜上数字均为我方实测的最优单流值，附最佳配置与口径注记；上游与社区数据只做对照，不采入榜单。",
+  "lede": "睿动AI 在自有的 RTX Spark（N1X）、DGX Spark（GB10）与 Jetson AGX Thor 上，逐项跑过 61 组「模型 × 引擎 × 量化」。榜上数字均为我方实测的最优单流值，附最佳配置与口径注记；上游与社区数据只做对照，不采入榜单。",
   "cta_primary": "浏览实测榜",
   "cta_secondary": "社区配方总榜",
   "cta_secondary_note": "Awesome Local Inference Recipes · GitHub",
@@ -115,7 +116,7 @@ window.RZ_DATA.meta = {
   {
    "id": "n",
    "label": "实测配置",
-   "value": "59",
+   "value": "61",
    "hint": "模型 × 引擎 × 量化"
   },
   {
@@ -133,7 +134,7 @@ window.RZ_DATA.meta = {
   {
    "id": "updated",
    "label": "数据更新",
-   "value": "2026-12-19",
+   "value": "2026-12-20",
    "hint": "口径注记见页末"
   }
  ],
@@ -160,9 +161,9 @@ window.RZ_DATA.meta = {
   }
  ],
  "stats": {
-  "n": 59,
-  "recipes": 59,
-  "decode": 26,
+  "n": 61,
+  "recipes": 61,
+  "decode": 28,
   "latency": 33,
   "tasks": 10,
   "fastest": {

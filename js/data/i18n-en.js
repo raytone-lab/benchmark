@@ -277,6 +277,8 @@ window.RZ_I18N_EN = {
   "与 ACE-Step 1.5 的关系": "Relation to ACE-Step 1.5",
   "实测条件": "Test conditions",
   "59 组运行配置，覆盖 RTX Spark、DGX Spark 与 Jetson AGX Thor。": "59 runtime configurations across RTX Spark, DGX Spark, and Jetson AGX Thor.",
+  "60 组运行配置，覆盖 RTX Spark、DGX Spark 与 Jetson AGX Thor。": "60 runtime configurations across RTX Spark, DGX Spark, and Jetson AGX Thor.",
+  "61 组运行配置，覆盖 RTX Spark、DGX Spark 与 Jetson AGX Thor。": "61 runtime configurations across RTX Spark, DGX Spark, and Jetson AGX Thor.",
   "单流生成耗时": "Single-stream generation time",
   "按单流生成耗时排序 ↑": "Sorted by single-stream generation time ↑",
   "约 5.2B（LM 2B + DiT ~2.9B + 解码器 ~0.36B）": "About 5.2B (LM 2B + DiT ~2.9B + decoder ~0.36B)",
