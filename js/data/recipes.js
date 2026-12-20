@@ -4228,7 +4228,7 @@ window.RZ_DATA.recipes = [
  "board": "decode",
  "name": "Qwen4-35B-A3B",
  "variant": "单机 · Thor pico-thor-qwen4",
- "sub": "35B-A3B MoE · NVFP4 + DFlash2-Agent",
+ "sub": "35B-A3B-N20B-DFlash2 NVFP4",
  "task": "llm",
  "hardware": "thor",
  "sparks": 1,
