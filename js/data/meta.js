@@ -4,7 +4,7 @@ window.RZ_DATA.meta = {
  "schema": 1,
  "mode": "public",
  "updated": "2026-12-20",
- "meter_max": 210,
+ "meter_max": 500,
  "hardware": {
   "spark": {
    "label": "DGX Spark",
