@@ -4552,6 +4552,11 @@ window.RZ_DATA.cards = {
    "items_html": []
   },
   {
+   "k": "质量 · compass v20.22",
+   "v_html": "score100 94.57（12 模型第 2；90/10 合成）；主池 93.97（逐轮 95.28/95.28/91.36，sd 2.26；agent 0.714 / code 0.984 / long 1.000 / reason 0.944 / rt 1.000）；覆盖层 S_lh 1.000 · 2026-12-20",
+   "items_html": []
+  },
+  {
    "k": "来源与关系",
    "v_html": "ModelScope meta-models/Muse-Glimmer-1.5-30B（HF meta-models/Muse-Glimmer-1.5-30B-NVFP4 + -assistant）；SGLang dev-muse-glimmer-15 镜像；GETTING_STARTED 推荐 DFLASH 配方",
    "items_html": []
@@ -4563,6 +4568,7 @@ window.RZ_DATA.cards = {
   "起服 83.7 s（prefault 补丁：34 min → 83.7 s；主权重 2.20 s）",
   "1M 上下文（max_total_num_tokens 565,954 · full + SWA）· DFLASH draft16",
   "MemAvailable 起服后 ≈31.9 GiB · 质量抽样 3/3",
+  "compass v20.22 score100 94.57（12 模型第 2；主池 93.97）",
   "77.35 RTX Spark N1X / 120G"
  ],
  "sections": [
@@ -4634,12 +4640,72 @@ window.RZ_DATA.cards = {
    ]
   },
   {
+   "h_html": "质量 · compass v20.22",
+   "level": 2,
+   "blocks": [
+    {
+     "t": "table",
+     "head": [
+      "层",
+      "得分",
+      "明细"
+     ],
+     "rows": [
+      [
+       "主池 score100_55",
+       "93.97",
+       "逐轮 95.28 / 95.28 / 91.36；sd 2.26；thin 0 / transport 0"
+      ],
+      [
+       "agent",
+       "0.714",
+       "T8 5/7（失败 8 格：T8/10 r2、T8/11 r1+r3、T8/12 r1/r2/r3 均 max_turns=60）"
+      ],
+      [
+       "code",
+       "0.984",
+       "T4/1 r3 IndentationError"
+      ],
+      [
+       "long",
+       "1.000",
+       ""
+      ],
+      [
+       "reason",
+       "0.944",
+       "T7/06 r3 no FINAL"
+      ],
+      [
+       "rt",
+       "1.000",
+       "17/17"
+      ],
+      [
+       "覆盖层 S_lh",
+       "1.000",
+       "T-L1 rep3 1.0（1683s；rep1/rep2 1800s item_deadline 删失）；T-L2 3/3（1109/873/797s）"
+      ],
+      [
+       "合成 score100_v2022",
+       "94.57",
+       "12 模型第 2（90/10）；逐轮合成分仅 rep3=92.22"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "html": "口径：peer compass 跑 3 轮完整 v20.22（主池 55×3 → RT 17×3 → 覆盖层 2×3），盐 20261211v2020calib、8 并发（item-workers 8 / nested 2 / RT 8）、超时 900/600/900、--no-stream --no-temperature、默认 reasoning_effort=xhigh（单臂，无 off）。0 API error / 0 transport。"
+    }
+   ]
+  },
+  {
    "h_html": "口径与边界",
    "level": 2,
    "blocks": [
     {
      "t": "p",
-     "html": "数字为 OpenAI API 端到端单请求口径（流式；解码=(comp−1)/(wall−ttft)）。未测：图像/视频输入、tools 实测、1M 长上下文压力、nvfp4 KV 档、compass v20.22。旧镜像 <code>dev-muse-glimmer</code>（2026-08-10）加载报 embed_tokens 维度错（不支持 4-bit embedding），必须用 <code>dev-muse-glimmer-15</code>。"
+     "html": "数字为 OpenAI API 端到端单请求口径（流式；解码=(comp−1)/(wall−ttft)）。未测：图像/视频输入、tools 实测、1M 长上下文压力、nvfp4 KV 档。旧镜像 <code>dev-muse-glimmer</code>（2026-08-10）加载报 embed_tokens 维度错（不支持 4-bit embedding），必须用 <code>dev-muse-glimmer-15</code>。"
     }
    ]
   }

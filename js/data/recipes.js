@@ -4163,7 +4163,8 @@ window.RZ_DATA.recipes = [
  },
  "notes_html": [
   "2026-12-20 · 单机 RTX Spark N1X 77.35 · SGLang dev-muse-glimmer-15 · NVFP4 17G + DFlash-2 assistant 1.8G · 1M ctx · DFLASH draft16 · 短 prompt 贪心 57.3/59.3 / 2K prompt 贪心 92.5/92.7 tok/s · 默认采样 62.2–63.8 · C2 113.9 / C4 210.2 agg · 起服 83.7s（prefault 补丁：未优化 34min） · KV max_total_num_tokens 565,954（full 565,954 + SWA 452,763）",
-  "2026-12-20 · reasoning_parser muse 分离 reasoning_content/content；model id muse-glimmer-1.5-30b · :8888 · 质量抽样 3/3（17×23=391；is_palindrome；150 km）；图像/视频输入与 tools 未测"
+  "2026-12-20 · reasoning_parser muse 分离 reasoning_content/content；model id muse-glimmer-1.5-30b · :8888 · 质量抽样 3/3（17×23=391；is_palindrome；150 km）；图像/视频输入与 tools 未测",
+  "2026-12-20 · compass v20.22（peer compass，8 并发 3 轮，盐 20261211v2020calib）：Score100_v2022 94.57（12 模型第 2；90/10 合成）· 主池 score100_55 93.97（逐轮 95.28/95.28/91.36，sd 2.26；agent 0.714 / code 0.984 / long 1.000 / reason 0.944 / rt 1.000；thin 0 / transport 0）· 覆盖层 S_lh 1.000（T-L1 rep3 1.0，rep1/2 1800s 删失；T-L2 3/3）· 逐轮合成仅 rep3=92.22 · 默认 reasoning_effort=xhigh，单臂（无 off），--no-stream --no-temperature，超时 900/600/900"
  ],
  "date": "2026-12-20",
  "card": "muse-glimmer-15-30b",
@@ -4195,6 +4196,10 @@ window.RZ_DATA.recipes = [
   {
    "k": "单机实测",
    "v_html": "C1 短 prompt 贪心 57.3/59.3 tok/s，默认采样 62.2/63.8；2K prompt 贪心 92.5/92.7（TTFT 冷 1.484 s / 暖 0.220 s，prefill ≈1323 tok/s）；C2 113.9 / C4 210.2 agg；质量 3/3 · 2026-12-20"
+  },
+  {
+   "k": "质量 · compass v20.22",
+   "v_html": "score100 94.57（12 模型第 2；90/10 合成）；主池 93.97（逐轮 95.28/95.28/91.36，sd 2.26；agent 0.714 / code 0.984 / long 1.000 / reason 0.944 / rt 1.000）；覆盖层 S_lh 1.000 · 2026-12-20"
   }
  ],
  "index": {
