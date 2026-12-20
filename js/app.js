@@ -131,6 +131,8 @@
     // Sources and the exact family mapping are recorded in assets/model-logos/SOURCES.md.
     var MODEL_LOGOS = [
       [/^nemotron/i, 'nvidia-color.svg', 'Nemotron · NVIDIA'],
+      [/^nemochonk/i, 'nemochonk.png', 'NemoChonk · Mistral AI'],
+      [/^medgemma/i, 'medgemma.png', 'MedGemma · Google'],
       [/^minicpm/i, 'openbmb.png', 'MiniCPM · OpenBMB'],
       [/^muse/i, 'meta-color.svg', 'Muse · Meta'],
       [/^flint/i, 'flint.png', 'Flint · Recursive'],

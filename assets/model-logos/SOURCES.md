@@ -9,6 +9,8 @@ claim that these marks are distinct logos for every checkpoint or quantization.
 | Model family / entries | Asset | Verified identity / source |
 | --- | --- | --- |
 | Nemotron | nvidia-color.svg | NVIDIA; https://huggingface.co/nvidia |
+| NemoChonk | nemochonk.png | Mistral AI publisher avatar; https://resouces.modelscope.cn/avatar/64802a69-9e0f-4731-894e-0b445102941f.png （本地副本 225×225 PNG） |
+| MedGemma | medgemma.png | Google publisher avatar; https://resouces.modelscope.cn/avatar/e682ca77-d857-4525-bc8a-96082de03458.png （本地副本 250×250 PNG） |
 | MiniCPM | openbmb.png | OpenBMB publisher avatar; https://github.com/OpenBMB/MiniCPM; asset https://github.com/OpenBMB.png?size=128 |
 | Muse-Glimmer | meta-color.svg | Meta; https://huggingface.co/meta-models/Muse-Glimmer-30B/blob/main/README.md |
 | Flint | flint.png | Model mark; https://huggingface.co/RecursiveSI/flint/resolve/main/assets/flint-logo.png |
