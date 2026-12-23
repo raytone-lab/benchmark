@@ -2,7 +2,7 @@
 
 睿动AI（iruidong.com）本地推理配方榜站点源码：DGX Spark / GB10 / N1X 等 ARM 统一内存机型上各模型（LLM·ASR·TTS·图像）实测吞吐、时延与最佳配置。
 
-**在线站点**：<https://benchmark.iruidong.com/>
+**在线站点**：<https://benchmark.raytone.com/>
 
 ## 结构
 
