@@ -1064,7 +1064,7 @@
       if (REDUCE) return;
       var delay = 120;
       var heroCounts = $all(".rz-hero [data-rz-count]");
-      if (heroCounts.length && D.meta && D.meta.stats && D.meta.stats.n != null) heroCounts[0].textContent = String(D.meta.stats.n);
+      if (heroCounts.length && DATA.meta && DATA.meta.stats && DATA.meta.stats.n != null) heroCounts[0].textContent = String(DATA.meta.stats.n);
       heroCounts.forEach(function (n, i) { setTimeout(function () { countUp(n); }, delay + i * 35); });
     }
 
