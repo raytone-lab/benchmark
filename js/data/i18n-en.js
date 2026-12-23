@@ -250,7 +250,7 @@ window.RZ_I18N_EN = {
   "320B-A18B EXL3-2.5bpw": "320B-A18B EXL3-2.5bpw",
   "EXL3 2.5bpw(96.8G,单机)": "EXL3 2.5bpw (96.8G, single Spark)",
   "32768窗": "32768 context",
-  "模型 98.99G；起服余量 ≥2.0G": "Model 98.99G; startup headroom ≥2.0G",
+  "运行需求 ≈102G（模型 97.65 + 草稿 0.6 + 固定 ~1.4 + KV 176页 ~0.5 + 余量闸 2.0）；起服后 MemAvailable ≈2.0G；起服前宿主需 ≥106G": "Runtime need ≈102G (model 97.65 + drafter 0.6 + fixed ~1.4 + KV 176 pages ~0.5 + headroom floor 2.0); MemAvailable ≈2.0G after start; host ≥106G before start",
   "44.3(我方TP1 prose)": "44.3 (oursTP1 prose)",
   "183–220ms": "183–220ms",
   "236ms": "236ms",
