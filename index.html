@@ -47,7 +47,7 @@
   <div class="rz-top">
     <header class="rz-bar" data-rz-chrome>
       <div class="rz-wrap rz-bar__in">
-        <a class="rz-brand" href="https://iruidong.com/" aria-label="睿动AI 首页">
+        <a class="rz-brand" data-rz-home href="https://iruidong.com/" aria-label="睿动AI 首页">
           <img src="assets/raytone-logo-zh-light.svg" alt="睿动AI" width="132" height="30" decoding="async">
         </a>
         <a class="rz-bar__crumb" href="./index.html" aria-current="page">模型实测榜</a>
@@ -188,7 +188,7 @@
     <div class="rz-wrap rz-foot__in">
       <p class="rz-foot__brand"><strong>本地模型性能实测榜</strong><span>数据更新于 <time>2026-12-24<time>。数字均为实测最优单流口径，引用时请注明来源与日期。</span></p>
       <nav class="rz-foot__links" aria-label="页脚导航">
-        <a class="rz-uline" href="https://iruidong.com/">返回官网</a>
+        <a class="rz-uline" data-rz-home href="https://iruidong.com/">返回官网</a>
         <a class="rz-uline" href="https://github.com/raytone-lab/awesome-local-inference-recipes" target="_blank" rel="noopener">Awesome Local Inference Recipes</a>
       </nav>
     </div>
@@ -218,5 +218,16 @@
 <script src="js/data/i18n-ja.js?v=20261213-r1"></script>
 <script src="js/i18n.js?v=20261213-r1"></script>
 <script src="js/app.js?v=20261213-r20"></script>
+  <script>
+  /* 双站点适配：同一份产物发布到 benchmark.iruidong.com 与 benchmark.raytone.com，
+     左上角 logo 与“返回官网”按当前域名指向对应主站（iruidong.com / raytone.com）。 */
+  (function () {
+    var isRaytone = /(^|\.)raytone\.com$/.test(location.hostname);
+    if (!isRaytone) return;
+    document.querySelectorAll('[data-rz-home]').forEach(function (a) {
+      a.href = 'https://raytone.com/';
+    });
+  })();
+  </script>
 </body>
 </html>
