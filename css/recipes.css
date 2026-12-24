@@ -573,3 +573,20 @@ html.rz-enter .rz-fade{animation:rz-soft-rise .4s var(--ease-out) both;animation
  .rz-top{padding:0}.rz-sec{padding:0}.rz-wrap{width:100%}.rz-workbench{display:block}.rz-card{break-inside:avoid;border:1px solid #DDD}.rz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .rz-tw{overflow:visible}.rz-table{min-width:0;font-size:10px}.rz-table th,.rz-table td{padding:7px}
 }
+
+/* 部署提示词弹窗 + 卡片底栏按钮（2026-12-24） */
+.rz-card__foot .rz-deploy{appearance:none;border:1px solid #0D151E22;background:#F4E9DC;color:#0D151E;font:600 11px/1 var(--ff,inherit);letter-spacing:.04em;padding:6px 10px;border-radius:999px;cursor:pointer;margin-right:8px;transition:background .15s ease,border-color .15s ease}
+.rz-card__foot .rz-deploy:hover{background:#EADFCF;border-color:#0D151E33}
+.rz-card__foot .rz-deploy:focus-visible{outline:2px solid var(--ac,#B9822C);outline-offset:2px}
+.rz-deploy-dlg{width:min(720px,calc(100vw - 40px));max-height:min(86vh,760px);max-height:min(86dvh,760px);margin:auto;padding:0;border:0;border-radius:18px;overflow:visible;background:transparent;color:var(--tx-pri)}
+.rz-deploy-dlg[open]{display:block}
+.rz-deploy-dlg::backdrop{background:var(--scrim);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.rz-deploy-dlg__frame{background:var(--pa,#FDFBF7);border-radius:18px;box-shadow:0 24px 80px -20px #0D151E70;overflow:hidden;display:flex;flex-direction:column;max-height:inherit}
+.rz-deploy-dlg__head{padding:26px 28px 14px;border-bottom:1px solid #0D151E14}
+.rz-deploy-dlg__name{font-size:20px;line-height:1.4;margin:6px 0 4px}
+.rz-deploy-dlg__note{font-size:12px;color:var(--tx-sec,#5C6670);margin:0}
+.rz-deploy-dlg__pre{margin:0;padding:18px 28px;overflow:auto;flex:1;font:12.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;background:#FBF7F0;color:#22303C;border-bottom:1px solid #0D151E14}
+.rz-deploy-dlg__foot{display:flex;gap:10px;justify-content:flex-end;padding:14px 28px 20px}
+.rz-deploy-dlg__foot .rz-btn{font-size:13px}
+.rz-deploy-dlg__meta{margin-top:2px}
+.rz-deploy-dlg__meta time{font-variant-numeric:tabular-nums}

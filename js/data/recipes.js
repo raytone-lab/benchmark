@@ -54,7 +54,8 @@ window.RZ_DATA.recipes = [
    "c4_html": "543.7(贪心)/183.4(采样)",
    "c8_html": "830.7(贪心)/245.1(采样)",
    "prefill_html": "4294",
-   "ttft_html": "105.0ms"
+   "ttft_html": "105.0ms",
+    "c1nm_html": "31.3"
   },
   "setups": [
    {
@@ -4036,7 +4037,8 @@ window.RZ_DATA.recipes = [
    "c4_html": "153.0 agg（我方）",
    "c8_html": "192.3 agg（我方）· c16 256.4",
    "prefill_html": "3,208/3,341（作者自报 8.2K/32.7K）",
-   "ttft_html": "360ms"
+   "ttft_html": "360ms",
+    "c1nm_html": "52.3（上游 E32 自报）"
   },
   "setups": [
    {
@@ -4117,7 +4119,8 @@ window.RZ_DATA.recipes = [
   "c4_html": "118.3 agg（C2 71.6）",
   "c8_html": "",
   "prefill_html": "1,262（2.3K 冷态）",
-  "ttft_html": "190ms"
+  "ttft_html": "190ms",
+    "c1nm_html": "≈29（社区自报）"
  },
  "setups": [
   {

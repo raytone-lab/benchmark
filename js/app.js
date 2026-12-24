@@ -336,12 +336,14 @@
       if (o.simple) cap = '';   // 卡片副标题不再显示口径说明（只在详情里区别）
       var ttft = r.index && r.index.ttft_html ? String(r.index.ttft_html).trim() : '';
       if (ttft === '—') ttft = '';
-      var capTitle = esc((cap ? cap + ' · ' : '') + (ttft ? 'TTFT:' + ttft : ''));
+      var nm = r.index && r.index.c1nm_html ? String(r.index.c1nm_html).trim() : '';   // 无MTP（关草稿/投机关）时的最优单流 tok/s，仅有实测/口径数据时填
+      var capTitle = esc((cap ? cap + ' · ' : '') + (nm ? '无MTP单流 ' + nm + ' · ' : '') + (ttft ? 'TTFT:' + ttft : ''));
       return '<p class="rz-num"><span class="rz-num__v"' + (o.count ? " data-rz-count" : "") + ">" + esc(s.headline.text) + '</span><span class="rz-num__u">' +
         esc(s.headline.unit) + "</span></p>" + (!o.simple && hasMeter(s) ? meterHTML(s) : "") +
-        (cap || ttft ? '<p class="rz-cap"' + (o.full ? "" : ' title="' + capTitle + '"') + '>' +
+        (cap || nm || ttft ? '<p class="rz-cap"' + (o.full ? "" : ' title="' + capTitle + '"') + '>' +
           (cap ? '<span class="rz-cap__txt">' + esc(cap) + '</span>' : '') +
-          (ttft ? '<span class="rz-cap__ttft">' + (cap ? '· ' : '') + 'TTFT:' + esc(ttft) + '</span>' : '') + "</p>" : "");
+          (nm ? '<span class="rz-cap__nm">' + (cap ? '· ' : '') + '无MTP单流 ' + esc(nm) + '</span>' : '') +
+          (ttft ? '<span class="rz-cap__ttft">' + ((cap || nm) ? '· ' : '') + 'TTFT:' + esc(ttft) + '</span>' : '') + "</p>" : "");
     }
     function metaHTML(r, s, rank) {  // 机型 · 引擎（· 几种配置）：一行安静的说明，不贴药丸
       return '<p class="rz-card__meta"><span>' + esc(tagHW(s)) + "</span>" +
@@ -381,7 +383,9 @@
         '<div class="rz-card__fig"><div class="rz-card__metric-label"><span>' + metricLabel(r, s) + '</span>' +
         (best ? '<span class="rz-best-label">本榜最快</span>' : '') + '</div>' + figHTML(r, s, {simple:true}) + '</div>' +
         '<dl class="rz-card__facts"><div><dt>运行硬件</dt><dd title="' + esc(hwName(s)) + '">' + esc(tagHW(s)) + '</dd></div><div><dt>推理引擎</dt><dd>' + esc(ENGINES[s.engine] || s.engine) + '</dd></div></dl>' +
-        '<div class="rz-card__foot"><time datetime="' + esc(dateOf(r, s)) + '">' + esc(dateOf(r, s) || '实测记录') + '</time><span class="rz-more" aria-hidden="true">查看配置 ' + icon('arrow',15) + '</span></div></div>';
+        '<div class="rz-card__foot"><time datetime="' + esc(dateOf(r, s)) + '">' + esc(dateOf(r, s) || '实测记录') + '</time>' +
+        (window.RZ_DEPLOY_INDEX && window.RZ_DEPLOY_INDEX.indexOf(r.id) >= 0 ? '<button type="button" class="rz-deploy" data-rz-deploy="' + esc(r.id) + '" aria-haspopup="dialog">部署模型</button>' : '') +
+        '<span class="rz-more" aria-hidden="true">查看配置 ' + icon('arrow',15) + '</span></div></div>';
     }
     function cardEl(it, ctx) {        // 复用建过的卡片节点：档位和名次没变就不重绘内部
       var c = cardPool[it.r.id], sig = it.s.id + "|" + ctx.rank + "|" + (ctx.best ? 1 : 0);
@@ -835,7 +839,7 @@
       facts.forEach(function (f) { specs += '<div><dt>' + esc(f.k) + '</dt><dd>' + (f.v_html || '') + '</dd></div>'; });
       if (dateOf(r, s)) specs += '<div><dt>测试日期</dt><dd>' + esc(dateOf(r,s)) + '</dd></div>';
       var ix = r.index || {};
-      var metrics = [['C1 单流', ix.c1_html], ['C4 并发', ix.c4_html], ['C8 并发', ix.c8_html], ['8K 预填', ix.prefill_html ? esc(ix.prefill_html) + ' tok/s' : ''], ['TTFT（128 输入）', ix.ttft_html]].filter(function (x) { return x[1] && txt(x[1]) !== '—'; });
+      var metrics = [['C1 单流', ix.c1_html], ['无MTP 单流', ix.c1nm_html], ['C4 并发', ix.c4_html], ['C8 并发', ix.c8_html], ['8K 预填', ix.prefill_html ? esc(ix.prefill_html) + ' tok/s' : ''], ['TTFT（128 输入）', ix.ttft_html]].filter(function (x) { return x[1] && txt(x[1]) !== '—'; });
       var notes = metrics.length ? '<dl class="rz-dl">' + metrics.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' : '';
       if (card && card.highlights_html.length) {
         if (window.RZ_I18N && RZ_I18N.lang !== 'zh') notes += '<p class="rz-dlg__note">' + (RZ_I18N.lang === 'ja' ? '以下のハイライトは中国語の実測ログ原文です。' : 'Highlights below are kept in the original Chinese measurement log.') + '</p>';
@@ -997,7 +1001,8 @@
       }
     }
     function moveToast(into) {        // 模态对话框开着时页面其余部分被遮罩盖住：提示条挪进对话框里才看得见
-      (into ? dlg : root).appendChild(statusEl);
+      var host = (deployDlg && deployDlg.open) ? deployDlg : (into ? dlg : root);
+      host.appendChild(statusEl);
     }
     function toast(msg) {
       if (!statusEl) return;
@@ -1006,23 +1011,71 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { statusEl.removeAttribute("data-on"); }, 2200);
     }
+    /* ------------------------------------------------ 部署提示词弹窗 */
+    var deployDlg = null;
+    var deploySeq = 0;                 // 点击序号：懒加载回调迟到时只认最新一次点击，避免旧配方覆盖新弹窗
+    function openDeployPrompt(id, from) {
+      var d = window.RZ_DEPLOY && window.RZ_DEPLOY[id];
+      if (!d) return;
+      if (!deployDlg) {
+        deployDlg = document.createElement("dialog");
+        deployDlg.className = "rz-deploy-dlg";
+        deployDlg.addEventListener("click", function (ev) { if (ev.target === deployDlg) closeDeploy(); });
+        deployDlg.addEventListener("close", function () { lockScroll(false); });  // Esc 原生关闭也解锁（closeDeploy 的 open 早退拦不住这条路）
+        document.body.appendChild(deployDlg);
+      }
+      var recipe = null;
+      for (var i = 0; i < DATA.recipes.length; i++) if (DATA.recipes[i].id === id) { recipe = DATA.recipes[i]; break; }
+      /* 提示词正文 i18n：en/ja 有译文用译文，缺失回退中文原文（技术记号逐字一致） */
+      var lang = window.RZ_I18N && RZ_I18N.lang;
+      var body = (lang === 'en' && d.prompt_en) || (lang === 'ja' && d.prompt_ja) || d.prompt;
+      var bodyNote = '';
+      if (lang === 'ja') {
+        bodyNote = d.prompt_ja ? '<br>検証済み中国語原文からの翻訳です（技術記号は原文どおり）。' : '<br>日本語訳は未対応のため中国語原文を表示しています（検証済みの実行指示）。';
+      } else if (lang === 'en') {
+        bodyNote = d.prompt_en ? '<br>Translated from the verified Chinese original; technical tokens kept verbatim.' : '<br>English translation unavailable — showing the verified Chinese original.';
+      }
+      deployDlg.innerHTML =
+        '<div class="rz-deploy-dlg__frame">' +
+        '<div class="rz-deploy-dlg__head"><p class="rz-kicker">部署提示词</p>' +
+        '<h3 class="rz-deploy-dlg__name">' + esc(recipe ? recipe.name : id) + '</h3>' +
+        '<p class="rz-deploy-dlg__note">交给本机 AI Agent（或工程师）执行：目标导向、环境自识别</p>' +
+        '<p class="rz-deploy-dlg__note rz-deploy-dlg__meta"><span>更新</span> <time>' + esc(d.updated || "") + '</time>' + bodyNote + '</p></div>' +
+        '<pre class="rz-deploy-dlg__pre" translate="no">' + esc(body) + '</pre>' +
+        '<div class="rz-deploy-dlg__foot">' +
+        '<button type="button" class="rz-btn rz-btn--ink" data-rz-deploy-copy="' + esc(id) + '">复制提示词</button>' +
+        '<button type="button" class="rz-btn" data-rz-deploy-close="1">关闭</button></div></div>';
+      deployDlg.querySelectorAll("[data-rz-deploy-copy]").forEach(function (b) {
+        b.addEventListener("click", function () { copyText(body, window.RZ_I18N && RZ_I18N.lang !== 'zh' ? RZ_I18N.t("部署提示词已复制") : "部署提示词已复制", b); });
+      });
+      deployDlg.querySelector("[data-rz-deploy-close]").addEventListener("click", closeDeploy);
+      if (lang !== 'zh' && window.RZ_I18N && RZ_I18N.localize) RZ_I18N.localize(deployDlg); // 弹窗挂在 body 上，i18n 观察器不覆盖，手动本地化弹窗 chrome（PRE 正文已被 skip 保护）
+      if (typeof deployDlg.showModal === "function") deployDlg.showModal(); else deployDlg.setAttribute("open", "");
+      lockScroll(true);
+    }
+    function closeDeploy() {
+      if (!deployDlg || !deployDlg.open) return;
+      deployDlg.close ? deployDlg.close() : deployDlg.removeAttribute("open");
+      lockScroll(false);
+    }
     function copyText(str, ok, btn) {
+      var origLabel = btn ? (btn.getAttribute('aria-label') || btn.textContent.trim()) : '';   // 进门先存原标签，恢复时不猜按钮类型
       function settle(done) {
         toast(done ? ok : "复制失败，请手动选择文本");
         if (done && btn) {            // 按钮上的文案原位换成「已复制」，1.6 秒后换回来
           btn.setAttribute("data-copied", "true");
-          var originalLabel = btn.getAttribute('data-rz-copy') === 'config' ? '复制配置' : '复制链接';
-          btn.setAttribute('aria-label', '已复制');
+          btn.setAttribute('aria-label', window.RZ_I18N && RZ_I18N.lang !== 'zh' ? RZ_I18N.t('已复制') : '已复制');
           clearTimeout(btn.rzCopied);
-          btn.rzCopied = setTimeout(function () { btn.removeAttribute("data-copied"); btn.setAttribute('aria-label', originalLabel); }, 1600);
+          btn.rzCopied = setTimeout(function () { btn.removeAttribute("data-copied"); btn.setAttribute('aria-label', origLabel); }, 1600);
         }
       }
-      function legacy() {            // 剪贴板接口不可用时的退路：textarea 要放进对话框里，否则被模态遮罩挡成不可聚焦
+      function legacy() {            // 剪贴板接口不可用时的退路：textarea 要放进当前打开的对话框里，否则被模态遮罩挡成不可聚焦
         var ta = document.createElement("textarea"), done = false;
+        var host = (deployDlg && deployDlg.open) ? deployDlg : (dlg.open ? dlg : root);
         ta.value = str;
         ta.setAttribute("readonly", "");
         ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
-        (dlg.open ? dlg : root).appendChild(ta);
+        host.appendChild(ta);
         ta.select();
         try { done = document.execCommand("copy"); } catch (e) { done = false; }
         ta.parentNode.removeChild(ta);
@@ -1285,6 +1338,17 @@
         r4 = curRecipe();
         if (hit.getAttribute("data-rz-copy") === "config" && r4 && cur().setup) copyText(configText(r4, cur().setup), "已复制 " + r4.name + " 的配置", hit);
         else if (r4) copyText(linkFor(r4.id), "已复制链接", hit);
+      } else if ((hit = t.closest("[data-rz-deploy]"))) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        var depId = hit.getAttribute("data-rz-deploy");
+        deploySeq += 1;
+        var depSeq = deploySeq;
+        window.ensureDeployData(depId, function (ok) {       // 正文懒加载：注册表+按模型分文件，扩展只加文件不改本文件
+          if (depSeq !== deploySeq) return;                  // 迟到的旧请求：已被更新的点击取代，丢弃
+          if (ok) openDeployPrompt(depId, hit);
+          else toast(window.RZ_I18N && RZ_I18N.lang !== 'zh' ? RZ_I18N.t("部署提示词加载失败") : "部署提示词加载失败");
+        });
       } else if ((hit = t.closest("a[href^='http']"))) {
         hit.target = "_blank";                               // 数据里的外链一律新开页
         hit.rel = "noopener";
