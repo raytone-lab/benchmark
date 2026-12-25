@@ -3109,6 +3109,22 @@ window.RZ_DATA.cards = {
   "sections": [],
   "withheld": true
  },
+ "qwen4-35b-a3b-aldrise": {
+  "slug": "qwen4-35b-a3b-aldrise",
+  "title": "Qwen4-35B-A3B-NVFP4 · ALDRISE V8.2",
+  "measured": "2026-12-25",
+  "facts": [
+   {"k": "类别", "v_html": "llm（文本+图像入）", "items_html": []},
+   {"k": "参数 / 架构", "v_html": "35B-A3B-N20B-MTP2B NVFP4", "items_html": []},
+   {"k": "量化", "v_html": "NVFP4 权重 46.9G（RadixArk）+ ALDRISE V8 sidecar 34.3G（PLE 4bit + osaq295 专家对 + 4×DSpark-16 草稿）", "items_html": []},
+   {"k": "推理引擎", "v_html": "ALDRISE Engine V8.2.0（纯 C++17/CUDA 13 原生双进程，Apache-2.0；宿主 make 构建，零 Docker/零 Python）", "items_html": []},
+   {"k": "上下文", "v_html": "1048576（1M，/v1/models 自报）", "items_html": []},
+   {"k": "内存占用", "v_html": "起服后宿主 MemAvailable ≈53.4G（总 120G）", "items_html": []},
+   {"k": "起服时长", "v_html": "冷启 13–14 分钟（半热 5.5 分钟）；🔴 反复重启会触发 GPU 分配 wedge，仅重启可恢复——常驻运行规避（systemd qwen4-aldrise.service）", "items_html": []},
+   {"k": "协议兼容", "v_html": "OpenAI /v1/chat/completions（stream/logprobs）+ /v1/completions + Anthropic /v1/messages + /tokenize + cache_salt", "items_html": []},
+   {"k": "raytone-models", "v_html": "不纳管（原生双进程非容器引擎）；独立 systemd 路线", "items_html": []}
+  ]
+ },
  "qwen4-35b-a3b": {
   "slug": "qwen4-35b-a3b",
   "title": "Qwen4-35B-A3B-NVFP4",

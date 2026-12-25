@@ -2,6 +2,84 @@
 window.RZ_DATA = window.RZ_DATA || {};
 window.RZ_DATA.recipes = [
  {
+ id:  "qwen4-35b-a3b-aldrise",
+ board:  "decode",
+ name:  "Qwen4-35B-A3B",
+ variant:  "ALDRISE V8.2",
+ sub:  "35B-A3B-N20B-MTP2B NVFP4 · 1M",
+ task:  "llm",
+ hardware:  "spark",
+ sparks:  1,
+ tp:  1,
+ engine:  "aldrise",
+ headline:  {
+  value:  289.3,
+  text:  "289.3",
+  unit:  "tok/s"
+ },
+ caption:  "单流解码 · 最优口径（贪心）",
+ sort_value:  289.3,
+ config:  {
+  engine_html:  "ALDRISE V8.2 · 原生 C++",
+  setup_html:  " · NVFP4 46.9G + V8 sidecar 34.3G · DSpark×4 草稿",
+  detail_html:  "贪心 · KV=fp8 · osaq295/topk12 · ctx 1M · 512tok · 2026-12-25"
+ },
+ notes_html:  [],
+ date:  "2026-12-25",
+ card:  "qwen4-35b-a3b-aldrise",
+ facts:  [
+  {
+   k:  "参数 / 架构",
+   v_html:  "35B-A3B-N20B-MTP2B NVFP4"
+  },
+  {
+   k:  "量化",
+   v_html:  "NVFP4 权重 46.9G（RadixArk）+ ALDRISE V8 sidecar 34.3G（PLE 4bit + osaq295 专家对 + 4×DSpark-16 草稿）"
+  },
+  {
+   k:  "推理引擎",
+   v_html:  "ALDRISE Engine V8.2.0（纯 C++17/CUDA 13 原生双进程，Apache-2.0 开源；本机 make 构建）"
+  },
+  {
+   k:  "上下文",
+   v_html:  "1048576（1M，/v1/models 自报）"
+  },
+  {
+   k:  "内存占用",
+   v_html:  "起服后宿主 MemAvailable ≈53.4G（总 120G）"
+  },
+  {
+   k:  "慢加载警示",
+   v_html:  "🔴 冷启 13–14 分钟；反复重启会触发 GPU 分配 wedge（仅重启可恢复）——常驻运行规避（systemd qwen4-aldrise.service）"
+  }
+ ],
+ index:  {
+  c1_html:  "289.3(贪心中位)/381.7(最好)",
+  c4_html:  "463.5 agg(每流 112–124)",
+  c8_html:  "",
+  prefill_html:  "11,435（needle 96K 口径 15,274）",
+  ttft_html:  "78ms"
+ },
+ setups:  [
+  {
+   id:  "main",
+   sparks:  1,
+   tp:  1,
+   hardware:  "spark",
+   engine:  "aldrise",
+   engine_label_html:  "ALDRISE V8.2 · 原生 C++",
+   setup_html:  " · NVFP4 46.9G + V8 sidecar 34.3G · DSpark×4 草稿",
+   detail_html:  "贪心 · KV=fp8 · osaq295/topk12 · ctx 1M · 512tok · 2026-12-25",
+   date:  null,
+   headline:  {
+    value:  289.3,
+    text:  "289.3",
+    unit:  "tok/s"
+   }
+  }
+ ]
+},
+ {
   "id": "qwen4-35b-a3b",
   "board": "decode",
   "name": "Qwen4-35B-A3B",
