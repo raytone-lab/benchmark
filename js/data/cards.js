@@ -3113,6 +3113,18 @@ window.RZ_DATA.cards = {
   "slug": "qwen4-35b-a3b-aldrise",
   "title": "Qwen4-35B-A3B-NVFP4 · ALDRISE V8.2",
   "measured": "2026-12-25",
+  "highlights_html": [
+   "2026-12-25 1× Spark 77.35 实测（ALDRISE V8.2.0 原生 C++17、NVFP4 46.9G + V8 sidecar 34.3G、KV=fp8、osaq295/topk12、ctx 1M、快速基准口径）：<strong>贪心单流 289.3 中位（381.7 最好）/ C4 聚合 463.5 / TTFT128 78ms / prefill8K 11,435 tok/s</strong>；needle 96K 命中（3.9s，58,945 tok）。",
+   "官方自报（不同 harness 勿混比）：TP1 code decode 414.9 tok/s、64K 冷 prefill 15,828 / 1M 11,555 tok/s。",
+   "🔴 加载行为：冷启 13–14 分钟（半热 5.5 分钟）；反复重启会触发 GPU 分配 wedge（仅重启可恢复）——常驻运行规避（systemd qwen4-aldrise.service）。",
+   "raytone-models 不纳管（原生双进程非容器引擎）；API 兼容 OpenAI + Anthropic /v1/messages + cache_salt。"
+  ],
+  "sections": [
+   {"h_html": "总览", "level": 2, "blocks": [
+    {"t": "quote", "html": "⚠ 快速基准口径（非 bench3）：单轮 chat 计时含 HTTP 往返；跨 harness 对照先核口径。加载慢与重启 wedge 详见配方卡。"}
+   ]}
+  ],
+  "withheld": false,
   "facts": [
    {"k": "类别", "v_html": "llm（文本+图像入）", "items_html": []},
    {"k": "参数 / 架构", "v_html": "35B-A3B-N20B-MTP2B NVFP4", "items_html": []},

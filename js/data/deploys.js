@@ -9,7 +9,8 @@ window.RZ_DEPLOY_INDEX = [
   "nemochonk-nano-95b-a7b",
   "deepseek-v4.1-flash-1214-mia155",
   "qwen4-35b-a3b",
-  "qwen4-35b-a3b-thor-pico"
+  "qwen4-35b-a3b-thor-pico",
+  "qwen4-35b-a3b-aldrise"
 ];
 (function () {
   var BASE = (function () {
