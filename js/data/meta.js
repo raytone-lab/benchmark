@@ -3,7 +3,7 @@ window.RZ_DATA = window.RZ_DATA || {};
 window.RZ_DATA.meta = {
  "schema": 1,
  "mode": "public",
- "updated": "2026-12-25",
+ "updated": "2026-12-27",
  "meter_max": 500,
  "hardware": {
   "spark": {
@@ -36,6 +36,8 @@ window.RZ_DATA.meta = {
   "funasr": "FunASR",
   "onnx": "ONNX Runtime",
   "ds4": "ds4-server（YoungAi）",
+  "aldrise": "ALDRISE Engine",
+  "qwenimage": "diffusers qwenimage",
   "native": "专用引擎 / 原生栈",
   "pico": "pico-thor-qwen4"
  },
@@ -134,7 +136,7 @@ window.RZ_DATA.meta = {
   {
    "id": "updated",
    "label": "数据更新",
-   "value": "2026-12-25",
+   "value": "2026-12-27",
    "hint": "口径注记见页末"
   }
  ],

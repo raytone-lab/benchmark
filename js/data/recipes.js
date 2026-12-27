@@ -6,7 +6,7 @@ window.RZ_DATA.recipes = [
  board:  "decode",
  name:  "Qwen4-35B-A3B",
  variant:  "ALDRISE V8.2",
- sub:  "35B-A3B-N20B-MTP2B NVFP4 · 1M",
+ sub:  "35B-A3B-N20B-MTP2B NVFP4",
  task:  "llm",
  hardware:  "spark",
  sparks:  1,
@@ -775,7 +775,8 @@ window.RZ_DATA.recipes = [
    "c4_html": "205.8(我方)",
    "c8_html": "388.4 agg",
    "prefill_html": "",
-   "ttft_html": ""
+   "ttft_html": "",
+   "c1nm_html": "85.3"
   },
   "setups": [
    {
@@ -849,7 +850,8 @@ window.RZ_DATA.recipes = [
    "c4_html": "197.1(聚合)",
    "c8_html": "",
    "prefill_html": "",
-   "ttft_html": ""
+   "ttft_html": "",
+   "c1nm_html": "≈25.5（社区自报）"
   },
   "setups": [
    {
@@ -1222,7 +1224,8 @@ window.RZ_DATA.recipes = [
    "c4_html": "73.1(code)/73.4(prose)(无草稿聚合)(我方)",
    "c8_html": "",
    "prefill_html": "",
-   "ttft_html": "183ms"
+   "ttft_html": "183ms",
+   "c1nm_html": "37.4"
   },
   "setups": [
    {

@@ -49,6 +49,9 @@
     if (m.callout && meta.callout) Object.keys(m.callout).forEach(function (k) { meta.callout[k] = m.callout[k]; });
     if (m.links && meta.links) Object.keys(m.links).forEach(function (k) { meta.links[k] = m.links[k]; });
     if (m.engines && meta.engines) Object.keys(m.engines).forEach(function (k) { meta.engines[k] = m.engines[k]; });
+    if (meta.engines) Object.keys(meta.engines).forEach(function (k) { if (CJK.test(meta.engines[k])) meta.engines[k] = tr(meta.engines[k]); });
+    if (meta.tasks) Object.keys(meta.tasks).forEach(function (k) { if (CJK.test(meta.tasks[k])) meta.tasks[k] = tr(meta.tasks[k]); });
+    if (meta.boards) Object.keys(meta.boards).forEach(function (k) { var b = meta.boards[k]; if (b) { if (CJK.test(b.label || '')) b.label = tr(b.label); if (CJK.test(b.caption || '')) b.caption = tr(b.caption); } });
   }
 
   function applyData() {
@@ -56,7 +59,35 @@
     var D = window.RZ_DATA;
     if (!D) return;
     mergeMeta(D.meta);
+    function trItems(items) {
+      return (items || []).map(function (x) {
+        if (typeof x === 'string') return tr(x);
+        return { html: tr(x.html), items: x.items && x.items.length ? trItems(x.items) : (x.items || []) };
+      });
+    }
+    function trBlocks(blocks) {
+      return (blocks || []).map(function (b) {
+        if (b.t === 'p' || b.t === 'quote') return { t: b.t, html: tr(b.html) };
+        if (b.t === 'ul' || b.t === 'ol') return { t: b.t, items: trItems(b.items) };
+        if (b.t === 'table') return { t: 'table', head: (b.head || []).map(tr), rows: (b.rows || []).map(function (row) { return row.map(tr); }) };
+        if (b.t === 'code') return { t: 'code', text: tr(b.text) };
+        return b;
+      });
+    }
+    function trSection(sec) {
+      var rawH = (sec && (sec.h_html || sec.title)) || '';   // 原始中文标题：app.js sectionZone 按它分类（译文标题不能当分类键）
+      if (sec && sec.html !== undefined) { var o0 = { title: tr(sec.title || sec.h_html || ''), html: tr(sec.html), _h0: rawH }; if (sec.level !== undefined) o0.level = sec.level; return o0; }
+      var out = { _h0: rawH };
+      if (sec.h_html !== undefined) out.h_html = tr(sec.h_html);
+      if (sec.title !== undefined) out.title = tr(sec.title);
+      if (sec.level !== undefined) out.level = sec.level;
+      if (sec.blocks) out.blocks = trBlocks(sec.blocks);
+      if (sec.items) out.items = trItems(sec.items);
+      return out;
+    }
     (D.recipes || []).forEach(function (r) {
+      r.name = tr(r.name);
+      r.variant = tr(r.variant);
       r.sub = tr(r.sub);
       r.caption = tr(r.caption);
       if (r.config) {
@@ -64,7 +95,7 @@
         r.config.setup_html = tr(r.config.setup_html);
         r.config.detail_html = tr(r.config.detail_html);
       }
-      (r.facts || []).forEach(function (f) { f.k = tr(f.k); f.v_html = tr(f.v_html); });
+      (r.facts || []).forEach(function (f) { f._k0 = f.k; f.k = tr(f.k); f.v_html = tr(f.v_html); if (f.items_html && f.items_html.length) f.items_html = f.items_html.map(function (x) { return typeof x === 'string' ? tr(x) : { html: tr(x.html), items: x.items && x.items.length ? trItems(x.items) : (x.items || []) }; }); });
       if (r.notes_html) r.notes_html = r.notes_html.map(tr);
       if (r.index) Object.keys(r.index).forEach(function (k) { r.index[k] = tr(r.index[k]); });
       (r.setups || []).forEach(function (s) {
@@ -79,12 +110,13 @@
       var c = D.cards[k];
       c.title = tr(c.title);
       (c.facts || []).forEach(function (f) {
+        f._k0 = f.k;
         f.k = tr(f.k);
         f.v_html = tr(f.v_html);
         if (f.items_html) f.items_html = f.items_html.map(tr);
       });
-      // highlights_html and sections stay in the original language: they are the
-      // long measurement log, shown with an explicit appendix label.
+      if (c.highlights_html) c.highlights_html = c.highlights_html.map(tr);
+      if (c.sections) c.sections = c.sections.map(trSection);
     });
   }
 
@@ -93,15 +125,15 @@
     UI['找到'] = 'Found'; UI['显示'] = 'Showing'; UI['共'] = 'Total'; UI['（共'] = '(of';
     UI['组内第'] = 'Rank'; UI['台'] = '×'; UI['已复制'] = 'Copied'; UI['实测日期'] = 'Measured';
     UI['注意'] = 'Note'; UI['速度条刻度'] = 'Meter scale';
-    UI['部署模型'] = 'Deploy'; UI['部署提示词'] = 'Deploy Prompt'; UI['复制提示词'] = 'Copy prompt';
-    UI['关闭'] = 'Close'; UI['部署提示词已复制'] = 'Deploy prompt copied'; UI['更新'] = 'Updated'; UI['部署提示词加载失败'] = 'Failed to load the deploy prompt. Please retry.'; UI['无MTP单流'] = 'No-MTP single-stream'; UI['无MTP 单流'] = 'No-MTP single-stream';
+    UI['部署模型'] = 'Deploy'; UI['部署提示词'] = 'Deploy Prompt'; UI['复制提示词'] = 'Copy prompt'; UI['复制部署指南'] = 'Copy deploy guide';
+    UI['关闭'] = 'Close'; UI['复制失败，请手动选择文本'] = 'Copy failed — please select the text manually.'; UI['部署提示词已复制'] = 'Deploy prompt copied'; UI['更新'] = 'Updated'; UI['部署提示词加载失败'] = 'Failed to load the deploy prompt. Please retry.'; UI['无MTP单流'] = 'No-MTP single-stream'; UI['无MTP 单流'] = 'No-MTP single-stream';
     UI['交给本机 AI Agent（或工程师）执行：目标导向、环境自识别'] = 'Hand this prompt to a local AI agent (or an engineer): goal-oriented, environment self-detecting.';
   } else if (lang === 'ja') {
     UI['找到'] = '該当'; UI['显示'] = '表示中'; UI['共'] = '合計'; UI['（共'] = '（全';
     UI['组内第'] = 'グループ内'; UI['台'] = '台'; UI['已复制'] = 'コピーしました'; UI['实测日期'] = '測定日';
     UI['注意'] = '注記'; UI['速度条刻度'] = 'メーター目盛り';
-    UI['部署模型'] = 'デプロイ'; UI['部署提示词'] = 'デプロイ用プロンプト'; UI['复制提示词'] = 'プロンプトをコピー';
-    UI['关闭'] = '閉じる'; UI['部署提示词已复制'] = 'デプロイ用プロンプトをコピーしました'; UI['更新'] = '更新'; UI['部署提示词加载失败'] = 'デプロイ用プロンプトの読み込みに失敗しました。再試行してください。'; UI['无MTP单流'] = '非MTP単流'; UI['无MTP 单流'] = '非MTP単流';
+    UI['部署模型'] = 'デプロイ'; UI['部署提示词'] = 'デプロイ用プロンプト'; UI['复制提示词'] = 'プロンプトをコピー'; UI['复制部署指南'] = 'デプロイガイドをコピー';
+    UI['关闭'] = '閉じる'; UI['复制失败，请手动选择文本'] = 'コピーに失敗しました。手動でテキストを選択してください。'; UI['部署提示词已复制'] = 'デプロイ用プロンプトをコピーしました'; UI['更新'] = '更新'; UI['部署提示词加载失败'] = 'デプロイ用プロンプトの読み込みに失敗しました。再試行してください。'; UI['无MTP单流'] = '非MTP単流'; UI['无MTP 单流'] = '非MTP単流';
     UI['交给本机 AI Agent（或工程师）执行：目标导向、环境自识别'] = 'このプロンプトをローカルの AI エージェント（またはエンジニア）に渡して実行します：目標指向・環境自己検出。';
   }
   var EN_PATTERNS = [
@@ -117,6 +149,7 @@
     [/^无MTP单流 (.+)$/, 'No-MTP single-stream $1'],
     [/^(.+?)（上游 E32 自报）$/, '$1 (upstream E32 self-report)'],
     [/^(.+?)（社区自报）$/, '$1 (community self-report)'],
+    [/^查看 (.+) 的实测详情$/, 'View details: $1'],
     [/^组内第 (\d+) 名$/, 'Rank $1 in group'],
     [/^找到 (\d+) 组匹配配置$/, 'Found $1 matching configurations'],
     [/^显示 (\d+) 组配置（共 (\d+) 组配置，已筛选）$/, 'Showing $1 of $2 configurations (filtered)'],
@@ -129,7 +162,11 @@
     [/^组内第 /, 'Rank '],
     [/^全部配置$/, 'All configurations'],
     [/^全部引擎$/, 'All engines'],
+    [/^(\d+) 组运行配置，覆盖 RTX Spark、DGX Spark 与 Jetson AGX Thor。$/, '$1 runtime configurations across RTX Spark, DGX Spark, and Jetson AGX Thor.'],
+    [/^共 (\d+) 组配置$/, 'Total $1 configurations'],
     [/^共 (\d+) (.*)$/, 'Total $1 $2'],
+    [/^越高越好 · 速度条刻度 0–(\d+) tok\/s$/, 'Higher is better · meter scale 0–$1 tok/s'],
+    [/^越低越好 · 速度条刻度 0–(\d+) tok\/s$/, 'Lower is better · meter scale 0–$1 tok/s'],
     [/^越高越好(.*)$/, 'Higher is better$1'],
     [/^越低越好(.*)$/, 'Lower is better$1'],
     [/^去掉筛选：(.+)$/, function (m, x) { return 'Remove filter: ' + translateAttr(x); }],
@@ -150,6 +187,7 @@
     [/^无MTP单流 (.+)$/, '非MTP単流 $1'],
     [/^(.+?)（上游 E32 自报）$/, '$1（上流 E32 自報）'],
     [/^(.+?)（社区自报）$/, '$1（コミュニティ自報）'],
+    [/^查看 (.+) 的实测详情$/, '$1 の実測詳細を見る'],
     [/^组内第 (\d+) 名$/, 'グループ内 $1 位'],
     [/^找到 (\d+) 组匹配配置$/, '$1 件の一致構成'],
     [/^显示 (\d+) 组配置（共 (\d+) 组配置，已筛选）$/, '表示中 $1 / 全 $2 構成（絞り込み済み）'],
@@ -162,7 +200,11 @@
     [/^组内第 /, 'グループ内 '],
     [/^全部配置$/, 'すべての構成'],
     [/^全部引擎$/, 'すべてのエンジン'],
+    [/^(\d+) 组运行配置，覆盖 RTX Spark、DGX Spark 与 Jetson AGX Thor。$/, 'RTX Spark・DGX Spark・Jetson AGX Thor にわたる $1 の実行構成。'],
+    [/^共 (\d+) 组配置$/, '合計 $1 構成'],
     [/^共 (\d+) (.*)$/, '合計 $1 $2'],
+    [/^越高越好 · 速度条刻度 0–(\d+) tok\/s$/, '高いほど良い · メーター目盛り 0–$1 tok/s'],
+    [/^越低越好 · 速度条刻度 0–(\d+) tok\/s$/, '低いほど良い · メーター目盛り 0–$1 tok/s'],
     [/^越高越好(.*)$/, '高いほど良い$1'],
     [/^越低越好(.*)$/, '低いほど良い$1'],
     [/^去掉筛选：(.+)$/, function (m, x) { return 'フィルタを解除：' + translateAttr(x); }],

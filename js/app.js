@@ -174,6 +174,12 @@
       var label = (HW[s.hardware] && HW[s.hardware].label) || (HW.spark && HW.spark.label) || "DGX Spark";
       return s.sparks > 1 ? s.sparks + " 台 " + label : label;
     }
+    function hwCopyName(s, lang) {    // 复制配置用：英文界面不出现「台」
+      if (lang !== 'en') return hwName(s);
+      if (s.hardware === "thor") return (HW.thor && HW.thor.label) || "Jetson AGX Thor";
+      var label = (HW[s.hardware] && HW[s.hardware].label) || (HW.spark && HW.spark.label) || "DGX Spark";
+      return s.sparks > 1 ? s.sparks + "× " + label : label;
+    }
     function hwKey(s) { return "m" + (s.hardware === "thor" ? 1 : s.sparks); }   // 机型不分列：按台数归组（单机/双机/三机）
     function hwLabel(k) { var n = parseInt(k.slice(1), 10); return { 1: "单机", 2: "双机", 3: "三机" }[n] || (n + " 机"); }
     function meterHTML(s) {          // 速度条：全榜共用一条刻度 0–MAX，读屏念数值与刻度
@@ -189,7 +195,7 @@
       hits.forEach(function (node) {
         var frag = document.createDocumentFragment();
         node.nodeValue.split("⚠").forEach(function (part, i) {
-          if (i) frag.appendChild(el("span", "rz-warn", null)).innerHTML = icon("warn", 14) + '<span class="rz-visually-hidden">注意 </span>';
+          if (i) frag.appendChild(el("span", "rz-warn", null)).innerHTML = icon("warn", 14) + '<span class="rz-visually-hidden">' + (window.RZ_I18N && RZ_I18N.lang !== 'zh' ? esc(RZ_I18N.t('注意')) : '注意') + ' </span>';
           if (part) frag.appendChild(document.createTextNode(part));
         });
         node.parentNode.replaceChild(frag, node);
@@ -355,6 +361,7 @@
       return '<p class="' + cls + '"><b>' + (s.engine_label_html || "") + "</b>" + (s.setup_html || "") +
         (s.detail_html ? "<br>" + s.detail_html.replace(/href="#board-small"/g, 'href="#recipes"') : "") + "</p>";
     }
+    function hasDeploy(id) { return !!(window.RZ_DEPLOY_INDEX && window.RZ_DEPLOY_INDEX.indexOf(id) >= 0); }
     function displayName(r) {
       return esc(r.name) + (r.variant ? '<span class="rz-card__variant"> · ' + esc(r.variant) + "</span>" : "");
     }
@@ -378,14 +385,13 @@
     function cardHTML(r, s, rank, best) {
       return '<div class="rz-card__surface"><div class="rz-card__head">' + logoHTML(r) +
         '<span class="rz-card__rank" aria-label="组内第 ' + rank + ' 名">' + pad(rank) + '</span>' +
-        '<h4 class="rz-card__name"><button type="button" data-rz-open="' + esc(r.id) + '" aria-haspopup="dialog" aria-label="' + esc(r.name + (r.variant ? ' · ' + r.variant : '')) + '">' + esc(r.name) + '</button></h4>' +
-        '<p class="rz-card__sub" title="' + esc(r.sub || r.variant || '') + '">' + esc(r.sub || r.variant || '') + '</p></div>' +
+        '<h4 class="rz-card__name"><button type="button" data-rz-open="' + esc(r.id) + '" aria-haspopup="dialog" aria-label="查看 ' + esc(r.name) + ' 的实测详情"' + (r.sub || r.variant ? ' aria-describedby="rz-card-sub-' + esc(r.id) + '"' : '') + '>' + esc(r.name) + '</button></h4>' +
+        '<p class="rz-card__sub" id="rz-card-sub-' + esc(r.id) + '" title="' + esc(r.sub || r.variant || '') + '">' + esc(r.sub || r.variant || '') + '</p></div>' +
         '<div class="rz-card__fig"><div class="rz-card__metric-label"><span>' + metricLabel(r, s) + '</span>' +
         (best ? '<span class="rz-best-label">本榜最快</span>' : '') + '</div>' + figHTML(r, s, {simple:true}) + '</div>' +
         '<dl class="rz-card__facts"><div><dt>运行硬件</dt><dd title="' + esc(hwName(s)) + '">' + esc(tagHW(s)) + '</dd></div><div><dt>推理引擎</dt><dd>' + esc(ENGINES[s.engine] || s.engine) + '</dd></div></dl>' +
         '<div class="rz-card__foot"><time datetime="' + esc(dateOf(r, s)) + '">' + esc(dateOf(r, s) || '实测记录') + '</time>' +
-        (window.RZ_DEPLOY_INDEX && window.RZ_DEPLOY_INDEX.indexOf(r.id) >= 0 ? '<button type="button" class="rz-deploy" data-rz-deploy="' + esc(r.id) + '" aria-haspopup="dialog">部署模型</button>' : '') +
-        '<span class="rz-more" aria-hidden="true">查看配置 ' + icon('arrow',15) + '</span></div></div>';
+        (hasDeploy(r.id) ? '<button type="button" class="rz-deploy" data-rz-deploy="' + esc(r.id) + '" aria-haspopup="dialog">部署模型</button>' : '') + '</div></div>';
     }
     function cardEl(it, ctx) {        // 复用建过的卡片节点：档位和名次没变就不重绘内部
       var c = cardPool[it.r.id], sig = it.s.id + "|" + ctx.rank + "|" + (ctx.best ? 1 : 0);
@@ -786,7 +792,7 @@
       var button = dlgBody.querySelector('[data-rz-detail-tab="' + next + '"]');
       var incoming = host && host.querySelector('#rz-detail-' + next);
       if (!host || !button || !incoming || closing) return;
-      if (next === detailTab) { button.focus({preventScroll:true}); return; }
+      if (next === detailTab) { if (next === 'deploy') { var r0 = curRecipe(); if (r0) fillDeployTab(r0.id); } button.focus({preventScroll:true}); return; }
 
       // 读取当前插值高度再改布局，快速切换也从屏幕上正在显示的尺寸接续。
       var outgoing = host.querySelector('#rz-detail-' + detailTab);
@@ -794,6 +800,7 @@
       var animate = dlg.open && !M.reduced() && typeof host.animate === 'function';
       var turn = ++detailMotion;
       detailTab = next;
+      if (next === 'deploy') { var dr = curRecipe(); if (dr) fillDeployTab(dr.id); }
       if (animate) host.style.height = fromHeight + 'px';
       dlgBody.querySelectorAll('[data-rz-detail-tab]').forEach(function (tab) {
         var active = tab === button;
@@ -832,20 +839,152 @@
       if (!(to > 0) || to.toFixed(dec) !== t) return;
       M.countTo(node, to * 0.82, to, { duration: 480, format: function (v) { return v.toFixed(dec); } });
     }
+    /* ------------------------------------------------ 信息分配：facts / sections 归入 运行配置 / 模型规格 / 实测记录
+       唯一归属按原始中文键分类（i18n.js 在翻译前把原键写到 _k0），避免依赖已翻译的 k。 */
+    var FACT_ALIAS = {'引擎':'引擎','推理引擎':'引擎','拓扑 / TP':'TP','TP':'TP','内存':'内存占用','内存占用':'内存占用'};
+    var FACT_RECORD_RE = /实测|吞吐|指标|对位|质量|验收|复核|基准|已知|历史|参考|MTP|单机|启动|加载|起服|慢加载|issue/i;
+    var FACT_CONFIG_RE = /引擎|TP|硬件|部署|raytone|协议|不可行|内存|状态/i;
+    function factKey0(f) { return String((f && (f._k0 || f.k)) || '').trim(); }
+    function factNormKey(f) { var k = factKey0(f); return FACT_ALIAS[k] || k; }
+    function factZone(f) {
+      var k = factKey0(f);
+      if (FACT_RECORD_RE.test(k)) return 'records';
+      if (FACT_CONFIG_RE.test(k)) return 'config';
+      return 'specs';
+    }
+    function normTxt(html) { return String(html || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
+    function itemsHTML(items) {      // items 可为字符串或 {html, items}
+      return items && items.length ? '<ul>' + items.map(function (x) {
+        return '<li>' + (typeof x === 'string' ? x : (x.html || '') + (x.items && x.items.length ? itemsHTML(x.items) : '')) + '</li>';
+      }).join('') + '</ul>' : '';
+    }
+    function itemsPlain(items) {
+      return (items || []).map(function (x) {
+        var t = typeof x === 'string' ? x : (x.html || '');
+        var sub = (x && x.items && x.items.length) ? ' ' + itemsPlain(x.items) : '';
+        return normTxt(t) + sub;
+      }).join(' ');
+    }
+    function factPlain(e, lang) {
+      var sep = lang === 'en' ? ': ' : '：';
+      var out = e.k + sep + normTxt(e.v_html);
+      if (e.items_html && e.items_html.length) out += ' ' + itemsPlain(e.items_html);
+      var altK = lang === 'en' ? 'Card: ' : (lang === 'ja' ? 'カード：' : '资料卡：');
+      (e.alt || []).forEach(function (a) { out += '\n  ' + altK + normTxt(a.v_html) + (a.items_html && a.items_html.length ? ' ' + itemsPlain(a.items_html) : ''); });
+      return out;
+    }
+    function factHTML(e) {
+      var alt = (e.alt || []).map(function (a) {
+        return '<span class="rz-dl__alt"><span class="rz-dl__altk">资料卡：</span>' + (a.v_html || '') + '</span>' + itemsHTML(a.items_html);
+      }).join('');
+      return '<div><dt>' + esc(e.k) + '</dt><dd>' + (e.v_html || '') + itemsHTML(e.items_html) + alt + '</dd></div>';
+    }
+    /* 合并 recipe.facts 与 card.facts（recipe 优先）：同键同文去重、包含者取长（附属列表合并去重）；
+       同键异文不覆盖，卡片版本挂在同一条目的“资料卡：”下（多为跨配置/更详细的表述），保证不静默丢信息。 */
+    function collectFacts(r, card) {
+      var zones = { config: [], specs: [], records: [] }, idx = {};
+      function mergeItems(e, f) {
+        (f.items_html || []).forEach(function (x) {
+          var sx = JSON.stringify(x);
+          if (!e.items_html.some(function (y) { return JSON.stringify(y) === sx; })) e.items_html.push(x);
+        });
+      }
+      function add(f) {
+        var z = factZone(f), nk = z + '|' + factNormKey(f);
+        var e = idx[nk];
+        if (!e) { e = { k: f.k, v_html: f.v_html || '', items_html: (f.items_html || []).slice(), alt: [] }; idx[nk] = e; zones[z].push(e); return; }
+        var a = normTxt(f.v_html), b = normTxt(e.v_html);
+        if (a === b || b.indexOf(a) >= 0) { mergeItems(e, f); return; }
+        if (a.indexOf(b) >= 0) { e.v_html = f.v_html || ''; mergeItems(e, f); return; }
+        if (e.alt.some(function (x) { return normTxt(x.v_html) === a; })) return;
+        e.alt.push({ v_html: f.v_html || '', items_html: (f.items_html || []).slice() });
+      }
+      (r.facts || []).forEach(add);
+      ((card && card.facts) || []).forEach(add);
+      return zones;
+    }
+    function cfgFactsOf(F, cfgBase) {   // 与 cfgHTML 文本完全重复的 fact 不再重复展示（只保留其“资料卡：”异文）
+      var cfgText = txt(cfgBase).replace(/\s+/g, ' ');
+      return F.config.map(function (f) {
+        var v = normTxt(f.v_html), dup = v && cfgText.indexOf(v) >= 0;
+        if (!dup) return f;
+        if (!f.alt.length && !(f.items_html || []).length) return null;
+        return { k: f.k, v_html: '', items_html: f.items_html || [], alt: f.alt };
+      }).filter(Boolean);
+    }
+    function blocksPlain(blocks) {
+      return (blocks || []).map(function (b) {
+        if (b.t === 'p' || b.t === 'quote') return normTxt(b.html);
+        if (b.t === 'ul' || b.t === 'ol') return itemsPlain(b.items || []);
+        if (b.t === 'table') return (b.head || []).map(normTxt).concat((b.rows || []).map(function (r) { return r.map(normTxt).join(' | '); })).join(' | ');
+        if (b.t === 'code') return b.text || '';
+        return '';
+      }).filter(Boolean).join('\n');
+    }
+    function sectionPlain(sec) {
+      var head = sectionHeading(sec);
+      var body = sec && sec.html !== undefined ? normTxt(sec.html) : blocksPlain(sec && sec.blocks);
+      return body ? head + '\n' + body : head;
+    }
+    function sectionHeading(sec) { return String((sec && (sec.h_html || sec.title)) || '').trim(); }
+    function sectionZone(sec) {
+      var h = String((sec && (sec._h0 || sec.h_html || sec.title)) || '').trim();   // 用原始中文标题分类（翻译后仍可靠）
+      if (/配置|前置/.test(h)) return 'config';
+      if (/关系/.test(h)) return 'specs';
+      return 'records';
+    }
+    function sectionBodyHTML(sec) {
+      if (sec && sec.html !== undefined) return '<p>' + sec.html + '</p>';
+      return blocksHTML((sec && sec.blocks) || []);
+    }
+    function sectionsHTML(list) {
+      return list.length ? '<div class="rz-doc">' + list.map(function (sec) {
+        var h = sectionHeading(sec), lv = sec.level || 2;
+        return (lv <= 2 ? '<h3 class="rz-h3">' : '<h4 class="rz-doc-h4">') + h + (lv <= 2 ? '</h3>' : '</h4>') + sectionBodyHTML(sec);
+      }).join('') + '</div>' : '';
+    }
+    function collectSections(card) {
+      var zones = { config: [], specs: [], records: [] };
+      ((card && card.sections) || []).forEach(function (sec) {
+        if (!sec || (sec.html === undefined && !(sec.blocks && sec.blocks.length) && !(sec.items && sec.items.length))) return;
+        if (sec.items && !sec.blocks && sec.html === undefined) sec = { title: sec.title || sec.h_html, level: sec.level || 2, blocks: [{ t: 'ul', items: sec.items }] };
+        zones[sectionZone(sec)].push(sec);
+      });
+      return zones;
+    }
     function summaryHTML(r, s) {
       var card = r.card ? CARDS[r.card] : null;
-      var facts = r.facts && r.facts.length ? r.facts : (card ? card.facts.slice(0, 6) : []);
-      var specs = '<div><dt>运行硬件</dt><dd>' + esc(hwName(s)) + '</dd></div><div><dt>任务类型</dt><dd>' + esc(TASKS[r.task] || r.task) + '</dd></div>';
-      facts.forEach(function (f) { specs += '<div><dt>' + esc(f.k) + '</dt><dd>' + (f.v_html || '') + '</dd></div>'; });
-      if (dateOf(r, s)) specs += '<div><dt>测试日期</dt><dd>' + esc(dateOf(r,s)) + '</dd></div>';
+      var F = collectFacts(r, card), S = collectSections(card);
+      var lang = window.RZ_I18N && RZ_I18N.lang;
+      /* 运行配置：当前 setup 的环境/引擎/参数 + config 类事实（与 cfgHTML 完全重复的文本不再重复展示） */
+      var cfgBase = cfgHTML(s, 'rz-config');
+      var cfgFacts = cfgFactsOf(F, cfgBase);
+      var config = cfgBase +
+        (cfgFacts.length ? '<dl class="rz-dl rz-dl--cfg">' + cfgFacts.map(factHTML).join('') + '</dl>' : '') +
+        (S.config.length ? sectionsHTML(S.config) : '');
+      /* 模型规格：身份 + 模型/权重事实 + 关系类正文 */
+      var specFacts = '<div><dt>任务类型</dt><dd>' + esc(TASKS[r.task] || r.task) + '</dd></div>' + F.specs.map(factHTML).join('');
+      var specs = '<dl class="rz-dl">' + specFacts + '</dl>' + (S.specs.length ? sectionsHTML(S.specs) : '');
+      /* 实测记录：指标表 → 补充注记 → 亮点 → 记录类事实（长文单列）→ 记录类正文 */
       var ix = r.index || {};
-      var metrics = [['C1 单流', ix.c1_html], ['无MTP 单流', ix.c1nm_html], ['C4 并发', ix.c4_html], ['C8 并发', ix.c8_html], ['8K 预填', ix.prefill_html ? esc(ix.prefill_html) + ' tok/s' : ''], ['TTFT（128 输入）', ix.ttft_html]].filter(function (x) { return x[1] && txt(x[1]) !== '—'; });
-      var notes = metrics.length ? '<dl class="rz-dl">' + metrics.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' : '';
-      if (card && card.highlights_html.length) {
-        if (window.RZ_I18N && RZ_I18N.lang !== 'zh') notes += '<p class="rz-dlg__note">' + (RZ_I18N.lang === 'ja' ? '以下のハイライトは中国語の実測ログ原文です。' : 'Highlights below are kept in the original Chinese measurement log.') + '</p>';
-        notes += '<ul class="rz-hl">' + card.highlights_html.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>';
+      var pf = ix.prefill_html || '';
+      var pfVal = pf ? esc(pf) + (/tok\/s/i.test(pf) ? '' : ' tok/s') : '';
+      var metrics = [['C1 单流', ix.c1_html], ['无MTP 单流', ix.c1nm_html], ['C4 并发', ix.c4_html], ['C8 并发', ix.c8_html], ['预填', pfVal], ['TTFT（128 输入）', ix.ttft_html]];
+      if (dateOf(r, s)) metrics.push(['测试日期', esc(dateOf(r, s))]);
+      if (card && card.measured && card.measured !== dateOf(r, s)) metrics.push(['资料卡日期', esc(card.measured)]);
+      metrics = metrics.filter(function (x) { return x[1] && txt(x[1]) !== '—'; });
+      var records = metrics.length ? '<dl class="rz-dl">' + metrics.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' +
+        '<p class="rz-dlg__note">最优单流值；不同测试条件下的结果不宜直接比较。</p>' : '';
+      if (r.notes_html && r.notes_html.length) {
+        records += '<ul class="rz-hl">' + r.notes_html.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>';
       }
-      if (!notes) notes = '<p class="rz-dlg__note">暂无更多测试记录，当前结果与条件已列在运行配置中。</p>';
+      if (card && card.highlights_html && card.highlights_html.length) {
+        records += '<ul class="rz-hl">' + card.highlights_html.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>';
+      }
+      if (F.records.length) records += '<dl class="rz-dl rz-dl--long">' + F.records.map(factHTML).join('') + '</dl>';
+      if (S.records.length) records += sectionsHTML(S.records);
+      if (!txt(records).trim()) records = '<p class="rz-dlg__note">暂无更多测试记录，当前结果与条件已列在运行配置中。</p>';
+
       var out = '<header class="rz-detail__header">' + logoHTML(r, true) + '<div><h2 class="rz-dlg__title" id="rz-dlg-title">' + displayName(r) + '</h2>' +
         (r.sub ? '<p class="rz-card__sub">' + esc(r.sub) + '</p>' : '') + '</div></header>' +
         '<div class="rz-detail__overview"><div class="rz-detail__metric"><span class="rz-detail__metric-label">' + metricLabel(r, s) + '</span>' + figHTML(r,s,{full:true}) + '</div>' +
@@ -855,49 +994,29 @@
           return '<button type="button" data-rz-setup="' + esc(x.id) + '" aria-pressed="' + (x === s) + '">' + esc(tagHW(x)) + '<b>' + esc(x.headline.text) + '</b> ' + esc(x.headline.unit) + '</button>';
         }).join('') + '</div>';
       }
+      var depOk = hasDeploy(r.id);
       var tabs = [['config','运行配置'],['specs','模型规格'],['records','实测记录']];
+      if (depOk) tabs.push(['deploy','部署模型']);
       out += '<div class="rz-detail-tabs" role="tablist" aria-label="详情内容">' + tabs.map(function (t) {
         return '<button type="button" role="tab" id="rz-detail-tab-' + t[0] + '" aria-controls="rz-detail-' + t[0] + '" aria-selected="' + (detailTab === t[0]) + '" tabindex="' + (detailTab === t[0] ? 0 : -1) + '" data-rz-detail-tab="' + t[0] + '">' + t[1] + '</button>';
       }).join('') + '</div>';
-      var content = {
-        config:cfgHTML(s, 'rz-config') + '<p class="rz-dlg__note">最优单流值；不同测试条件下的结果不宜直接比较。</p>',
-        specs:'<dl class="rz-dl">' + specs + '</dl>',
-        records:notes
-      };
+      var content = { config: config, specs: specs, records: records };
+      if (depOk) content.deploy = '<div class="rz-deploy-tab" data-rz-deploy-tab="' + esc(r.id) + '"><p class="rz-deploy-tab__note">加载中…</p></div>';
       out += '<div class="rz-detail-panels" data-rz-detail-panels>' + tabs.map(function (t) { return '<section role="tabpanel" tabindex="0" class="rz-detail-content" id="rz-detail-' + t[0] + '" aria-labelledby="rz-detail-tab-' + t[0] + '" aria-hidden="' + (detailTab !== t[0]) + '"' + (detailTab === t[0] ? '' : ' hidden inert') + '>' + content[t[0]] + '</section>'; }).join('') + '</div>';
-      out += '<div class="rz-dlg__foot">' + copyBtn('config','复制配置') + copyBtn('link','复制链接') + (card ? '<button type="button" class="rz-btn rz-btn--ink" data-rz-full="1">完整配方 ' + icon('arrow',15) + '</button>' : '') + '</div>';
+      out += '<div class="rz-dlg__foot">' + copyBtn('config','复制配置') + copyBtn('link','复制链接') + (depOk ? copyBtn('deploy','复制部署指南') : '') +
+        '<button type="button" class="rz-btn rz-btn--ink" data-rz-close="1">关闭</button></div>';
       if (card && card.withheld && MODE === 'public') out += '<p class="rz-dlg__note rz-detail__public-note">公开版已省略部署、稳定性与排障过程。</p>';
-      return out;
-    }
-    function cardViewHTML(v) {
-      var card = CARDS[v.id ? byId.get(v.id).card : v.slug], r = v.id ? byId.get(v.id) : curRecipe();
-      var out = '<button type="button" class="rz-back" data-rz-back="1">' + icon("left", 16) + "返回</button>" +
-        '<div class="rz-recipe-title">' + (r ? logoHTML(r, true) : '') + '<h2 class="rz-h2" id="rz-dlg-title">' + esc(card.title) + "</h2></div>" +
-        (card.measured ? '<p class="rz-dlg__note">实测日期 <time>' + esc(card.measured) + "</time></p>" : "");
-      if (window.RZ_I18N && RZ_I18N.lang !== 'zh') out += '<p class="rz-dlg__note">' + (RZ_I18N.lang === 'ja' ? 'カード全文：長い事実値と下記の実測ログは、翻訳のずれを避けるため中国語原文のまま掲載しています。' : 'Full card: long fact values and the measurement log below are kept in the original Chinese to avoid translation drift.') + '</p>';
-      var dl = "";
-      (card.facts || []).forEach(function (f) {
-        dl += "<div><dt>" + esc(f.k) + "</dt><dd>" + (f.v_html || "") +
-          (f.items_html && f.items_html.length ? "<ul>" + f.items_html.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" : "") +
-          "</dd></div>";
-      });
-      if (dl) out += '<dl class="rz-dl">' + dl + "</dl>";
-      var body = (card.sections || []).map(function (sec) {
-        return (sec.level <= 2 ? '<h3 class="rz-h3">' : '<h4 class="rz-doc-h4">') + sec.h_html + (sec.level <= 2 ? "</h3>" : "</h4>") + blocksHTML(sec.blocks);
-      }).join("");
-      out += body ? '<div class="rz-doc">' + body + "</div>" : '<p class="rz-dlg__note">这张卡没有更多内容。</p>';
-      if (card.withheld && MODE === "public") out += '<p class="rz-dlg__note">公开版有省略：部署配置、稳定性与排障过程不对外公开。</p>';
-      out += '<div class="rz-dlg__foot">' + copyBtn("link", "复制链接") + (r ? '<button type="button" class="rz-btn rz-btn--ink" data-rz-recipe="1">回到实测详情' + icon("arrow", 16) + '</button>' : '') + '</div>';
       return out;
     }
     function renderDialog(anim) {
       var v = cur();
       if (!v) return;
       resetDetailMotion();
-      var r = curRecipe(), was = v.full ? null : dlgBody.querySelector("[data-rz-switch] [aria-pressed=\"true\"]");
+      var r = curRecipe(), was = dlgBody.querySelector("[data-rz-switch] [aria-pressed=\"true\"]");
       var from = was ? boxOf(was) : null;   // 切换档位：底板从上一档滑过来
-      dlgKicker.textContent = v.full ? '完整配方' : '实测详情';
-      dlgBody.innerHTML = v.full ? cardViewHTML(v) : summaryHTML(r, v.setup);
+      dlgKicker.textContent = '实测详情';
+      dlgBody.innerHTML = summaryHTML(r, v.setup);
+      if (r) fillDeployTab(r.id);
       if (dlgActions) {
         dlgActions.replaceChildren();
         var actions = dlgBody.querySelector('.rz-dlg__foot');
@@ -906,7 +1025,6 @@
       }
       markWarn(dlgBody);
       if (r) setHash(r.id); else clearHash();
-      if (v.full) return;
       var seg = dlgBody.querySelector("[data-rz-switch]"), on = seg ? seg.querySelector('[aria-pressed="true"]') : null;
       if (on) slideThumbTo(seg.querySelector(".rz-switch__thumb"), boxOf(on), anim ? from : null);
       if (anim && dlg.open) {
@@ -917,12 +1035,14 @@
     function push(v) {
       closeEngine(false);
       detailTab = 'config';
-      stack.push(v);
+      stack = [v];
       moveToast(true);
       if (!dlg.open) {
         renderDialog(false);
         lockScroll(true);
         if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open','');
+        moveToast(true);                           // showModal 之后 dlg.open 才为 true：此时把提示条宿主切到详情弹窗
+        dlgBody.focus({ preventScroll: true });    // showModal 会把焦点落到首个可聚焦控件（X 关闭键）→ 偶发金色焦点圈；改落到 body（tabindex=-1，无轮廓）
         dlgBody.scrollTop = 0;
         M.play(frame(), [{opacity:0,transform:'translateY(12px) scale(.985)'},{opacity:1,transform:'none'}], {duration:260,feel:'out'}).then(cancelAnim);
       } else {
@@ -949,7 +1069,7 @@
       if (!r) return false;
       opener = focusTarget(from) || null;
       stack = [];
-      push({ id: r.id, setup: activeSetup(r, state), full: false });
+      push({ id: r.id, setup: activeSetup(r, state) });
       sync();
       return true;
     }
@@ -961,19 +1081,7 @@
       render(false);
       opener = null;
       stack = [];
-      push({ id: r.id, setup: activeSetup(r, state), full: false }, null);
-    }
-    function openCard(slug) {         // 配方卡里的站内引用：指向另一张卡
-      var r = RECIPES.find(function (x) { return x.card === slug; });
-      if (!CARDS[slug]) { toast("这张配方卡不在本页数据里"); return; }
-      opener = opener || (document.activeElement instanceof Element ? document.activeElement : null);
-      push(r ? { id: r.id, setup: activeSetup(r, state), full: true } : { slug: slug, full: true }, null);
-    }
-    function back() {                 // 返回一层；退到栈底就关对话框
-      stack.pop();
-      if (!stack.length) { closeDialog(); return; }
-      renderDialog(true);
-      dlgBody.scrollTop = 0;
+      push({ id: r.id, setup: activeSetup(r, state) }, null);
     }
     function onHash() {
       var m = /^#r-(.+)$/.exec(location.hash), id = m ? m[1] : "", r = curRecipe();
@@ -1000,8 +1108,8 @@
         de.style.paddingRight = "";
       }
     }
-    function moveToast(into) {        // 模态对话框开着时页面其余部分被遮罩盖住：提示条挪进对话框里才看得见
-      var host = (deployDlg && deployDlg.open) ? deployDlg : (into ? dlg : root);
+    function moveToast(into) {        // 模态对话框开着时页面其余部分被遮罩盖住：提示条挪进最上层对话框里才看得见
+      var host = (deployDlg && deployDlg.open) ? deployDlg : ((dlg && dlg.open) ? dlg : root);
       host.appendChild(statusEl);
     }
     function toast(msg) {
@@ -1011,7 +1119,54 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () { statusEl.removeAttribute("data-on"); }, 2200);
     }
-    /* ------------------------------------------------ 部署提示词弹窗 */
+    /* ------------------------------------------------ 部署提示词：弹窗 + 详情「部署模型」tab + 复制部署指南 */
+    function deployLang() { return (window.RZ_I18N && RZ_I18N.lang) || 'zh'; }
+    function deployBodyOf(d) {         // en/ja 有译文用译文，缺失回退中文原文（技术记号逐字一致）
+      var lang = deployLang();
+      return (lang === 'en' && d.prompt_en) || (lang === 'ja' && d.prompt_ja) || d.prompt || '';
+    }
+    function deployBodyNote(d) {
+      var lang = deployLang();
+      if (lang === 'ja') return d.prompt_ja ? '<br>検証済み中国語原文からの翻訳です（技術記号は原文どおり）。' : '<br>日本語訳は未対応のため中国語原文を表示しています（検証済みの実行指示）。';
+      if (lang === 'en') return d.prompt_en ? '<br>Translated from the verified Chinese original; technical tokens kept verbatim.' : '<br>English translation unavailable — showing the verified Chinese original.';
+      return '';
+    }
+    function deployTabHTML(id) {
+      var d = window.RZ_DEPLOY && window.RZ_DEPLOY[id];
+      if (!d) return '<p class="rz-deploy-tab__note">部署提示词加载失败</p>';
+      return '<p class="rz-deploy-tab__note">交给本机 AI Agent（或工程师）执行：目标导向、环境自识别</p>' +
+        '<p class="rz-deploy-tab__note rz-deploy-tab__meta"><span>更新</span> <time>' + esc(d.updated || '') + '</time>' + deployBodyNote(d) + '</p>' +
+        '<pre class="rz-deploy-tab__pre" translate="no">' + esc(deployBodyOf(d)) + '</pre>';
+    }
+    function paintDeployTab(el, id) {
+      el.innerHTML = deployTabHTML(id);
+      if (window.RZ_DEPLOY && window.RZ_DEPLOY[id]) el.setAttribute('data-loaded', '1');
+      if (deployLang() !== 'zh' && window.RZ_I18N && RZ_I18N.localize) RZ_I18N.localize(el);
+    }
+    function fillDeployTab(id) {       // 详情「部署模型」tab：正文懒加载，加载完填入（切配方/关闭后旧节点已脱离文档，自动丢弃）
+      var el = dlgBody.querySelector('[data-rz-deploy-tab]');
+      if (!el || el.getAttribute('data-rz-deploy-tab') !== id || el.getAttribute('data-loaded') === '1') return;
+      if (window.RZ_DEPLOY && window.RZ_DEPLOY[id]) { paintDeployTab(el, id); return; }
+      if (typeof window.ensureDeployData !== 'function') { paintDeployTab(el, id); return; }
+      window.ensureDeployData(id, function () {
+        if (!document.contains(el) || el.getAttribute('data-rz-deploy-tab') !== id) return;
+        paintDeployTab(el, id);
+      });
+    }
+    var copyDeploySeq = 0;             // 连续点「复制部署指南」：只认最新一次请求，迟到的旧加载回调不覆盖剪贴板
+    function copyDeployGuide(id, btn) {
+      var seq = ++copyDeploySeq;
+      var tr = function (k, zh) { return deployLang() !== 'zh' ? RZ_I18N.t(k) : zh; };
+      var go = function () {
+        if (seq !== copyDeploySeq) return;
+        var d = window.RZ_DEPLOY && window.RZ_DEPLOY[id];
+        if (!d) { toast(tr('部署提示词加载失败', '部署提示词加载失败')); return; }
+        copyText(deployBodyOf(d), tr('部署提示词已复制', '部署提示词已复制'), btn);
+      };
+      if (window.RZ_DEPLOY && window.RZ_DEPLOY[id]) { go(); return; }
+      if (typeof window.ensureDeployData !== 'function') { toast(tr('部署提示词加载失败', '部署提示词加载失败')); return; }
+      window.ensureDeployData(id, function (ok) { if (seq !== copyDeploySeq) return; if (ok) go(); else toast(tr('部署提示词加载失败', '部署提示词加载失败')); });
+    }
     var deployDlg = null;
     var deploySeq = 0;                 // 点击序号：懒加载回调迟到时只认最新一次点击，避免旧配方覆盖新弹窗
     function openDeployPrompt(id, from) {
@@ -1020,25 +1175,25 @@
       if (!deployDlg) {
         deployDlg = document.createElement("dialog");
         deployDlg.className = "rz-deploy-dlg";
+        deployDlg.setAttribute("aria-labelledby", "rz-deploy-title");
         deployDlg.addEventListener("click", function (ev) { if (ev.target === deployDlg) closeDeploy(); });
-        deployDlg.addEventListener("close", function () { lockScroll(false); });  // Esc 原生关闭也解锁（closeDeploy 的 open 早退拦不住这条路）
+        deployDlg.addEventListener("close", function () {        // Esc 原生关闭也走这里（closeDeploy 的 open 早退拦不住这条路）
+          moveToast(true);                                       // 部署弹窗已关：宿主回到详情弹窗或页面根
+          if (dlg && dlg.open) lockScroll(true); else lockScroll(false);
+        });
         document.body.appendChild(deployDlg);
       }
       var recipe = null;
       for (var i = 0; i < DATA.recipes.length; i++) if (DATA.recipes[i].id === id) { recipe = DATA.recipes[i]; break; }
       /* 提示词正文 i18n：en/ja 有译文用译文，缺失回退中文原文（技术记号逐字一致） */
-      var lang = window.RZ_I18N && RZ_I18N.lang;
-      var body = (lang === 'en' && d.prompt_en) || (lang === 'ja' && d.prompt_ja) || d.prompt;
-      var bodyNote = '';
-      if (lang === 'ja') {
-        bodyNote = d.prompt_ja ? '<br>検証済み中国語原文からの翻訳です（技術記号は原文どおり）。' : '<br>日本語訳は未対応のため中国語原文を表示しています（検証済みの実行指示）。';
-      } else if (lang === 'en') {
-        bodyNote = d.prompt_en ? '<br>Translated from the verified Chinese original; technical tokens kept verbatim.' : '<br>English translation unavailable — showing the verified Chinese original.';
-      }
+      var lang = deployLang();
+      var body = deployBodyOf(d);
+      var bodyNote = deployBodyNote(d);
       deployDlg.innerHTML =
-        '<div class="rz-deploy-dlg__frame">' +
-        '<div class="rz-deploy-dlg__head"><p class="rz-kicker">部署提示词</p>' +
-        '<h3 class="rz-deploy-dlg__name">' + esc(recipe ? recipe.name : id) + '</h3>' +
+        '<div class="rz-deploy-dlg__frame" tabindex="-1">' +
+        '<div class="rz-deploy-dlg__head"><div class="rz-deploy-dlg__bar"><p class="rz-deploy-dlg__kicker">部署提示词</p>' +
+        '<button type="button" class="rz-iconbtn rz-deploy-dlg__x" data-rz-deploy-close="1" aria-label="关闭">' + icon("x", 20) + '</button></div>' +
+        '<h3 class="rz-deploy-dlg__name" id="rz-deploy-title">' + esc(recipe ? recipe.name : id) + '</h3>' +
         '<p class="rz-deploy-dlg__note">交给本机 AI Agent（或工程师）执行：目标导向、环境自识别</p>' +
         '<p class="rz-deploy-dlg__note rz-deploy-dlg__meta"><span>更新</span> <time>' + esc(d.updated || "") + '</time>' + bodyNote + '</p></div>' +
         '<pre class="rz-deploy-dlg__pre" translate="no">' + esc(body) + '</pre>' +
@@ -1048,20 +1203,31 @@
       deployDlg.querySelectorAll("[data-rz-deploy-copy]").forEach(function (b) {
         b.addEventListener("click", function () { copyText(body, window.RZ_I18N && RZ_I18N.lang !== 'zh' ? RZ_I18N.t("部署提示词已复制") : "部署提示词已复制", b); });
       });
-      deployDlg.querySelector("[data-rz-deploy-close]").addEventListener("click", closeDeploy);
+      deployDlg.querySelectorAll("[data-rz-deploy-close]").forEach(function (b) { b.addEventListener("click", closeDeploy); });
       if (lang !== 'zh' && window.RZ_I18N && RZ_I18N.localize) RZ_I18N.localize(deployDlg); // 弹窗挂在 body 上，i18n 观察器不覆盖，手动本地化弹窗 chrome（PRE 正文已被 skip 保护）
       if (typeof deployDlg.showModal === "function") deployDlg.showModal(); else deployDlg.setAttribute("open", "");
+      var depFrame = deployDlg.querySelector(".rz-deploy-dlg__frame");
+      if (depFrame) depFrame.focus({ preventScroll: true });   // 同上：焦点落容器而非右上 X，避免打开即套焦点圈
+      moveToast(true);
       lockScroll(true);
     }
     function closeDeploy() {
       if (!deployDlg || !deployDlg.open) return;
       deployDlg.close ? deployDlg.close() : deployDlg.removeAttribute("open");
-      lockScroll(false);
+      moveToast(true);
+      if (dlg && dlg.open) lockScroll(true); else lockScroll(false);
+    }
+    function copiedConfigMsg(name) {
+      var lang = deployLang();
+      if (lang === 'ja') return name + ' の構成をコピーしました';
+      if (lang === 'en') return 'Copied ' + name + ' configuration';
+      return '已复制 ' + name + ' 的配置';
     }
     function copyText(str, ok, btn) {
-      var origLabel = btn ? (btn.getAttribute('aria-label') || btn.textContent.trim()) : '';   // 进门先存原标签，恢复时不猜按钮类型
+      if (btn && !btn.__rzOrigLabel) btn.__rzOrigLabel = btn.getAttribute('aria-label') || btn.textContent.trim();   // 原标签只存一次：1.6s 内连续复制不会把「已复制」当原标签
+      var origLabel = btn ? btn.__rzOrigLabel : '';
       function settle(done) {
-        toast(done ? ok : "复制失败，请手动选择文本");
+        toast(done ? ok : (window.RZ_I18N && RZ_I18N.lang !== 'zh' ? RZ_I18N.t("复制失败，请手动选择文本") : "复制失败，请手动选择文本"));
         if (done && btn) {            // 按钮上的文案原位换成「已复制」，1.6 秒后换回来
           btn.setAttribute("data-copied", "true");
           btn.setAttribute('aria-label', window.RZ_I18N && RZ_I18N.lang !== 'zh' ? RZ_I18N.t('已复制') : '已复制');
@@ -1085,12 +1251,25 @@
         navigator.clipboard.writeText(str).then(function () { settle(true); }, legacy);
       } else legacy();
     }
-    function configText(r, s) {
-      return [r.name + (r.variant ? " · " + r.variant : ""),
-              s.headline.text + " " + s.headline.unit + "（" + txt(captionOf(r, s)) + "）",
+    function configText(r, s) {       // 与「运行配置」tab 同一份展示数据：setup 行 + config facts + config sections（按当前界面语言）
+      var lang = deployLang();
+      var card = r.card ? CARDS[r.card] : null;
+      var cfgBase = cfgHTML(s, '');
+      var facts = cfgFactsOf(collectFacts(r, card), cfgBase);
+      var secs = collectSections(card).config;
+      var cap = (lang === 'en' ? ' (' : '（') + txt(captionOf(r, s)) + (lang === 'en' ? ')' : '）');
+      var metaLine = lang === 'en' ? ("Hardware: " + hwCopyName(s, lang) + " | Task: " + (TASKS[r.task] || ""))
+        : (lang === 'ja' ? ("ハードウェア：" + hwName(s) + "｜タスク：" + (TASKS[r.task] || ""))
+        : ("机型：" + hwName(s) + "｜任务：" + (TASKS[r.task] || "")));
+      var src = lang === 'en' ? "Source: Raytone local-inference benchmark " : (lang === 'ja' ? "出典：Raytone ローカル推論レシピ実測ランキング " : "来源：睿动AI 推理配方实测榜 ");
+      var lines = [r.name + (r.variant ? " · " + r.variant : ""),
+              s.headline.text + " " + s.headline.unit + cap,
               txt(s.engine_label_html + s.setup_html) + (s.detail_html ? "\n  " + txt(s.detail_html) : ""),
-              "机型：" + hwName(s) + "｜任务：" + (TASKS[r.task] || ""),
-              "来源：睿动AI 推理配方实测榜 " + linkFor(r.id)].join("\n");
+              metaLine];
+      facts.forEach(function (f) { lines.push(factPlain(f, lang)); });
+      secs.forEach(function (sec) { lines.push(sectionPlain(sec)); });
+      lines.push(src + linkFor(r.id));
+      return lines.join("\n");
     }
 
     /* ------------------------------------------------------------ 首屏数据景观 */
@@ -1304,9 +1483,6 @@
         clearTimeout(searchTimer);
         clearFilters();
         render(true);
-      } else if ((hit = t.closest("a[data-card]"))) {
-        ev.preventDefault();
-        openCard(hit.getAttribute("data-card"));
       } else if ((hit = t.closest("a[data-board]"))) {
         ev.preventDefault();
         var b = hit.getAttribute("data-board");        // 兼容注记里的旧 data-board 链接：一律回到全部视图
@@ -1326,17 +1502,11 @@
         }
       } else if (t.closest("[data-rz-close]")) {
         closeDialog();
-      } else if (t.closest("[data-rz-back]")) {
-        back();
-      } else if (t.closest("[data-rz-full]")) {
-        r2 = curRecipe();
-        push(r2 ? { id: r2.id, setup: cur().setup, full: true } : { slug: cur().slug, full: true }, null);
-      } else if (t.closest("[data-rz-recipe]")) {
-        r3 = curRecipe();
-        if (r3) push({ id: r3.id, setup: activeSetup(r3, state), full: false }, null);
       } else if ((hit = t.closest("[data-rz-copy]"))) {
         r4 = curRecipe();
-        if (hit.getAttribute("data-rz-copy") === "config" && r4 && cur().setup) copyText(configText(r4, cur().setup), "已复制 " + r4.name + " 的配置", hit);
+        var copyKind = hit.getAttribute("data-rz-copy");
+        if (copyKind === "config" && r4 && cur().setup) copyText(configText(r4, cur().setup), copiedConfigMsg(r4.name), hit);
+        else if (copyKind === "deploy" && r4) copyDeployGuide(r4.id, hit);
         else if (r4) copyText(linkFor(r4.id), "已复制链接", hit);
       } else if ((hit = t.closest("[data-rz-deploy]"))) {
         ev.preventDefault();

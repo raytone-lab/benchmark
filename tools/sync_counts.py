@@ -75,6 +75,8 @@ def main():
                     lambda m: m.group(1) + str(n) + m.group(2), idx_text, "index.kpi_count", changes)
     idx_text = sub1(r'\d+( 组运行配置，覆盖)',
                     lambda m: str(n) + m.group(1), idx_text, "index.lede", changes)
+    idx_text = sub1(r'(本地推理实测榜：)\d+( 组「模型 × 引擎 × 量化」配置)',
+                    lambda m: m.group(1) + str(n) + m.group(2), idx_text, "index.meta_description", changes)
     # 标题区「最近更新」日期：<time datetime="YYYY-MM-DD">M.D<span> / YYYY</span></time>
     # 唯一真相源 = meta.js 顶层 "updated"（每次发版只改 meta.js 的 updated）
     m_upd = re.match(r'(\d{4})-(\d{2})-(\d{2})$', updated or "")
@@ -85,7 +87,7 @@ def main():
                         lambda m: m.group(1) + updated + m.group(2) + _short + m.group(3) + _y + m.group(4),
                         idx_text, "index.kpi_updated", changes)
         # 页脚「数据更新于 <time>YYYY-MM-DD<time>」
-        idx_text = sub1(r'(数据更新于 <time>)[0-9-]+(<time>)',
+        idx_text = sub1(r'(数据更新于 <time>)[0-9-]+(</time>)',
                         lambda m: m.group(1) + updated + m.group(2), idx_text, "index.footer_updated", changes)
     rd_text = read(README)
     rd_text = sub1(r'\d+( 组配置 / )\d+( 个配方条目)',
