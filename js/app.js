@@ -391,7 +391,8 @@
         (best ? '<span class="rz-best-label">本榜最快</span>' : '') + '</div>' + figHTML(r, s, {simple:true}) + '</div>' +
         '<dl class="rz-card__facts"><div><dt>运行硬件</dt><dd title="' + esc(hwName(s)) + '">' + esc(tagHW(s)) + '</dd></div><div><dt>推理引擎</dt><dd>' + esc(ENGINES[s.engine] || s.engine) + '</dd></div></dl>' +
         '<div class="rz-card__foot"><time datetime="' + esc(dateOf(r, s)) + '">' + esc(dateOf(r, s) || '实测记录') + '</time>' +
-        (hasDeploy(r.id) ? '<button type="button" class="rz-deploy" data-rz-deploy="' + esc(r.id) + '" aria-haspopup="dialog">部署模型</button>' : '') + '</div></div>';
+        (hasDeploy(r.id) ? '<button type="button" class="rz-deploy" data-rz-deploy="' + esc(r.id) + '" aria-haspopup="dialog">部署模型</button>' : '') +
+        '<button type="button" class="rz-detailbtn" data-rz-open="' + esc(r.id) + '" aria-haspopup="dialog">查看详情</button></div></div>';
     }
     function cardEl(it, ctx) {        // 复用建过的卡片节点：档位和名次没变就不重绘内部
       var c = cardPool[it.r.id], sig = it.s.id + "|" + ctx.rank + "|" + (ctx.best ? 1 : 0);

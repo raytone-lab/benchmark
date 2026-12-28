@@ -264,7 +264,7 @@ a.rz-bar__crumb:hover,a.rz-bar__crumb:focus-visible{color:#FFF}
 .rz-card__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #EBEDEF;font-size:11px;color:var(--tx-sec)}
 .rz-card__foot time{white-space:nowrap}
 .rz-card:hover .rz-card__name button{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
-.rz-card:has(.rz-deploy:hover) .rz-card__name button{text-decoration:none}
+.rz-card:has(.rz-deploy:hover) .rz-card__name button,.rz-card:has(.rz-detailbtn:hover) .rz-card__name button{text-decoration:none}
 .rz-card__variant{font-size:.7em;font-weight:400;color:var(--tx-sec)}
 .rz-meter{height:4px;margin-top:11px;background:#ECEEF0;border-radius:2px;overflow:hidden}
 .rz-meter>span{display:block;height:100%;width:calc(var(--v)*100%);background:var(--gold-500);border-radius:2px;transform-origin:left center}
@@ -590,6 +590,12 @@ html.rz-enter .rz-fade{animation:rz-soft-rise .4s var(--ease-out) both;animation
 @media(pointer:coarse){.rz-card__foot .rz-deploy{min-height:40px;padding:0 14px}}
 .rz-card__foot .rz-deploy:hover{background:#EADFCF;border-color:#0D151E33}
 .rz-card__foot .rz-deploy:focus-visible{outline:2px solid var(--ac,#B9822C);outline-offset:2px}
+.rz-card__foot .rz-detailbtn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-height:32px;border:1px solid #0D151E22;background:transparent;color:#0D151E;font:600 11px/1 var(--ff,inherit);letter-spacing:.04em;padding:0 12px;border-radius:999px;cursor:pointer;margin-left:0;transition:background .15s ease,border-color .15s ease}
+@media(pointer:coarse){.rz-card__foot .rz-detailbtn{min-height:40px;padding:0 14px}}
+.rz-card__foot time+.rz-detailbtn{margin-left:auto}
+.rz-card__foot .rz-deploy+.rz-detailbtn{margin-left:0}
+.rz-card__foot .rz-detailbtn:hover{background:#F0F2F4;border-color:#0D151E33}
+.rz-card__foot .rz-detailbtn:focus-visible{outline:2px solid var(--ac,#B9822C);outline-offset:2px}
 .rz-deploy-dlg{width:min(720px,calc(100vw - 40px));max-height:min(86vh,760px);max-height:min(86dvh,760px);margin:auto;padding:0;border:0;border-radius:18px;overflow:visible;background:transparent;color:var(--tx-pri,#17212B)}
 .rz-deploy-dlg[open]{display:block}
 .rz-deploy-dlg::backdrop{background:var(--scrim,#0D151E80);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}

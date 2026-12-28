@@ -125,14 +125,14 @@
     UI['找到'] = 'Found'; UI['显示'] = 'Showing'; UI['共'] = 'Total'; UI['（共'] = '(of';
     UI['组内第'] = 'Rank'; UI['台'] = '×'; UI['已复制'] = 'Copied'; UI['实测日期'] = 'Measured';
     UI['注意'] = 'Note'; UI['速度条刻度'] = 'Meter scale';
-    UI['部署模型'] = 'Deploy'; UI['部署提示词'] = 'Deploy Prompt'; UI['复制提示词'] = 'Copy prompt'; UI['复制部署指南'] = 'Copy deploy guide';
+    UI['部署模型'] = 'Deploy'; UI['查看详情'] = 'View details'; UI['部署提示词'] = 'Deploy Prompt'; UI['复制提示词'] = 'Copy prompt'; UI['复制部署指南'] = 'Copy deploy guide';
     UI['关闭'] = 'Close'; UI['复制失败，请手动选择文本'] = 'Copy failed — please select the text manually.'; UI['部署提示词已复制'] = 'Deploy prompt copied'; UI['更新'] = 'Updated'; UI['部署提示词加载失败'] = 'Failed to load the deploy prompt. Please retry.'; UI['无MTP单流'] = 'No-MTP single-stream'; UI['无MTP 单流'] = 'No-MTP single-stream';
     UI['交给本机 AI Agent（或工程师）执行：目标导向、环境自识别'] = 'Hand this prompt to a local AI agent (or an engineer): goal-oriented, environment self-detecting.';
   } else if (lang === 'ja') {
     UI['找到'] = '該当'; UI['显示'] = '表示中'; UI['共'] = '合計'; UI['（共'] = '（全';
     UI['组内第'] = 'グループ内'; UI['台'] = '台'; UI['已复制'] = 'コピーしました'; UI['实测日期'] = '測定日';
     UI['注意'] = '注記'; UI['速度条刻度'] = 'メーター目盛り';
-    UI['部署模型'] = 'デプロイ'; UI['部署提示词'] = 'デプロイ用プロンプト'; UI['复制提示词'] = 'プロンプトをコピー'; UI['复制部署指南'] = 'デプロイガイドをコピー';
+    UI['部署模型'] = 'デプロイ'; UI['查看详情'] = '詳細を見る'; UI['部署提示词'] = 'デプロイ用プロンプト'; UI['复制提示词'] = 'プロンプトをコピー'; UI['复制部署指南'] = 'デプロイガイドをコピー';
     UI['关闭'] = '閉じる'; UI['复制失败，请手动选择文本'] = 'コピーに失敗しました。手動でテキストを選択してください。'; UI['部署提示词已复制'] = 'デプロイ用プロンプトをコピーしました'; UI['更新'] = '更新'; UI['部署提示词加载失败'] = 'デプロイ用プロンプトの読み込みに失敗しました。再試行してください。'; UI['无MTP单流'] = '非MTP単流'; UI['无MTP 单流'] = '非MTP単流';
     UI['交给本机 AI Agent（或工程师）执行：目标导向、环境自识别'] = 'このプロンプトをローカルの AI エージェント（またはエンジニア）に渡して実行します：目標指向・環境自己検出。';
   }
