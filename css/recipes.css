@@ -63,8 +63,12 @@ body{margin:0}
 .rz-bar__in{min-height:64px;display:flex;align-items:center;gap:20px}
 .rz-brand{display:flex;align-items:center;min-height:44px;flex:0 0 auto}
 .rz-brand img{width:auto;height:29px;flex:0 0 auto}
-.rz-bar__crumb{padding-left:20px;border-left:1px solid #FFFFFF35;font-size:13px;color:#C8CED5;text-decoration:none}
-a.rz-bar__crumb:hover,a.rz-bar__crumb:focus-visible{color:#FFF}
+/* Site-group buttons (shared by benchmark / jev / models): three ghost pills after the logo,
+   order 模型实测榜 · Raytone-Jev · Raytone-27b; the current site is highlighted. */
+.rz-sites{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.rz-sites__btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border:1px solid #FFFFFF35;border-radius:8px;font-size:12px;font-weight:600;line-height:1;color:#F0F2F4;white-space:nowrap;text-decoration:none;transition:background .18s,border-color .18s,color .18s}
+.rz-sites__btn:hover{background:#FFFFFF0C;border-color:#FFFFFF60}
+.rz-sites__btn[aria-current="page"]{background:#FFFFFF14;border-color:#FFFFFF60;color:#FFF}
 .rz-bar__nav{margin-left:auto;display:flex;align-items:center;gap:28px}
 .rz-bar__link{display:flex;align-items:center;min-height:44px;font-size:13px;color:#D2D7DD;transition:color .18s}
 .rz-bar__link:hover{color:#FFF}
@@ -508,8 +512,13 @@ html.rz-enter .rz-fade{animation:rz-soft-rise .4s var(--ease-out) both;animation
  .rz-kpi>div{padding-inline:22px}.rz-kpi dt{font-size:12px}
  .rz-notes-grid{gap:40px}.rz-repo__content{padding-inline:26px}
 }
+/* Keep the site-group buttons; drop the page anchor links first so the bar never overflows. */
+@media(max-width:1100px){
+ .rz-bar__link{display:none}
+}
 @media(max-width:1000px){
  .rz{--gut:28px}.rz-bar__nav{gap:20px}
+ .rz-sites{gap:6px}.rz-sites__btn{padding-inline:11px}
  .rz-hero{padding-top:36px}.rz-hero__grid{grid-template-columns:.9fr 1.1fr;gap:28px;min-height:340px}.rz-peak__value>span:first-child{font-size:56px}.rz-h1{font-size:40px}
  .rz-lede{font-size:13px}.rz-lede br{display:none}
 
@@ -523,7 +532,7 @@ html.rz-enter .rz-fade{animation:rz-soft-rise .4s var(--ease-out) both;animation
  .rz-foot__in{align-items:flex-start}.rz-foot__links{flex-direction:column;gap:0}
 }
 @media(max-width:767px){
- .rz{--gut:22px}.rz-bar__crumb,.rz-bar__link{display:none}.rz-bar__in{gap:12px}.rz-brand img{height:27px}.rz-bar__nav .rz-btn{padding-inline:11px}
+ .rz{--gut:22px}.rz-sites,.rz-bar__link{display:none}.rz-bar__in{gap:12px}.rz-brand img{height:27px}.rz-bar__nav .rz-btn{padding-inline:11px}
  .rz-hero{padding-top:32px}.rz-hero__grid{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:56px;min-height:424px}.rz-peak{bottom:156px}.rz-peak__value>span:first-child{font-size:48px}.rz-peak__model{font-size:11px}.rz-h1{font-size:40px;line-height:1.16}
  .rz-hero__veil{background:linear-gradient(180deg,#111B26F5 0%,#111B26E6 24%,#111B2680 42%,#111B2615 65%,#0B121BB3 84%,#0B121BF2 100%),linear-gradient(90deg,#111B2633,transparent 75%)}
  .rz-lede{font-size:14px;margin-top:18px!important;max-width:440px}.rz-cta{margin-top:22px!important;gap:22px}

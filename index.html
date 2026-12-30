@@ -24,7 +24,7 @@
     body { margin: 0; }
     @media print { html { background: #fff; } }
   </style>
-  <link rel="stylesheet" href="css/recipes.css?v=20261227-r1">
+  <link rel="stylesheet" href="css/recipes.css?v=20261230-r1">
   <link rel="stylesheet" href="css/gradient-cover.css?v=20261203-r11">
   <script>
     // 有 JS 时先藏起静态快照，免得加载时先闪一下表格再变成卡片；app.js 3 秒内没接手就自动恢复显示。
@@ -50,7 +50,11 @@
         <a class="rz-brand" data-rz-home href="https://iruidong.com/" aria-label="睿动AI 首页">
           <img src="assets/raytone-logo-zh-light.svg" alt="睿动AI" width="132" height="30" decoding="async">
         </a>
-        <a class="rz-bar__crumb" href="./index.html" aria-current="page">模型实测榜</a>
+        <nav class="rz-sites" aria-label="Raytone sites">
+          <a class="rz-sites__btn" href="https://benchmark.iruidong.com/" aria-current="page">模型实测榜</a>
+          <a class="rz-sites__btn" href="https://jev.iruidong.com/">Raytone-Jev</a>
+          <a class="rz-sites__btn" href="https://models.iruidong.com/">Raytone-27b</a>
+        </nav>
         <nav class="rz-bar__nav" aria-label="页面导航">
           <a class="rz-bar__link rz-uline" href="#recipes">查看配置</a>
           <a class="rz-bar__link rz-uline" href="#notes">测试说明</a>
