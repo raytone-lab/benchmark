@@ -349,6 +349,18 @@
     updateLangUI();
   }
 
+  /* Site-group buttons carry the current language across subdomains: localStorage is
+     per-origin, so benchmark / jev / models share the language via ?lang=<lang>. */
+  function applySiteLinks() {
+    var links = document.querySelectorAll('.rz-sites__btn[href]');
+    for (var i = 0; i < links.length; i++) {
+      var u = new URL(links[i].getAttribute('href'), location.href);
+      u.search = '?lang=' + lang;
+      u.hash = '';
+      links[i].setAttribute('href', u.toString());
+    }
+  }
+
   function switchLang(next) {
     try { localStorage.setItem('rz-lang', next); } catch (e) { /* ignore */ }
     var url = new URL(location.href);
@@ -453,6 +465,7 @@
 
   applyData();
   bindLang();
+  applySiteLinks();
   if (lang !== 'zh') {
     applyHead();
     applyChrome();
