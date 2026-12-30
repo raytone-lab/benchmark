@@ -1520,8 +1520,8 @@
           if (ok) openDeployPrompt(depId, hit);
           else toast(window.RZ_I18N && RZ_I18N.lang !== 'zh' ? RZ_I18N.t("部署提示词加载失败") : "部署提示词加载失败");
         });
-      } else if ((hit = t.closest("a[href^='http']"))) {
-        hit.target = "_blank";                               // 数据里的外链一律新开页
+      } else if ((hit = t.closest("a[href^='http']")) && !hit.closest(".rz-sites")) {
+        hit.target = "_blank";                               // 数据里的外链一律新开页；顶栏三站切换按钮除外（同窗口）
         hit.rel = "noopener";
       } else if ((hit = t.closest("[data-rz-open]"))) {
         ev.preventDefault();
